@@ -645,6 +645,32 @@
       .sip-result-row { grid-template-columns: 1fr; }
     }
 
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .subcat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .subcat-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      margin-bottom: 10px;
+    }
+    .subcat-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .subcat-item span { font-size: 12.5px; color: var(--ink-2); }
+    @media (max-width: 960px) {
+      .pillar-grid { grid-template-columns: 1fr; }
+      .subcat-grid { grid-template-columns: 1fr; }
+    }
+
     /* Showcase Cards */
     .cards-3 {
       display: grid;
@@ -996,45 +1022,104 @@
       <div class="hero">
         <div>
           <p style="margin:0 0 12px;font-size:13px;font-weight:600;color:#a1a1aa;">Bhavya Jayesh Ghunchala &middot; AMFI Registered MFD (ARN-334325)</p>
-          <h1 style="max-width:16ch;">Steady wealth, <span class="serif-accent">structured</span> for your family's goals.</h1>
-          <p style="max-width:52ch;">Personal guidance from Jamnagar across India for Mutual Funds, SIPs, Stocks, Insurance, and Fixed Deposits—built on transparent disclosures and disciplined long-term planning.</p>
+          <h1 style="max-width:17ch;">Steady wealth, <span class="serif-accent">protected</span> for every stage of family life.</h1>
+          <p style="max-width:54ch;">Build long-term wealth with <strong>Mutual Funds, SIP &amp; SWP</strong>, safeguard your family with <strong>Life, Health &amp; Motor Insurance</strong>, and anchor stability with <strong>Fixed Deposits</strong> &amp; <strong>Equity insights</strong>—all under one roof in Jamnagar.</p>
           <div class="hero-btns">
-            <button class="btn btn-white" onclick="scrollToLead('Mutual Funds')">Book a consultation</button>
-            <a href="#screener" class="btn btn-ghost">Open stock screener</a>
+            <button class="btn btn-white" onclick="scrollToLead('Mutual Funds')">Book family consultation</button>
+            <a href="#screener" class="btn btn-ghost">Open NSE stock screener</a>
           </div>
         </div>
 
         <div class="hero-visual" style="grid-template-columns:1fr;gap:14px;">
           <div class="hero-img-card" style="padding:22px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <span style="font-size:13px;font-weight:700;color:#fff;">Private Wealth Desk</span>
+              <span style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Family Wealth Framework</span>
               <span style="font-size:12px;color:#a1a1aa;">ARN-334325</span>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
               <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
-                <div style="font-size:12px;color:#a1a1aa;">Mutual Funds &amp; SIP</div>
-                <div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px;">Goal-Based Plans</div>
+                <div style="font-size:11px;color:#a1a1aa;">1. Grow</div>
+                <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">MF, SIP &amp; SWP</div>
               </div>
               <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
-                <div style="font-size:12px;color:#a1a1aa;">Protection &amp; Income</div>
-                <div style="font-size:15px;font-weight:700;color:#fff;margin-top:2px;">Insurance &amp; FDs</div>
+                <div style="font-size:11px;color:#a1a1aa;">2. Protect</div>
+                <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">Life, Health &amp; Motor</div>
+              </div>
+              <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
+                <div style="font-size:11px;color:#a1a1aa;">3. Stabilize</div>
+                <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">FDs &amp; Debt</div>
               </div>
             </div>
             <div style="font-size:12px;color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">
               <span>+91 9227 10 30 10</span>
-              <span>Jamnagar, Gujarat</span>
+              <span>117, Siddharth Shopping Centre, Jamnagar</span>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div class="hero-img-card">
-              <img src="assets/whey_protein.jpg" alt="Whey Protein Sector" style="height:110px;" />
+              <img src="assets/whey_protein.jpg" alt="Whey Protein Sector" style="height:105px;" />
               <div class="hero-img-cap" style="text-transform:none;">Sector Spotlight: Nutrition</div>
             </div>
             <div class="hero-img-card">
-              <img src="assets/whey_ingredients.jpg" alt="Specialty Ingredients" style="height:110px;" />
+              <img src="assets/whey_ingredients.jpg" alt="Specialty Ingredients" style="height:105px;" />
               <div class="hero-img-cap" style="text-transform:none;">NSE Live Screener (9 Stocks)</div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- AMFI INDUSTRY INSIGHTS -->
+      <div class="section-head" style="margin-top:6px;">
+        <div>
+          <h2>India Mutual Fund Industry Insights</h2>
+          <p>Verified industry participation data published by AMFI (October 2026).</p>
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:26px;">
+        <div class="kpi-card">
+          <div class="kpi-label">Industry Ending AUM</div>
+          <div class="kpi-val">&#8377;83.39 Lakh Cr</div>
+          <div class="kpi-sub">As of Oct 31, 2026 (AMFI)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Monthly Average AUM</div>
+          <div class="kpi-val">&#8377;85.17 Lakh Cr</div>
+          <div class="kpi-sub">October 2026 average asset base</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Monthly SIP Inflow</div>
+          <div class="kpi-val">&#8377;32,160 Cr</div>
+          <div class="kpi-sub">Oct 2026 (Sep peak: &#8377;32,490 Cr)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Retail SIP Consistency</div>
+          <div class="kpi-val">&#8377;32,000+ Cr/mo</div>
+          <div class="kpi-sub">Sustained across Aug&ndash;Oct 2026</div>
+        </div>
+      </div>
+
+      <!-- WHY YOU NEED ALL 3 PRODUCTS -->
+      <div class="section-head" style="margin-top:6px;">
+        <div>
+          <h2>Why You Need All 3 Pillars for Wealth &amp; Security</h2>
+          <p>True financial security requires growth, protection, and liquidity working together—not in isolation.</p>
+        </div>
+      </div>
+      <div class="pillar-grid">
+        <div class="panel">
+          <div class="service-icon">01</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Growth &amp; Cash Flow (MF, SIP &amp; SWP)</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);">Equity &amp; hybrid mutual funds help your savings outpace long-term inflation. Start with disciplined <strong>SIPs</strong> while earning, and transition smoothly to <strong>SWPs</strong> for regular retirement cash flow.</p>
+        </div>
+        <div class="panel">
+          <div class="service-icon">02</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Risk Shield (Life, Health &amp; Motor)</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);">One hospital bill, accident, or loss of income can force a family to break their long-term investments early. Comprehensive <strong>Insurance</strong> protects your SIPs so compounding stays uninterrupted.</p>
+        </div>
+        <div class="panel">
+          <div class="service-icon">03</div>
+          <h3 style="margin:0 0 8px;font-size:17px;">Stability &amp; Liquidity (FDs &amp; Debt)</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);"><strong>Fixed Deposits</strong> and liquid/debt funds provide emergency buffers and predictable capital preservation for near-term family expenses without equity market swings.</p>
         </div>
       </div>
 
@@ -1042,9 +1127,9 @@
       <div class="section-head" style="margin-top:8px;">
         <div>
           <h2>Financial products &amp; services</h2>
-          <p>Choose any service below to pre-fill your consultation request.</p>
+          <p>Choose any service below to pre-fill your family consultation request.</p>
         </div>
-        <button class="btn btn-outline" onclick="scrollToLead('SIP')">Request a callback</button>
+        <button class="btn btn-outline" onclick="scrollToLead('SIP')">Book family consultation</button>
       </div>
 
       <div class="services-grid">
@@ -1056,9 +1141,9 @@
         </article>
         <article class="service-card">
           <div class="service-icon">SIP</div>
-          <h3>SIP Planning</h3>
-          <p>Disciplined monthly investing starting from &#8377;500/month for retirement, education, or wealth building.</p>
-          <button class="service-cta" onclick="scrollToLead('SIP')">Start a SIP</button>
+          <h3>SIP &amp; SWP</h3>
+          <p>Build wealth via monthly SIPs from &#8377;500/mo, or generate steady monthly income via SWPs.</p>
+          <button class="service-cta" onclick="scrollToLead('SIP')">Start SIP / SWP</button>
         </article>
         <article class="service-card">
           <div class="service-icon">EQ</div>
@@ -1069,7 +1154,7 @@
         <article class="service-card">
           <div class="service-icon">IN</div>
           <h3>Insurance</h3>
-          <p>Term Life and Health protection solutions designed to safeguard your family against unforeseen risks.</p>
+          <p>Term Life, Family Health &amp; Motor/Vehicle protection designed to safeguard your family and assets.</p>
           <button class="service-cta" onclick="scrollToLead('Insurance')">Review Insurance</button>
         </article>
         <article class="service-card">
@@ -1078,6 +1163,50 @@
           <p>Corporate and Bank Fixed Deposits for conservative capital preservation and predictable cash flows.</p>
           <button class="service-cta" onclick="scrollToLead('Fixed Deposits')">Check FD Options</button>
         </article>
+      </div>
+
+      <!-- DETAILED SUB-CATEGORIES: MF/SIP/SWP & INSURANCE -->
+      <div class="subcat-grid">
+        <div class="panel">
+          <h3 style="margin:0 0 6px;font-size:19px;">Mutual Funds, SIP &amp; SWP — Why Start &amp; Categories</h3>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">SEBI-regulated, professionally managed, and built for long-term compounding &amp; liquidity.</p>
+          <div class="subcat-item">
+            <strong>Why SIP (Systematic Investment Plan)?</strong>
+            <span>Automates monthly investing, benefits from rupee-cost averaging during market dips, and harnesses compounding over 10&ndash;25 years without timing the market.</span>
+          </div>
+          <div class="subcat-item">
+            <strong>Why SWP (Systematic Withdrawal Plan)?</strong>
+            <span>Provides a fixed monthly payout from your accumulated corpus (ideal for retirement or passive income) while the remaining balance continues to stay invested.</span>
+          </div>
+          <div class="subcat-item">
+            <strong>Equity Funds (Long-Term Growth)</strong>
+            <span>Large Cap, Flexi Cap, Mid Cap, Small Cap &amp; ELSS (Section 80C tax-saving with 3-year lock-in).</span>
+          </div>
+          <div class="subcat-item">
+            <strong>Hybrid &amp; Debt Funds (Balance &amp; Stability)</strong>
+            <span>Balanced Advantage, Multi-Asset Allocation, Liquid Funds &amp; Corporate Bond Funds for short-to-medium goals.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin:0 0 6px;font-size:19px;">Insurance Protection — Why Cover &amp; Sub-Categories</h3>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">Protect your family's lifestyle and prevent forced liquidation of long-term investments.</p>
+          <div class="subcat-item">
+            <strong>Life Insurance (Pure Term &amp; Family Security)</strong>
+            <span>High sum assured at affordable premiums to replace family income, cover home/business loans, and secure children's education goals.</span>
+          </div>
+          <div class="subcat-item">
+            <strong>Health Insurance (Medical Inflation Shield)</strong>
+            <span>Individual &amp; Family Floater plans, Super Top-Ups, and Critical Illness riders covering hospitalization, cashless care, and rising medical costs.</span>
+          </div>
+          <div class="subcat-item">
+            <strong>Motor / Vehicle Insurance (Car &amp; Two-Wheeler)</strong>
+            <span>Comprehensive own-damage + mandatory Third-Party liability, Zero-Depreciation, Engine Protect, and Roadside Assistance add-ons.</span>
+          </div>
+          <div style="margin-top:14px;">
+            <button class="btn btn-outline" onclick="scrollToLead('Insurance')">Book Protection Review</button>
+          </div>
+        </div>
       </div>
 
       <!-- INTERACTIVE SIP CALCULATOR + DIRECT LEAD FORM -->
@@ -1154,12 +1283,26 @@
             </div>
 
             <div class="field">
+              <label for="leadFamilyNeed">Family Financial Consultation Need</label>
+              <select id="leadFamilyNeed">
+                <option value="Complete 3-Pillar Family Financial Plan (Wealth + Insurance + FD)">Complete 3-Pillar Family Plan (Wealth + Insurance + FD)</option>
+                <option value="First SIP & Long-Term Wealth Creation">First SIP &amp; Long-Term Wealth Creation</option>
+                <option value="Child Education / Marriage Goal Planning">Child Education / Marriage Goal Planning</option>
+                <option value="Retirement Corpus & Monthly SWP Income">Retirement Corpus &amp; Monthly SWP Income</option>
+                <option value="Health, Term Life & Motor Insurance Review">Health, Term Life &amp; Motor Insurance Review</option>
+                <option value="Fixed Deposits & Safe Short-Term Income">Fixed Deposits &amp; Safe Short-Term Income</option>
+              </select>
+            </div>
+
+            <div class="field">
               <label>Products Interested In</label>
               <div class="product-pills" id="leadProducts">
                 <button type="button" class="prod-pill selected" data-prod="Mutual Funds">Mutual Funds</button>
                 <button type="button" class="prod-pill" data-prod="SIP">SIP</button>
+                <button type="button" class="prod-pill" data-prod="SWP">SWP</button>
                 <button type="button" class="prod-pill" data-prod="Stocks">Stocks</button>
-                <button type="button" class="prod-pill" data-prod="Insurance">Insurance</button>
+                <button type="button" class="prod-pill" data-prod="Insurance">Life &amp; Health Insurance</button>
+                <button type="button" class="prod-pill" data-prod="Motor Insurance">Motor Insurance</button>
                 <button type="button" class="prod-pill" data-prod="Fixed Deposits">Fixed Deposits</button>
               </div>
             </div>
@@ -1972,6 +2115,7 @@
       const phone = document.getElementById("leadPhone").value.trim();
       const email = document.getElementById("leadEmail").value.trim();
       const budget = document.getElementById("leadBudget").value.trim();
+      const familyNeed = document.getElementById("leadFamilyNeed").value;
       const note = document.getElementById("leadNote").value.trim();
       const errEl = document.getElementById("leadError");
 
@@ -1986,10 +2130,11 @@
 
       const msg = [
         "Hello Bhavya Jayesh Ghunchala (ARN-334325),",
-        "I would like to inquire about your financial services:",
+        "I would like to book a family financial consultation:",
         `• Name: ${name}`,
         `• Mobile: ${phone}`,
         email ? `• Email: ${email}` : null,
+        `• Family Need: ${familyNeed}`,
         `• Interested In: ${prodText}`,
         budget ? `• Amount / SIP: ${budget}` : null,
         note ? `• Goal / Note: ${note}` : null
