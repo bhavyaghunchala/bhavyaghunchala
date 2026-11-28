@@ -1,0 +1,83 @@
+name: Update NSE Stock Prices Daily
+
+on:
+  schedule:
+    # Runs Mon-Fri at 04:00 UTC (09:30 IST), 07:00 UTC (12:30 IST), and 10:15 UTC (15:45 IST)
+    - cron: '0 4 * * 1-5'
+    - cron: '0 7 * * 1-5'
+    - cron: '15 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch live NSE prices
+        run: |
+          python3 - << 'EOF'
+          import json, re, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          tickers = ["PARAGMILK","ZYDUSWELL","HATSUN","HERITGFOOD","DODLA","FINEORG","GAEL","SHK","VIDHIING"]
+          ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent": ua})
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  return r.read().decode("utf-8", errors="ignore")
+
+          prices = {}
+          for t in tickers:
+              cmp, mcap, pe, hl = None, "—", "—", "—"
+              try:
+                  gf = fetch(f"https://www.google.com/finance/quote/{t}:NSE")
+                  m = re.search(r'YMlKec fxKbKc">(₹[0-9,.]+)<', gf) or re.search(r'jsname="Pdsbrc"[^>]*><span>(₹[0-9,.]+)</span>', gf)
+                  if m:
+                      cmp = m.group(1).strip()
+              except Exception:
+                  pass
+
+              sc = ""
+              for path in (f"https://www.screener.in/company/{t}/consolidated/", f"https://www.screener.in/company/{t}/"):
+                  try:
+                      html = fetch(path)
+                      if "Current Price" in html:
+                          sc = html
+                          break
+                  except Exception:
+                      pass
+
+              if sc:
+                  if not cmp:
+                      m = re.search(r'Current Price.*?<span class="number">([^<]+)</span>', sc, re.S)
+                      if m: cmp = "₹" + m.group(1).strip()
+                  m = re.search(r'Market Cap.*?<span class="number">([^<]+)</span>', sc, re.S)
+                  if m: mcap = "₹" + m.group(1).strip() + " Cr"
+                  m = re.search(r'Stock P/E.*?<span class="number">([^<]+)</span>', sc, re.S)
+                  if m: pe = m.group(1).strip()
+                  m = re.search(r'High / Low.*?<span class="number">([^<]+)</span>\s*/\s*<span class="number">([^<]+)</span>', sc, re.S)
+                  if m: hl = f"₹{m.group(1).strip()} / ₹{m.group(2).strip()}"
+
+              prices[t] = {"cmp": cmp or "N/A", "mcap": mcap, "pe": pe, "highLow": hl}
+
+          ist = timezone(timedelta(hours=5, minutes=30))
+          now_ist = datetime.now(ist).strftime("%Y-%m-%d %H:%M:%S +05:30")
+          payload = {"updatedAt": now_ist, "prices": prices}
+          with open("protein_stocks_live.js", "w", encoding="utf-8") as f:
+              f.write("window.LIVE_STOCK_PRICES = " + json.dumps(payload, indent=4, ensure_ascii=False) + ";\n")
+          print("Updated at", now_ist)
+          EOF
+
+      - name: Commit updated prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add protein_stocks_live.js
+          git diff --staged --quiet || git commit -m "chore: update NSE stock prices"
+          git push
