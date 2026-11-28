@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,7 +33,174 @@
       color: var(--ink);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.4s var(--ease), color 0.35s ease;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Liquid Glass Ambient Monochrome Orbs (Dark Theme) */
+    [data-theme="dark"] {
+      --bg: #050507;
+      --bg-soft: rgba(255, 255, 255, 0.05);
+      --bg-card: rgba(20, 20, 24, 0.56);
+      --ink: #f4f4f5;
+      --ink-2: #d4d4d8;
+      --muted: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.13);
+      --line-dark: rgba(255, 255, 255, 0.2);
+      --dark: #ffffff;
+      --dark-soft: rgba(255, 255, 255, 0.08);
+      --pos: #4ade80;
+      --pos-bg: rgba(34, 197, 94, 0.14);
+      --neg: #f87171;
+      --neg-bg: rgba(248, 113, 113, 0.14);
+    }
+    [data-theme="dark"] body::before,
+    [data-theme="dark"] body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: -1;
+    }
+    [data-theme="dark"] body::before {
+      width: 560px;
+      height: 560px;
+      top: -160px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0) 70%);
+    }
+    [data-theme="dark"] body::after {
+      width: 520px;
+      height: 520px;
+      bottom: -180px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(200,210,230,0.10) 0%, rgba(255,255,255,0) 70%);
+    }
+
+    /* Liquid Glass Surfaces */
+    [data-theme="dark"] .navbar {
+      background: rgba(10, 10, 14, 0.62);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    [data-theme="dark"] .mobile-drawer {
+      background: rgba(12, 12, 16, 0.92);
+      backdrop-filter: blur(24px);
+    }
+    [data-theme="dark"] .hero,
+    [data-theme="dark"] .dark-panel {
+      background: linear-gradient(145deg, rgba(28, 28, 34, 0.72), rgba(10, 10, 14, 0.85));
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    [data-theme="dark"] .kpi-card,
+    [data-theme="dark"] .service-card,
+    [data-theme="dark"] .product-card,
+    [data-theme="dark"] .lead-panel,
+    [data-theme="dark"] .panel,
+    [data-theme="dark"] .pipe-step,
+    [data-theme="dark"] .table-wrap,
+    [data-theme="dark"] .metric-box {
+      background: rgba(22, 22, 27, 0.56);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    [data-theme="dark"] .service-card:hover,
+    [data-theme="dark"] .product-card:hover,
+    [data-theme="dark"] .kpi-card:hover {
+      background: rgba(32, 32, 40, 0.68);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 20px 44px rgba(0, 0, 0, 0.6);
+    }
+    [data-theme="dark"] .brand-mark,
+    [data-theme="dark"] .service-icon,
+    [data-theme="dark"] .pipe-num,
+    [data-theme="dark"] .nav-link.active,
+    [data-theme="dark"] .tab-btn.active,
+    [data-theme="dark"] .prod-pill.selected,
+    [data-theme="dark"] .badge-dark,
+    [data-theme="dark"] .ticker-link,
+    [data-theme="dark"] .btn {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+    [data-theme="dark"] .btn-outline,
+    [data-theme="dark"] .btn-ghost,
+    [data-theme="dark"] .tab-btn,
+    [data-theme="dark"] .service-cta,
+    [data-theme="dark"] .prod-pill,
+    [data-theme="dark"] .profile-link,
+    [data-theme="dark"] .hamburger {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f4f4f5;
+      border-color: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="dark"] .btn-outline:hover,
+    [data-theme="dark"] .service-cta:hover,
+    [data-theme="dark"] .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+    [data-theme="dark"] .btn-white {
+      background: #ffffff;
+      color: #09090b;
+      border-color: #ffffff;
+    }
+    [data-theme="dark"] th {
+      background: rgba(255, 255, 255, 0.05);
+      color: #a1a1aa;
+    }
+    [data-theme="dark"] tbody tr:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    [data-theme="dark"] .field input,
+    [data-theme="dark"] .field select,
+    [data-theme="dark"] .field textarea,
+    [data-theme="dark"] .search-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f4f4f5;
+    }
+    [data-theme="dark"] .field input::placeholder,
+    [data-theme="dark"] .field textarea::placeholder,
+    [data-theme="dark"] .search-box::placeholder {
+      color: #71717a;
+    }
+    [data-theme="dark"] .logo-box,
+    [data-theme="dark"] .profile-logo {
+      background: #ffffff;
+      color: #09090b;
+    }
+    [data-theme="dark"] #welcomeOverlay {
+      background: #050507;
+    }
+
+    .theme-btn {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s var(--ease);
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
 
     /* Welcome Curtain Animation */
     #welcomeOverlay {
@@ -792,6 +959,7 @@
 
       <div class="nav-actions">
         <span class="status-pill" id="liveStatusPill">Loading live prices...</span>
+        <button class="theme-btn" id="themeToggle" title="Switch Light / Liquid Dark theme">&#9728; Light</button>
         <button class="btn" id="refreshBtn" title="Fetch latest live NSE prices">&#x21bb; Refresh Prices</button>
         <button class="hamburger" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
       </div>
@@ -802,7 +970,10 @@
       <a href="#screener" class="nav-link" data-page="screener">Stock Screener</a>
       <a href="#supply-chain" class="nav-link" data-page="supply-chain">Supply Chain &amp; Products</a>
       <a href="#compliance" class="nav-link" data-page="compliance">Disclosures &amp; Contact</a>
-      <span class="status-pill" id="liveStatusPillMobile" style="display:inline-block;">Loading live prices...</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="theme-btn" id="themeToggleMobile">&#9728; Switch Theme</button>
+        <span class="status-pill" id="liveStatusPillMobile" style="display:inline-block;">Loading live prices...</span>
+      </div>
     </div>
   </header>
 
@@ -1800,6 +1971,28 @@
         window.location.href = `mailto:bhavya_ghunchala@yahoo.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
       }
     }
+
+    // Theme Switcher (Liquid Dark <-> Editorial Light)
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("bjg_theme", theme);
+      const label = theme === "dark" ? "☀ Light" : "☾ Liquid Dark";
+      const btn1 = document.getElementById("themeToggle");
+      const btn2 = document.getElementById("themeToggleMobile");
+      if (btn1) btn1.textContent = label;
+      if (btn2) btn2.textContent = label;
+    }
+
+    const savedTheme = localStorage.getItem("bjg_theme") || "dark";
+    applyTheme(savedTheme);
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+    document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
 
     renderScreener();
     navigate();
