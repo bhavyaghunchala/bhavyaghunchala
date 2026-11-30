@@ -1320,9 +1320,8 @@
       </nav>
 
       <div class="nav-actions">
-        <span class="status-pill" id="liveStatusPill">Loading live prices...</span>
         <button class="theme-btn" id="themeToggle" title="Switch Light / Liquid Dark theme">&#9728; Light</button>
-        <button class="btn" id="refreshBtn" title="Fetch latest live NSE prices">&#x21bb; Refresh Prices</button>
+        <button class="btn" id="refreshBtn" style="min-width:142px;" title="Fetch latest live NSE prices">&#x21bb; Refresh Prices</button>
         <button class="hamburger" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
       </div>
     </div>
@@ -1334,7 +1333,6 @@
       <a href="#compliance" class="nav-link" data-page="compliance">Disclosures &amp; Contact</a>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button class="theme-btn" id="themeToggleMobile">&#9728; Switch Theme</button>
-        <span class="status-pill" id="liveStatusPillMobile" style="display:inline-block;">Loading live prices...</span>
       </div>
     </div>
   </header>
@@ -2194,11 +2192,6 @@
     }
 
     function renderScreener() {
-      const live = window.LIVE_STOCK_PRICES || { updatedAt: "Not loaded", prices: {} };
-      const statusText = `Prices Updated: ${live.updatedAt}`;
-      document.getElementById("liveStatusPill").textContent = statusText;
-      document.getElementById("liveStatusPillMobile").textContent = statusText;
-
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       let list = stocks.map(enrich).filter(s => {
         const catOk = currentCat === "All" || s.category === currentCat;
@@ -2227,9 +2220,9 @@
             </div>
           </td>
           <td>
-            <strong style="font-size:15px;">${s.cmp}</strong>
-            <div class="sub-metric">MCap: ${s.mcap} &bull; P/E: ${s.pe}</div>
-            <div class="sub-metric">52W H/L: ${s.highLow}</div>
+            <strong id="cmp-${s.ticker}" style="font-size:15px;">${s.cmp}</strong>
+            <div id="mcap-${s.ticker}" class="sub-metric">MCap: ${s.mcap} &bull; P/E: ${s.pe}</div>
+            <div id="hl-${s.ticker}" class="sub-metric">52W H/L: ${s.highLow}</div>
           </td>
           <td>
             <span class="badge ${s.category === 'Dairy & Whey' ? 'badge-dark' : ''}">${s.category}</span>
@@ -2340,20 +2333,57 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function reloadLivePrices() {
+    function patchPricesInPlace() {
+      stocks.forEach(base => {
+        const s = enrich(base);
+        const cmpEl = document.getElementById("cmp-" + s.ticker);
+        const mcapEl = document.getElementById("mcap-" + s.ticker);
+        const hlEl = document.getElementById("hl-" + s.ticker);
+        if (cmpEl && cmpEl.textContent !== s.cmp) cmpEl.textContent = s.cmp;
+        const mcapText = `MCap: ${s.mcap} • P/E: ${s.pe}`;
+        if (mcapEl && mcapEl.textContent !== mcapText) mcapEl.textContent = mcapText;
+        const hlText = `52W H/L: ${s.highLow}`;
+        if (hlEl && hlEl.textContent !== hlText) hlEl.textContent = hlText;
+      });
+      if (location.hash.startsWith("#company/")) {
+        renderCompanyProfile(location.hash.split("/")[1]);
+      }
+    }
+
+    async function reloadLivePrices(manual = false) {
       const btn = document.getElementById("refreshBtn");
-      btn.disabled = true;
-      btn.textContent = "⟳ Refreshing...";
+      if (manual) {
+        btn.disabled = true;
+        btn.textContent = "⟳ Refreshing...";
+      }
       try {
-        const resp = await fetch("http://127.0.0.1:8765/api/refresh?t=" + Date.now(), { cache: "no-store" });
-        if (resp.ok) {
-          window.LIVE_STOCK_PRICES = await resp.json();
-          renderScreener();
-          if (location.hash.startsWith("#company/")) renderCompanyProfile(location.hash.split("/")[1]);
-          btn.textContent = "✓ Updated!";
-          setTimeout(() => { btn.textContent = "↻ Refresh Prices"; }, 2000);
-          btn.disabled = false;
-          return;
+        const isLocal = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
+        if (isLocal && manual) {
+          const resp = await fetch("http://127.0.0.1:8765/api/refresh?t=" + Date.now(), { cache: "no-store" });
+          if (resp.ok) {
+            window.LIVE_STOCK_PRICES = await resp.json();
+            patchPricesInPlace();
+            btn.textContent = "✓ Updated!";
+            setTimeout(() => { btn.textContent = "↻ Refresh Prices"; }, 1800);
+            btn.disabled = false;
+            return;
+          }
+        }
+        if (location.protocol.startsWith("http")) {
+          const url = "https://raw.githubusercontent.com/bhavyaghunchala/bhavyaghunchala/main/protein_stocks_live.js?t=" + Date.now();
+          const resp = await fetch(url, { cache: "no-store" });
+          if (resp.ok) {
+            const raw = await resp.text();
+            const jsonStr = raw.replace(/^window\.LIVE_STOCK_PRICES\s*=\s*/, "").replace(/;\s*$/, "");
+            window.LIVE_STOCK_PRICES = JSON.parse(jsonStr);
+            patchPricesInPlace();
+            if (manual) {
+              btn.textContent = "✓ Updated!";
+              setTimeout(() => { btn.textContent = "↻ Refresh Prices"; }, 1800);
+              btn.disabled = false;
+            }
+            return;
+          }
         }
       } catch (e) {}
 
@@ -2363,20 +2393,24 @@
       s.id = "livePricesScript";
       s.src = "protein_stocks_live.js?t=" + Date.now();
       s.onload = () => {
-        renderScreener();
-        if (location.hash.startsWith("#company/")) renderCompanyProfile(location.hash.split("/")[1]);
-        btn.textContent = "↻ Refresh Prices";
-        btn.disabled = false;
+        patchPricesInPlace();
+        if (manual) {
+          btn.textContent = "✓ Updated!";
+          setTimeout(() => { btn.textContent = "↻ Refresh Prices"; }, 1800);
+          btn.disabled = false;
+        }
       };
       s.onerror = () => {
-        btn.textContent = "↻ Refresh Prices";
-        btn.disabled = false;
+        if (manual) {
+          btn.textContent = "↻ Refresh Prices";
+          btn.disabled = false;
+        }
       };
       document.body.appendChild(s);
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", reloadLivePrices);
-    setInterval(reloadLivePrices, 60000);
+    document.getElementById("refreshBtn").addEventListener("click", () => reloadLivePrices(true));
+    setInterval(() => reloadLivePrices(false), 60000);
 
     document.getElementById("menuToggle").addEventListener("click", () => {
       document.getElementById("mobileDrawer").classList.toggle("open");
