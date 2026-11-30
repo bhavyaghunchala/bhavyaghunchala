@@ -152,6 +152,9 @@
       background: #ffffff;
       color: #09090b;
       border-color: #ffffff;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
     }
     [data-theme="dark"] .btn-outline,
     [data-theme="dark"] .btn-ghost,
@@ -335,6 +338,9 @@
       background: #0a0a0a;
       color: #ffffff;
       border-color: #0a0a0a;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
 
     /* Luxury Gold Touch & Continuous Shine Animation for Navbar Brand */
@@ -883,15 +889,20 @@
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); }
     .product-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .prod-pill {
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      background-clip: padding-box;
       border: 1px solid var(--line);
       background: var(--bg-soft);
       color: var(--ink);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.25;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .prod-pill.selected { background: var(--dark); color: #fff; border-color: var(--dark); }
 
