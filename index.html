@@ -575,13 +575,75 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .range-group { margin-bottom: 16px; }
-    .range-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #d4d4d8; }
-    .range-top strong { color: #fff; font-size: 14px; }
+    .range-group { margin-bottom: 20px; }
+    .range-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 10px; color: #d4d4d8; }
+    .range-top strong { color: #fff; font-size: 15px; font-weight: 700; }
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      accent-color: #ffffff;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(228, 228, 231, 0.65) var(--range-pct, 50%),
+        rgba(255, 255, 255, 0.12) var(--range-pct, 50%),
+        rgba(255, 255, 255, 0.08) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.08);
+      outline: none;
       cursor: pointer;
+      transition: background 0.12s ease, border-color 0.2s ease;
+    }
+    input[type="range"]:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 34px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 100%);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.28),
+        0 6px 18px rgba(0, 0, 0, 0.52);
+      cursor: grab;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.22) 100%);
+    }
+    input[type="range"]:active::-webkit-slider-thumb {
+      cursor: grabbing;
+      transform: scale(1.16, 1.08);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.2),
+        0 10px 26px rgba(255, 255, 255, 0.22),
+        0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 34px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.16) 100%);
+      backdrop-filter: blur(12px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), 0 6px 18px rgba(0, 0, 0, 0.52);
+      cursor: grab;
+      transition: transform 0.22s var(--ease);
+    }
+    input[type="range"]:active::-moz-range-thumb {
+      cursor: grabbing;
+      transform: scale(1.14, 1.06);
     }
     .sip-result-box {
       background: #141416;
@@ -2076,6 +2138,13 @@
       document.getElementById("sipInvested").textContent = fmtINRCompact(inv);
       document.getElementById("sipGain").textContent = fmtINRCompact(gain);
       document.getElementById("sipTotal").textContent = fmtINRCompact(fv);
+
+      ["sipAmt", "sipYears", "sipRate"].forEach(id => {
+        const el = document.getElementById(id);
+        const min = parseFloat(el.min), max = parseFloat(el.max), val = parseFloat(el.value);
+        const pct = ((val - min) / (max - min)) * 100;
+        el.style.setProperty("--range-pct", pct.toFixed(2) + "%");
+      });
     }
 
     ["sipAmt", "sipYears", "sipRate"].forEach(id => {
