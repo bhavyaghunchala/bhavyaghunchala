@@ -28,7 +28,11 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
+    }
     body {
       margin: 0;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -39,7 +43,11 @@
       font-variant-numeric: tabular-nums;
       transition: background 0.4s var(--ease), color 0.35s ease;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    .container > *, .hero > *, .sip-lead-grid > *, .pillar-grid > *, .subcat-grid > *, .profile-grid > * {
+      min-width: 0;
     }
     .serif-accent {
       font-family: "Instrument Serif", Georgia, serif;
@@ -236,14 +244,30 @@
       background: radial-gradient(circle, rgba(71, 85, 105, 0.11) 0%, rgba(255, 255, 255, 0) 70%);
     }
     [data-theme="light"] .navbar {
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(26px) saturate(180%);
       -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="light"] .nav-link {
+      color: #3f3f46;
+    }
+    [data-theme="light"] .nav-link:hover {
+      color: #0a0a0a;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="light"] .nav-link.active {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    [data-theme="light"] .hamburger {
+      background: rgba(255, 255, 255, 0.72);
+      color: #0a0a0a;
+      border-color: rgba(15, 23, 42, 0.14);
     }
     [data-theme="light"] .mobile-drawer {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(24px) saturate(180%);
     }
     [data-theme="light"] .hero,
@@ -1273,22 +1297,47 @@
       gap: 10px;
     }
 
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .contact-pill {
+      max-width: 100%;
+      white-space: normal;
+      word-break: break-word;
+    }
+
     /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+      .hamburger { display: grid; place-items: center; }
       .hero { grid-template-columns: 1fr; padding: 30px 24px; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .cards-3 { grid-template-columns: 1fr; }
       .pipeline { grid-template-columns: repeat(2, 1fr); }
       .profile-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 820px) {
-      .nav-links, .status-pill { display: none; }
-      .hamburger { display: grid; place-items: center; }
-      .nav-inner { padding: 12px 16px; }
-      .container { padding: 20px 16px 48px; }
+    @media (max-width: 640px) {
+      .status-pill, #refreshBtn { display: none; }
+      .nav-inner { padding: 10px 14px; gap: 8px; }
+      .brand { gap: 8px; min-width: 0; flex: 1; }
+      .brand-mark { width: 28px; height: 28px; font-size: 11px; flex-shrink: 0; }
+      .brand-name-gold { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+      .brand-sub-gold { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+      .nav-actions { gap: 6px; flex-shrink: 0; }
+      .theme-btn { padding: 6px 10px; font-size: 11px; }
+      .hamburger { width: 34px; height: 34px; font-size: 16px; }
+      .container { padding: 16px 14px 42px; }
+      .hero { padding: 22px 18px; border-radius: 16px; gap: 20px; }
+      .framework-grid { grid-template-columns: 1fr; }
+      .dark-panel, .lead-panel, .panel { padding: 18px; }
       .search-box { width: 100%; min-width: 0; }
       .pipeline { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: 1fr; }
+      .metric-grid-4 { grid-template-columns: 1fr; }
+      .footer-shell { padding: 22px 14px 32px; }
     }
   </style>
 </head>
@@ -1337,8 +1386,9 @@
       <a href="#screener" class="nav-link" data-page="screener">NSE Stock Screener</a>
       <a href="#supply-chain" class="nav-link" data-page="supply-chain">Supply Chain &amp; Products</a>
       <a href="#compliance" class="nav-link" data-page="compliance">Disclosures &amp; Contact</a>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px;">
         <button class="theme-btn" id="themeToggleMobile">&#9728; Switch Theme</button>
+        <button class="btn" id="refreshBtnMobile" style="padding:7px 14px;font-size:12px;" onclick="reloadLivePrices(true)">&#x21bb; Refresh Prices</button>
       </div>
     </div>
   </header>
@@ -1363,7 +1413,7 @@
               <span style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Family Wealth Framework</span>
               <span style="font-size:12px;color:#a1a1aa;">ARN-334325</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+            <div class="framework-grid">
               <a href="#mutual-funds" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
                 <div style="font-size:11px;color:#a1a1aa;">1. Grow</div>
                 <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">MF, SIP &amp; SWP</div>
