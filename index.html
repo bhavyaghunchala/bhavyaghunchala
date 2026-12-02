@@ -419,6 +419,83 @@
     }
     .theme-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
 
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .lang-switch {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .lang-switch {
+      background: rgba(255, 255, 255, 0.62);
+      border-color: rgba(15, 23, 42, 0.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .lang-pill {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-pill:hover { color: var(--ink); }
+    [data-theme="dark"] .lang-pill { color: #d4d4d8; }
+    [data-theme="dark"] .lang-pill:hover { color: #ffffff; }
+    [data-theme="dark"] .lang-pill.active {
+      background: #ffffff;
+      color: #09090b;
+    }
+    [data-theme="light"] .lang-pill { color: #3f3f46; }
+    [data-theme="light"] .lang-pill:hover { color: #0a0a0a; }
+    [data-theme="light"] .lang-pill.active {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    .lang-cycle-btn {
+      display: none;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--ink);
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .lang-cycle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f4f5;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    [data-theme="light"] .lang-cycle-btn {
+      background: rgba(255, 255, 255, 0.72);
+      color: #0a0a0a;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
     /* Welcome Curtain Animation */
     #welcomeOverlay {
       position: fixed;
@@ -1327,7 +1404,7 @@
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 1180px) {
+    @media (max-width: 1280px) {
       .nav-links { display: none; }
       .hamburger { display: grid; place-items: center; }
       .hero { grid-template-columns: 1fr; padding: 30px 24px; }
@@ -1337,7 +1414,8 @@
       .profile-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .status-pill, #refreshBtn { display: none; }
+      .status-pill, #refreshBtn, #langSwitchDesktop { display: none; }
+      .lang-cycle-btn { display: inline-flex; align-items: center; }
       .nav-inner { padding: 10px 14px; gap: 8px; }
       .brand { gap: 8px; min-width: 0; flex: 1; }
       .brand-mark { width: 28px; height: 28px; font-size: 11px; flex-shrink: 0; }
@@ -1379,33 +1457,44 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#overview" class="nav-link" data-page="overview">Home</a>
-        <a href="#mutual-funds" class="nav-link" data-page="mutual-funds">MF &amp; SIP</a>
-        <a href="#insurance" class="nav-link" data-page="insurance">Insurance</a>
-        <a href="#fixed-deposits" class="nav-link" data-page="fixed-deposits">Fixed Deposits</a>
-        <a href="#screener" class="nav-link" data-page="screener">Stocks</a>
-        <a href="#supply-chain" class="nav-link" data-page="supply-chain">Supply Chain</a>
-        <a href="#compliance" class="nav-link" data-page="compliance">Disclosures</a>
+        <a href="#overview" class="nav-link" data-page="overview" data-i18n="nav_home">Home</a>
+        <a href="#mutual-funds" class="nav-link" data-page="mutual-funds" data-i18n="nav_mf">MF &amp; SIP</a>
+        <a href="#insurance" class="nav-link" data-page="insurance" data-i18n="nav_ins">Insurance</a>
+        <a href="#fixed-deposits" class="nav-link" data-page="fixed-deposits" data-i18n="nav_fd">Fixed Deposits</a>
+        <a href="#screener" class="nav-link" data-page="screener" data-i18n="nav_stocks">Stocks</a>
+        <a href="#supply-chain" class="nav-link" data-page="supply-chain" data-i18n="nav_supply">Supply Chain</a>
+        <a href="#compliance" class="nav-link" data-page="compliance" data-i18n="nav_comp">Disclosures</a>
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switch" id="langSwitchDesktop" role="group" aria-label="Language">
+          <button type="button" class="lang-pill active" data-lang="en">EN</button>
+          <button type="button" class="lang-pill" data-lang="hi">हिं</button>
+          <button type="button" class="lang-pill" data-lang="gu">ગુજ</button>
+        </div>
+        <button type="button" class="lang-cycle-btn" id="langCycleBtn" title="Switch Language">EN</button>
         <button class="theme-btn" id="themeToggle" title="Switch Light / Liquid Dark theme">&#9728; Light</button>
-        <button class="btn" id="refreshBtn" style="min-width:142px;" title="Fetch latest live NSE prices">&#x21bb; Refresh Prices</button>
+        <button class="btn" id="refreshBtn" style="min-width:142px;" data-i18n="btn_refresh" title="Fetch latest live NSE prices">&#x21bb; Refresh Prices</button>
         <button class="hamburger" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
       </div>
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#overview" class="nav-link" data-page="overview">Home</a>
-      <a href="#mutual-funds" class="nav-link" data-page="mutual-funds">Mutual Funds, SIP &amp; SWP</a>
-      <a href="#insurance" class="nav-link" data-page="insurance">Insurance (Life, Health, Motor)</a>
-      <a href="#fixed-deposits" class="nav-link" data-page="fixed-deposits">Fixed Deposits</a>
-      <a href="#screener" class="nav-link" data-page="screener">NSE Stock Screener</a>
-      <a href="#supply-chain" class="nav-link" data-page="supply-chain">Supply Chain &amp; Products</a>
-      <a href="#compliance" class="nav-link" data-page="compliance">Disclosures &amp; Contact</a>
+      <a href="#overview" class="nav-link" data-page="overview" data-i18n="nav_home">Home</a>
+      <a href="#mutual-funds" class="nav-link" data-page="mutual-funds" data-i18n="mnav_mf">Mutual Funds, SIP &amp; SWP</a>
+      <a href="#insurance" class="nav-link" data-page="insurance" data-i18n="mnav_ins">Insurance (Life, Health, Motor)</a>
+      <a href="#fixed-deposits" class="nav-link" data-page="fixed-deposits" data-i18n="mnav_fd">Fixed Deposits</a>
+      <a href="#screener" class="nav-link" data-page="screener" data-i18n="mnav_stocks">NSE Stock Screener</a>
+      <a href="#supply-chain" class="nav-link" data-page="supply-chain" data-i18n="mnav_supply">Supply Chain &amp; Products</a>
+      <a href="#compliance" class="nav-link" data-page="compliance" data-i18n="mnav_comp">Disclosures &amp; Contact</a>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px;">
+        <div class="lang-switch" id="langSwitchMobile" role="group" aria-label="Language">
+          <button type="button" class="lang-pill active" data-lang="en">English</button>
+          <button type="button" class="lang-pill" data-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-pill" data-lang="gu">ગુજરાતી</button>
+        </div>
         <button class="theme-btn" id="themeToggleMobile">&#9728; Switch Theme</button>
-        <button class="btn" id="refreshBtnMobile" style="padding:7px 14px;font-size:12px;" onclick="reloadLivePrices(true)">&#x21bb; Refresh Prices</button>
+        <button class="btn" id="refreshBtnMobile" style="padding:7px 14px;font-size:12px;" data-i18n="btn_refresh" onclick="reloadLivePrices(true)">&#x21bb; Refresh Prices</button>
       </div>
     </div>
   </header>
@@ -1415,38 +1504,38 @@
     <section id="page-overview" class="page">
       <div class="hero">
         <div>
-          <p style="margin:0 0 12px;font-size:13px;font-weight:600;color:#a1a1aa;">Bhavya Jayesh Ghunchala &middot; AMFI Registered MFD (ARN-334325)</p>
-          <h1 style="max-width:17ch;">Steady wealth, <span class="serif-accent">protected</span> for every stage of family life.</h1>
-          <p style="max-width:54ch;">One trusted advisory desk in Jamnagar for <strong>Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, <strong>Fixed Deposits</strong>, and <strong>Equity Insights</strong>—structured around your family's goals.</p>
+          <p data-i18n="hero_kicker" style="margin:0 0 12px;font-size:13px;font-weight:600;color:#a1a1aa;">Bhavya Jayesh Ghunchala &middot; AMFI Registered MFD (ARN-334325)</p>
+          <h1 data-i18n-html="hero_h1" style="max-width:17ch;">Steady wealth, <span class="serif-accent">protected</span> for every stage of family life.</h1>
+          <p data-i18n-html="hero_lead" style="max-width:54ch;">One trusted advisory desk in Jamnagar for <strong>Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, <strong>Fixed Deposits</strong>, and <strong>Equity Insights</strong>—structured around your family's goals.</p>
           <div class="hero-btns">
-            <button class="btn btn-white" onclick="scrollToLead('Mutual Funds')">Book family consultation</button>
-            <a href="#mutual-funds" class="btn btn-ghost">Explore MF &amp; SIP Calculator</a>
+            <button class="btn btn-white" data-i18n="hero_cta1" onclick="scrollToLead('Mutual Funds')">Book family consultation</button>
+            <a href="#mutual-funds" class="btn btn-ghost" data-i18n="hero_cta2">Explore MF &amp; SIP Calculator</a>
           </div>
         </div>
 
         <div class="hero-visual" style="grid-template-columns:1fr;gap:14px;">
           <div class="hero-img-card" style="padding:22px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <span style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Family Wealth Framework</span>
+              <span data-i18n="fw_title" style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Family Wealth Framework</span>
               <span style="font-size:12px;color:#a1a1aa;">ARN-334325</span>
             </div>
             <div class="framework-grid">
               <a href="#mutual-funds" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div style="font-size:11px;color:#a1a1aa;">1. Grow</div>
-                <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">MF, SIP &amp; SWP</div>
+                <div data-i18n="fw_1_k" style="font-size:11px;color:#a1a1aa;">1. Grow</div>
+                <div data-i18n="fw_1_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">MF, SIP &amp; SWP</div>
               </a>
               <a href="#insurance" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div style="font-size:11px;color:#a1a1aa;">2. Protect</div>
-                <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">Life, Health &amp; Motor</div>
+                <div data-i18n="fw_2_k" style="font-size:11px;color:#a1a1aa;">2. Protect</div>
+                <div data-i18n="fw_2_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">Life, Health &amp; Motor</div>
               </a>
               <a href="#fixed-deposits" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div style="font-size:11px;color:#a1a1aa;">3. Stabilize</div>
-                <div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">FDs &amp; Debt</div>
+                <div data-i18n="fw_3_k" style="font-size:11px;color:#a1a1aa;">3. Stabilize</div>
+                <div data-i18n="fw_3_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">FDs &amp; Debt</div>
               </a>
             </div>
             <div style="font-size:12px;color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">
               <span>+91 9227 10 30 10</span>
-              <span>117, Siddharth Shopping Centre, Jamnagar</span>
+              <span data-i18n="office_short">117, Siddharth Shopping Centre, Jamnagar</span>
             </div>
           </div>
         </div>
@@ -1455,84 +1544,84 @@
       <!-- WHY YOU NEED ALL 3 PRODUCTS -->
       <div class="section-head" style="margin-top:6px;">
         <div>
-          <h2>Why You Need All 3 Pillars for Wealth &amp; Security</h2>
-          <p>True financial security requires growth, protection, and liquidity working together—not in isolation.</p>
+          <h2 data-i18n="pil_head">Why You Need All 3 Pillars for Wealth &amp; Security</h2>
+          <p data-i18n="pil_sub">True financial security requires growth, protection, and liquidity working together—not in isolation.</p>
         </div>
       </div>
       <div class="pillar-grid">
         <div class="panel">
           <div class="service-icon">01</div>
-          <h3 style="margin:0 0 8px;font-size:17px;">Growth &amp; Cash Flow (MF, SIP &amp; SWP)</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Equity &amp; hybrid mutual funds help your savings outpace long-term inflation. Build corpus with <strong>SIPs</strong> and draw monthly income via <strong>SWPs</strong>.</p>
-          <a href="#mutual-funds" class="btn btn-outline" style="font-size:12px;padding:6px 12px;">Explore MF, SIP &amp; SWP</a>
+          <h3 data-i18n="pil_1_t" style="margin:0 0 8px;font-size:17px;">Growth &amp; Cash Flow (MF, SIP &amp; SWP)</h3>
+          <p data-i18n-html="pil_1_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Equity &amp; hybrid mutual funds help your savings outpace long-term inflation. Build corpus with <strong>SIPs</strong> and draw monthly income via <strong>SWPs</strong>.</p>
+          <a href="#mutual-funds" class="btn btn-outline" data-i18n="pil_1_cta" style="font-size:12px;padding:6px 12px;">Explore MF, SIP &amp; SWP</a>
         </div>
         <div class="panel">
           <div class="service-icon">02</div>
-          <h3 style="margin:0 0 8px;font-size:17px;">Risk Shield (Life, Health &amp; Motor)</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">One hospital bill, accident, or loss of income can force early withdrawal of investments. <strong>Insurance</strong> protects your family and keeps your SIPs uninterrupted.</p>
-          <a href="#insurance" class="btn btn-outline" style="font-size:12px;padding:6px 12px;">Explore Insurance</a>
+          <h3 data-i18n="pil_2_t" style="margin:0 0 8px;font-size:17px;">Risk Shield (Life, Health &amp; Motor)</h3>
+          <p data-i18n-html="pil_2_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">One hospital bill, accident, or loss of income can force early withdrawal of investments. <strong>Insurance</strong> protects your family and keeps your SIPs uninterrupted.</p>
+          <a href="#insurance" class="btn btn-outline" data-i18n="pil_2_cta" style="font-size:12px;padding:6px 12px;">Explore Insurance</a>
         </div>
         <div class="panel">
           <div class="service-icon">03</div>
-          <h3 style="margin:0 0 8px;font-size:17px;">Stability &amp; Liquidity (FDs &amp; Debt)</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);"><strong>Fixed Deposits</strong> provide emergency buffers and predictable capital preservation for near-term family goals without equity market swings.</p>
-          <a href="#fixed-deposits" class="btn btn-outline" style="font-size:12px;padding:6px 12px;">Explore Fixed Deposits</a>
+          <h3 data-i18n="pil_3_t" style="margin:0 0 8px;font-size:17px;">Stability &amp; Liquidity (FDs &amp; Debt)</h3>
+          <p data-i18n-html="pil_3_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);"><strong>Fixed Deposits</strong> provide emergency buffers and predictable capital preservation for near-term family goals without equity market swings.</p>
+          <a href="#fixed-deposits" class="btn btn-outline" data-i18n="pil_3_cta" style="font-size:12px;padding:6px 12px;">Explore Fixed Deposits</a>
         </div>
       </div>
 
       <!-- 5 FINANCIAL PRODUCTS SHOWCASE -->
       <div class="section-head" style="margin-top:8px;">
         <div>
-          <h2>Product Offerings</h2>
-          <p>Click any product to explore full details, or start a consultation directly below.</p>
+          <h2 data-i18n="prod_head">Product Offerings</h2>
+          <p data-i18n="prod_sub">Click any product to explore full details, or start a consultation directly below.</p>
         </div>
-        <button class="btn btn-outline" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
+        <button class="btn btn-outline" data-i18n="prod_cb" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
       </div>
 
       <div class="services-grid">
         <article class="service-card">
           <div class="service-icon">MF</div>
-          <h3>Mutual Funds</h3>
-          <p>Equity, Hybrid &amp; Debt Regular Plans matched to your risk profile, tax bracket, and goals.</p>
+          <h3 data-i18n="sc_mf_t">Mutual Funds</h3>
+          <p data-i18n="sc_mf_d">Equity, Hybrid &amp; Debt Regular Plans matched to your risk profile, tax bracket, and goals.</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a href="#mutual-funds" class="service-cta" style="text-decoration:none;flex:1;">Details</a>
-            <button class="service-cta" style="flex:1;" onclick="scrollToLead('Mutual Funds')">Inquire</button>
+            <a href="#mutual-funds" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
+            <button class="service-cta" data-i18n="btn_inquire" style="flex:1;" onclick="scrollToLead('Mutual Funds')">Inquire</button>
           </div>
         </article>
         <article class="service-card">
           <div class="service-icon">SIP</div>
-          <h3>SIP &amp; SWP</h3>
-          <p>Automated monthly wealth building from &#8377;500/mo, or steady monthly SWP retirement payouts.</p>
+          <h3 data-i18n="sc_sip_t">SIP &amp; SWP</h3>
+          <p data-i18n="sc_sip_d">Automated monthly wealth building from &#8377;500/mo, or steady monthly SWP retirement payouts.</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a href="#mutual-funds" class="service-cta" style="text-decoration:none;flex:1;">Calculator</a>
-            <button class="service-cta" style="flex:1;" onclick="scrollToLead('SIP')">Start SIP</button>
+            <a href="#mutual-funds" class="service-cta" data-i18n="btn_calc" style="text-decoration:none;flex:1;">Calculator</a>
+            <button class="service-cta" data-i18n="btn_start_sip" style="flex:1;" onclick="scrollToLead('SIP')">Start SIP</button>
           </div>
         </article>
         <article class="service-card">
           <div class="service-icon">EQ</div>
-          <h3>Stocks &amp; Equity</h3>
-          <p>Track high-growth Indian sectors and listed businesses with our live NSE Stock Screener.</p>
+          <h3 data-i18n="sc_eq_t">Stocks &amp; Equity</h3>
+          <p data-i18n="sc_eq_d">Track high-growth Indian sectors and listed businesses with our live NSE Stock Screener.</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a href="#screener" class="service-cta" style="text-decoration:none;flex:1;">Screener</a>
-            <button class="service-cta" style="flex:1;" onclick="scrollToLead('Stocks')">Inquire</button>
+            <a href="#screener" class="service-cta" data-i18n="btn_screener" style="text-decoration:none;flex:1;">Screener</a>
+            <button class="service-cta" data-i18n="btn_inquire" style="flex:1;" onclick="scrollToLead('Stocks')">Inquire</button>
           </div>
         </article>
         <article class="service-card">
           <div class="service-icon">IN</div>
-          <h3>Insurance</h3>
-          <p>Term Life, Family Health &amp; Motor/Vehicle protection to safeguard your family and assets.</p>
+          <h3 data-i18n="sc_in_t">Insurance</h3>
+          <p data-i18n="sc_in_d">Term Life, Family Health &amp; Motor/Vehicle protection to safeguard your family and assets.</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a href="#insurance" class="service-cta" style="text-decoration:none;flex:1;">Details</a>
-            <button class="service-cta" style="flex:1;" onclick="scrollToLead('Insurance')">Get Quote</button>
+            <a href="#insurance" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
+            <button class="service-cta" data-i18n="btn_quote" style="flex:1;" onclick="scrollToLead('Insurance')">Get Quote</button>
           </div>
         </article>
         <article class="service-card">
           <div class="service-icon">FD</div>
-          <h3>Fixed Deposits</h3>
-          <p>Bank &amp; Corporate Fixed Deposits for predictable returns, laddered liquidity, and safety.</p>
+          <h3 data-i18n="sc_fd_t">Fixed Deposits</h3>
+          <p data-i18n="sc_fd_d">Bank &amp; Corporate Fixed Deposits for predictable returns, laddered liquidity, and safety.</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a href="#fixed-deposits" class="service-cta" style="text-decoration:none;flex:1;">Details</a>
-            <button class="service-cta" style="flex:1;" onclick="scrollToLead('Fixed Deposits')">Check Rates</button>
+            <a href="#fixed-deposits" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
+            <button class="service-cta" data-i18n="btn_rates" style="flex:1;" onclick="scrollToLead('Fixed Deposits')">Check Rates</button>
           </div>
         </article>
       </div>
@@ -1541,72 +1630,72 @@
       <div id="leadCaptureSection" class="lead-panel" style="margin-bottom:32px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px;">
           <div>
-            <div class="product-tag">Direct Family Consultation &bull; ARN-334325</div>
-            <h2 style="margin:6px 0 4px;font-size:24px;letter-spacing:-0.02em;">Book Your Financial Consultation</h2>
-            <p style="margin:0;font-size:13px;color:var(--muted);">Tell us your family goal and send directly via WhatsApp or Email for a personalized 1-on-1 plan.</p>
+            <div class="product-tag" data-i18n="lead_tag">Direct Family Consultation &bull; ARN-334325</div>
+            <h2 data-i18n="lead_h2" style="margin:6px 0 4px;font-size:24px;letter-spacing:-0.02em;">Book Your Financial Consultation</h2>
+            <p data-i18n="lead_sub" style="margin:0;font-size:13px;color:var(--muted);">Tell us your family goal and send directly via WhatsApp or Email for a personalized 1-on-1 plan.</p>
           </div>
-          <a href="#mutual-funds" class="btn btn-outline">Open SIP Calculator &rarr;</a>
+          <a href="#mutual-funds" class="btn btn-outline" data-i18n="lead_calc_btn">Open SIP Calculator &rarr;</a>
         </div>
 
         <form id="leadForm" onsubmit="return false;">
           <div class="form-grid-2">
             <div class="field">
-              <label for="leadName">Full Name *</label>
-              <input type="text" id="leadName" placeholder="e.g. Rajesh Patel" required />
+              <label for="leadName" data-i18n="f_name">Full Name *</label>
+              <input type="text" id="leadName" data-i18n-ph="f_name_ph" placeholder="e.g. Rajesh Patel" required />
             </div>
             <div class="field">
-              <label for="leadPhone">Mobile / WhatsApp *</label>
-              <input type="tel" id="leadPhone" placeholder="e.g. +91 98XXXXXX10" required />
+              <label for="leadPhone" data-i18n="f_phone">Mobile / WhatsApp *</label>
+              <input type="tel" id="leadPhone" data-i18n-ph="f_phone_ph" placeholder="e.g. +91 98XXXXXX10" required />
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="field">
-              <label for="leadEmail">Email (Optional)</label>
+              <label for="leadEmail" data-i18n="f_email">Email (Optional)</label>
               <input type="email" id="leadEmail" placeholder="name@example.com" />
             </div>
             <div class="field">
-              <label for="leadBudget">Approx. Amount / SIP</label>
-              <input type="text" id="leadBudget" placeholder="e.g. ₹10,000/month or ₹2 Lakh" />
+              <label for="leadBudget" data-i18n="f_budget">Approx. Amount / SIP</label>
+              <input type="text" id="leadBudget" data-i18n-ph="f_budget_ph" placeholder="e.g. ₹10,000/month or ₹2 Lakh" />
             </div>
           </div>
 
           <div class="field">
-            <label for="leadFamilyNeed">Family Financial Consultation Need</label>
+            <label for="leadFamilyNeed" data-i18n="f_need">Family Financial Consultation Need</label>
             <select id="leadFamilyNeed">
-              <option value="Complete 3-Pillar Family Financial Plan (Wealth + Insurance + FD)">Complete 3-Pillar Family Plan (Wealth + Insurance + FD)</option>
-              <option value="First SIP & Long-Term Wealth Creation">First SIP &amp; Long-Term Wealth Creation</option>
-              <option value="Child Education / Marriage Goal Planning">Child Education / Marriage Goal Planning</option>
-              <option value="Retirement Corpus & Monthly SWP Income">Retirement Corpus &amp; Monthly SWP Income</option>
-              <option value="Health, Term Life & Motor Insurance Review">Health, Term Life &amp; Motor Insurance Review</option>
-              <option value="Fixed Deposits & Safe Short-Term Income">Fixed Deposits &amp; Safe Short-Term Income</option>
+              <option data-i18n="opt_1" value="Complete 3-Pillar Family Financial Plan (Wealth + Insurance + FD)">Complete 3-Pillar Family Plan (Wealth + Insurance + FD)</option>
+              <option data-i18n="opt_2" value="First SIP & Long-Term Wealth Creation">First SIP &amp; Long-Term Wealth Creation</option>
+              <option data-i18n="opt_3" value="Child Education / Marriage Goal Planning">Child Education / Marriage Goal Planning</option>
+              <option data-i18n="opt_4" value="Retirement Corpus & Monthly SWP Income">Retirement Corpus &amp; Monthly SWP Income</option>
+              <option data-i18n="opt_5" value="Health, Term Life & Motor Insurance Review">Health, Term Life &amp; Motor Insurance Review</option>
+              <option data-i18n="opt_6" value="Fixed Deposits & Safe Short-Term Income">Fixed Deposits &amp; Safe Short-Term Income</option>
             </select>
           </div>
 
           <div class="field">
-            <label>Products Interested In</label>
+            <label data-i18n="f_prods">Products Interested In</label>
             <div class="product-pills" id="leadProducts">
-              <button type="button" class="prod-pill selected" data-prod="Mutual Funds">Mutual Funds</button>
-              <button type="button" class="prod-pill" data-prod="SIP">SIP</button>
-              <button type="button" class="prod-pill" data-prod="SWP">SWP</button>
-              <button type="button" class="prod-pill" data-prod="Stocks">Stocks</button>
-              <button type="button" class="prod-pill" data-prod="Insurance">Life &amp; Health Insurance</button>
-              <button type="button" class="prod-pill" data-prod="Motor Insurance">Motor Insurance</button>
-              <button type="button" class="prod-pill" data-prod="Fixed Deposits">Fixed Deposits</button>
+              <button type="button" class="prod-pill selected" data-prod="Mutual Funds" data-i18n="pp_mf">Mutual Funds</button>
+              <button type="button" class="prod-pill" data-prod="SIP" data-i18n="pp_sip">SIP</button>
+              <button type="button" class="prod-pill" data-prod="SWP" data-i18n="pp_swp">SWP</button>
+              <button type="button" class="prod-pill" data-prod="Stocks" data-i18n="pp_stocks">Stocks</button>
+              <button type="button" class="prod-pill" data-prod="Insurance" data-i18n="pp_ins">Life &amp; Health Insurance</button>
+              <button type="button" class="prod-pill" data-prod="Motor Insurance" data-i18n="pp_motor">Motor Insurance</button>
+              <button type="button" class="prod-pill" data-prod="Fixed Deposits" data-i18n="pp_fd">Fixed Deposits</button>
             </div>
           </div>
 
           <div class="field">
-            <label for="leadNote">Goal / Message (Optional)</label>
-            <textarea id="leadNote" rows="2" placeholder="e.g. Looking for tax-saving ELSS, term insurance, or long-term SIP"></textarea>
+            <label for="leadNote" data-i18n="f_note">Goal / Message (Optional)</label>
+            <textarea id="leadNote" rows="2" data-i18n-ph="f_note_ph" placeholder="e.g. Looking for tax-saving ELSS, term insurance, or long-term SIP"></textarea>
           </div>
 
-          <div id="leadError" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number first.</div>
+          <div id="leadError" data-i18n="f_err" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number first.</div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-            <button type="button" class="btn" onclick="submitLead('whatsapp')">Send via WhatsApp &rarr;</button>
-            <button type="button" class="btn btn-outline" onclick="submitLead('email')">Send via Email</button>
-            <a class="btn btn-outline" href="tel:+919227103010">Call +91 9227 10 30 10</a>
+            <button type="button" class="btn" data-i18n="btn_wa" onclick="submitLead('whatsapp')">Send via WhatsApp &rarr;</button>
+            <button type="button" class="btn btn-outline" data-i18n="btn_em" onclick="submitLead('email')">Send via Email</button>
+            <a class="btn btn-outline" data-i18n="btn_call" href="tel:+919227103010">Call +91 9227 10 30 10</a>
           </div>
         </form>
       </div>
@@ -1616,67 +1705,67 @@
     <section id="page-mutual-funds" class="page">
       <div class="section-head" style="margin-top: 4px;">
         <div>
-          <h2>Mutual Funds, SIP &amp; SWP</h2>
-          <p>Industry insights, scheme sub-categories, long-term compounding benefits, and interactive SIP estimator.</p>
+          <h2 data-i18n="mf_h2">Mutual Funds, SIP &amp; SWP</h2>
+          <p data-i18n="mf_sub">Industry insights, scheme sub-categories, long-term compounding benefits, and interactive SIP estimator.</p>
         </div>
-        <button class="btn" onclick="scrollToLead('Mutual Funds')">Start Investing &rarr;</button>
+        <button class="btn" data-i18n="mf_cta" onclick="scrollToLead('Mutual Funds')">Start Investing &rarr;</button>
       </div>
 
       <div class="kpi-grid" style="margin-bottom:26px;">
         <div class="kpi-card">
-          <div class="kpi-label">Industry Ending AUM</div>
-          <div class="kpi-val">&#8377;83.39 Lakh Cr</div>
-          <div class="kpi-sub">As of Oct 31, 2026 (AMFI)</div>
+          <div class="kpi-label" data-i18n="kpi_1_l">Industry Ending AUM</div>
+          <div class="kpi-val" data-i18n="kpi_1_v">&#8377;83.39 Lakh Cr</div>
+          <div class="kpi-sub" data-i18n="kpi_1_s">As of Oct 31, 2026 (AMFI)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Monthly Average AUM</div>
-          <div class="kpi-val">&#8377;85.17 Lakh Cr</div>
-          <div class="kpi-sub">October 2026 average asset base</div>
+          <div class="kpi-label" data-i18n="kpi_2_l">Monthly Average AUM</div>
+          <div class="kpi-val" data-i18n="kpi_2_v">&#8377;85.17 Lakh Cr</div>
+          <div class="kpi-sub" data-i18n="kpi_2_s">October 2026 average asset base</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Monthly SIP Inflow</div>
-          <div class="kpi-val">&#8377;32,160 Cr</div>
-          <div class="kpi-sub">Oct 2026 (Sep peak: &#8377;32,490 Cr)</div>
+          <div class="kpi-label" data-i18n="kpi_3_l">Monthly SIP Inflow</div>
+          <div class="kpi-val" data-i18n="kpi_3_v">&#8377;32,160 Cr</div>
+          <div class="kpi-sub" data-i18n="kpi_3_s">Oct 2026 (Sep peak: &#8377;32,490 Cr)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Retail SIP Consistency</div>
-          <div class="kpi-val">&#8377;32,000+ Cr/mo</div>
-          <div class="kpi-sub">Sustained across Aug&ndash;Oct 2026</div>
+          <div class="kpi-label" data-i18n="kpi_4_l">Retail SIP Consistency</div>
+          <div class="kpi-val" data-i18n="kpi_4_v">&#8377;32,000+ Cr/mo</div>
+          <div class="kpi-sub" data-i18n="kpi_4_s">Sustained across Aug&ndash;Oct 2026</div>
         </div>
       </div>
 
       <div class="sip-lead-grid">
         <div class="dark-panel">
           <div>
-            <div class="hero-kicker" style="margin-bottom:6px;">INTERACTIVE WEALTH ESTIMATOR</div>
-            <h2 style="margin:0 0 8px;font-size:22px;letter-spacing:-0.02em;">Plan Your Monthly SIP</h2>
-            <p style="margin:0 0 18px;font-size:13px;color:#a1a1aa;">Slide to estimate potential long-term wealth, then send your plan directly to Bhavya Jayesh Ghunchala.</p>
+            <div class="hero-kicker" data-i18n="sip_kicker" style="margin-bottom:6px;">INTERACTIVE WEALTH ESTIMATOR</div>
+            <h2 data-i18n="sip_h2" style="margin:0 0 8px;font-size:22px;letter-spacing:-0.02em;">Plan Your Monthly SIP</h2>
+            <p data-i18n="sip_sub" style="margin:0 0 18px;font-size:13px;color:#a1a1aa;">Slide to estimate potential long-term wealth, then send your plan directly to Bhavya Jayesh Ghunchala.</p>
 
             <div class="range-group">
-              <div class="range-top"><span>Monthly SIP Amount</span><strong id="sipAmtLabel">&#8377;10,000</strong></div>
+              <div class="range-top"><span data-i18n="sip_amt_lbl">Monthly SIP Amount</span><strong id="sipAmtLabel">&#8377;10,000</strong></div>
               <input type="range" id="sipAmt" min="1000" max="100000" step="1000" value="10000" />
             </div>
             <div class="range-group">
-              <div class="range-top"><span>Investment Period</span><strong id="sipYearsLabel">10 Years</strong></div>
+              <div class="range-top"><span data-i18n="sip_yrs_lbl">Investment Period</span><strong id="sipYearsLabel">10 Years</strong></div>
               <input type="range" id="sipYears" min="1" max="30" step="1" value="10" />
             </div>
             <div class="range-group">
-              <div class="range-top"><span>Illustrative Annual Return</span><strong id="sipRateLabel">12% p.a.</strong></div>
+              <div class="range-top"><span data-i18n="sip_rate_lbl">Illustrative Annual Return</span><strong id="sipRateLabel">12% p.a.</strong></div>
               <input type="range" id="sipRate" min="6" max="18" step="0.5" value="12" />
             </div>
 
             <div class="sip-result-box">
               <div class="sip-result-row">
                 <div>
-                  <div class="sip-stat-label">Invested</div>
+                  <div class="sip-stat-label" data-i18n="sip_inv">Invested</div>
                   <div class="sip-stat-val" id="sipInvested">&#8377;12.00 L</div>
                 </div>
                 <div>
-                  <div class="sip-stat-label">Est. Gain</div>
+                  <div class="sip-stat-label" data-i18n="sip_gain">Est. Gain</div>
                   <div class="sip-stat-val" id="sipGain">&#8377;11.23 L</div>
                 </div>
                 <div>
-                  <div class="sip-stat-label">Est. Value</div>
+                  <div class="sip-stat-label" data-i18n="sip_tot">Est. Value</div>
                   <div class="sip-stat-val" id="sipTotal">&#8377;23.23 L</div>
                 </div>
               </div>
@@ -1684,29 +1773,29 @@
           </div>
 
           <div>
-            <button type="button" class="btn btn-white" style="width:100%;" onclick="applySipToForm()">Use This SIP in Inquiry Form &rarr;</button>
-            <p style="margin:10px 0 0;font-size:11px;color:#71717a;">*Illustrative only. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
+            <button type="button" class="btn btn-white" data-i18n="sip_apply" style="width:100%;" onclick="applySipToForm()">Use This SIP in Inquiry Form &rarr;</button>
+            <p data-i18n="sip_disc" style="margin:10px 0 0;font-size:11px;color:#71717a;">*Illustrative only. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
           </div>
         </div>
 
         <div class="panel">
-          <h3 style="margin:0 0 6px;font-size:19px;">Why Mutual Funds, SIP &amp; SWP?</h3>
-          <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">SEBI-regulated, professionally managed, and built for long-term compounding &amp; liquidity.</p>
+          <h3 data-i18n="why_mf_h3" style="margin:0 0 6px;font-size:19px;">Why Mutual Funds, SIP &amp; SWP?</h3>
+          <p data-i18n="why_mf_sub" style="margin:0 0 14px;font-size:13px;color:var(--muted);">SEBI-regulated, professionally managed, and built for long-term compounding &amp; liquidity.</p>
           <div class="subcat-item">
-            <strong>Why SIP (Systematic Investment Plan)?</strong>
-            <span>Automates monthly investing from &#8377;500/mo, uses rupee-cost averaging during market dips, and compounds wealth over 10&ndash;25 years without timing the market.</span>
+            <strong data-i18n="why_1_t">Why SIP (Systematic Investment Plan)?</strong>
+            <span data-i18n="why_1_d">Automates monthly investing from &#8377;500/mo, uses rupee-cost averaging during market dips, and compounds wealth over 10&ndash;25 years without timing the market.</span>
           </div>
           <div class="subcat-item">
-            <strong>Why SWP (Systematic Withdrawal Plan)?</strong>
-            <span>Delivers a fixed monthly payout from your corpus (ideal for retirement or passive income) while the remaining balance stays invested.</span>
+            <strong data-i18n="why_2_t">Why SWP (Systematic Withdrawal Plan)?</strong>
+            <span data-i18n="why_2_d">Delivers a fixed monthly payout from your corpus (ideal for retirement or passive income) while the remaining balance stays invested.</span>
           </div>
           <div class="subcat-item">
-            <strong>Equity Funds (Long-Term Wealth)</strong>
-            <span>Large Cap, Flexi Cap, Mid Cap, Small Cap &amp; ELSS (Section 80C tax-saving with 3-year lock-in).</span>
+            <strong data-i18n="why_3_t">Equity Funds (Long-Term Wealth)</strong>
+            <span data-i18n="why_3_d">Large Cap, Flexi Cap, Mid Cap, Small Cap &amp; ELSS (Section 80C tax-saving with 3-year lock-in).</span>
           </div>
           <div class="subcat-item">
-            <strong>Hybrid &amp; Debt Funds (Balance &amp; Liquidity)</strong>
-            <span>Balanced Advantage, Multi-Asset Allocation, Liquid Funds &amp; Corporate Bond Funds for short-to-medium goals.</span>
+            <strong data-i18n="why_4_t">Hybrid &amp; Debt Funds (Balance &amp; Liquidity)</strong>
+            <span data-i18n="why_4_d">Balanced Advantage, Multi-Asset Allocation, Liquid Funds &amp; Corporate Bond Funds for short-to-medium goals.</span>
           </div>
         </div>
       </div>
@@ -1716,42 +1805,42 @@
     <section id="page-insurance" class="page">
       <div class="section-head" style="margin-top: 4px;">
         <div>
-          <h2>Insurance Protection — Life, Health &amp; Motor</h2>
-          <p>Safeguard your family's lifestyle and prevent medical or life emergencies from disrupting your long-term investments.</p>
+          <h2 data-i18n="ins_h2">Insurance Protection — Life, Health &amp; Motor</h2>
+          <p data-i18n="ins_sub">Safeguard your family's lifestyle and prevent medical or life emergencies from disrupting your long-term investments.</p>
         </div>
-        <button class="btn" onclick="scrollToLead('Insurance')">Book Insurance Review &rarr;</button>
+        <button class="btn" data-i18n="ins_cta" onclick="scrollToLead('Insurance')">Book Insurance Review &rarr;</button>
       </div>
 
       <div class="pillar-grid">
         <div class="panel">
           <div class="service-icon">LF</div>
-          <h3 style="margin:0 0 8px;font-size:18px;">Life Insurance</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Protects your family's financial future if the primary earner is no longer around.</p>
-          <div class="subcat-item"><strong>Pure Term Protection</strong><span>High sum assured at affordable premiums.</span></div>
-          <div class="subcat-item"><strong>Income &amp; Loan Shield</strong><span>Covers home/business loans &amp; children's education.</span></div>
-          <button class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="scrollToLead('Insurance')">Inquire Life Cover</button>
+          <h3 data-i18n="ins_1_t" style="margin:0 0 8px;font-size:18px;">Life Insurance</h3>
+          <p data-i18n="ins_1_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Protects your family's financial future if the primary earner is no longer around.</p>
+          <div class="subcat-item"><strong data-i18n="ins_1_a_t">Pure Term Protection</strong><span data-i18n="ins_1_a_d">High sum assured at affordable premiums.</span></div>
+          <div class="subcat-item"><strong data-i18n="ins_1_b_t">Income &amp; Loan Shield</strong><span data-i18n="ins_1_b_d">Covers home/business loans &amp; children's education.</span></div>
+          <button class="btn btn-outline" data-i18n="ins_1_cta" style="width:100%;margin-top:6px;" onclick="scrollToLead('Insurance')">Inquire Life Cover</button>
         </div>
 
         <div class="panel">
           <div class="service-icon">HL</div>
-          <h3 style="margin:0 0 8px;font-size:18px;">Health Insurance</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Shields your savings from rising medical inflation and unexpected hospitalization.</p>
-          <div class="subcat-item"><strong>Individual &amp; Family Floater</strong><span>Cashless hospitalization across network hospitals.</span></div>
-          <div class="subcat-item"><strong>Super Top-Up &amp; Critical Illness</strong><span>High-cover upgrades at low incremental cost.</span></div>
-          <button class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="scrollToLead('Insurance')">Inquire Health Cover</button>
+          <h3 data-i18n="ins_2_t" style="margin:0 0 8px;font-size:18px;">Health Insurance</h3>
+          <p data-i18n="ins_2_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Shields your savings from rising medical inflation and unexpected hospitalization.</p>
+          <div class="subcat-item"><strong data-i18n="ins_2_a_t">Individual &amp; Family Floater</strong><span data-i18n="ins_2_a_d">Cashless hospitalization across network hospitals.</span></div>
+          <div class="subcat-item"><strong data-i18n="ins_2_b_t">Super Top-Up &amp; Critical Illness</strong><span data-i18n="ins_2_b_d">High-cover upgrades at low incremental cost.</span></div>
+          <button class="btn btn-outline" data-i18n="ins_2_cta" style="width:100%;margin-top:6px;" onclick="scrollToLead('Insurance')">Inquire Health Cover</button>
         </div>
 
         <div class="panel">
           <div class="service-icon">MT</div>
-          <h3 style="margin:0 0 8px;font-size:18px;">Motor / Vehicle Insurance</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Complete protection for private cars and two-wheelers against accidents and third-party liability.</p>
-          <div class="subcat-item"><strong>Comprehensive &amp; Third-Party</strong><span>Covers own-damage, theft, and mandatory legal liability.</span></div>
-          <div class="subcat-item"><strong>Zero-Dep &amp; Engine Add-ons</strong><span>Full part-replacement cover &amp; 24x7 roadside help.</span></div>
-          <button class="btn btn-outline" style="width:100%;margin-top:6px;" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
+          <h3 data-i18n="ins_3_t" style="margin:0 0 8px;font-size:18px;">Motor / Vehicle Insurance</h3>
+          <p data-i18n="ins_3_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Complete protection for private cars and two-wheelers against accidents and third-party liability.</p>
+          <div class="subcat-item"><strong data-i18n="ins_3_a_t">Comprehensive &amp; Third-Party</strong><span data-i18n="ins_3_a_d">Covers own-damage, theft, and mandatory legal liability.</span></div>
+          <div class="subcat-item"><strong data-i18n="ins_3_b_t">Zero-Dep &amp; Engine Add-ons</strong><span data-i18n="ins_3_b_d">Full part-replacement cover &amp; 24x7 roadside help.</span></div>
+          <button class="btn btn-outline" data-i18n="ins_3_cta" style="width:100%;margin-top:6px;" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
         </div>
       </div>
 
-      <div class="panel" style="font-size:12.5px;color:var(--muted);">
+      <div class="panel" data-i18n-html="ins_disc" style="font-size:12.5px;color:var(--muted);">
         <strong>Insurance Disclosure:</strong> Insurance products are subject to the respective insurer's policy terms, conditions, underwriting, and waiting periods. No claim settlement or return guarantees are implied.
       </div>
     </section>
@@ -1760,31 +1849,31 @@
     <section id="page-fixed-deposits" class="page">
       <div class="section-head" style="margin-top: 4px;">
         <div>
-          <h2>Fixed Deposits (Bank &amp; Corporate FDs)</h2>
-          <p>Anchor your portfolio with predictable, low-volatility capital preservation and flexible interest payouts.</p>
+          <h2 data-i18n="fd_h2">Fixed Deposits (Bank &amp; Corporate FDs)</h2>
+          <p data-i18n="fd_sub">Anchor your portfolio with predictable, low-volatility capital preservation and flexible interest payouts.</p>
         </div>
-        <button class="btn" onclick="scrollToLead('Fixed Deposits')">Check Latest FD Options &rarr;</button>
+        <button class="btn" data-i18n="fd_cta" onclick="scrollToLead('Fixed Deposits')">Check Latest FD Options &rarr;</button>
       </div>
 
       <div class="pillar-grid">
         <div class="panel">
           <div class="service-icon">FD</div>
-          <h3 style="margin:0 0 8px;font-size:18px;">Cumulative &amp; Regular Payout FDs</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Choose compounding at maturity for corpus growth, or monthly/quarterly/annual payouts for regular household income.</p>
+          <h3 data-i18n="fd_1_t" style="margin:0 0 8px;font-size:18px;">Cumulative &amp; Regular Payout FDs</h3>
+          <p data-i18n="fd_1_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Choose compounding at maturity for corpus growth, or monthly/quarterly/annual payouts for regular household income.</p>
         </div>
         <div class="panel">
           <div class="service-icon">LD</div>
-          <h3 style="margin:0 0 8px;font-size:18px;">FD Laddering &amp; Liquidity</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Split deposits across 1-year, 2-year, and 3&ndash;5-year maturities so funds become available periodically without breaking the entire deposit.</p>
+          <h3 data-i18n="fd_2_t" style="margin:0 0 8px;font-size:18px;">FD Laddering &amp; Liquidity</h3>
+          <p data-i18n="fd_2_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Split deposits across 1-year, 2-year, and 3&ndash;5-year maturities so funds become available periodically without breaking the entire deposit.</p>
         </div>
         <div class="panel">
           <div class="service-icon">80C</div>
-          <h3 style="margin:0 0 8px;font-size:18px;">Senior Citizen &amp; Tax-Saver FDs</h3>
-          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Explore senior-citizen rate benefits and 5-year tax-saving FDs eligible under Section 80C (subject to prevailing tax rules).</p>
+          <h3 data-i18n="fd_3_t" style="margin:0 0 8px;font-size:18px;">Senior Citizen &amp; Tax-Saver FDs</h3>
+          <p data-i18n="fd_3_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Explore senior-citizen rate benefits and 5-year tax-saving FDs eligible under Section 80C (subject to prevailing tax rules).</p>
         </div>
       </div>
 
-      <div class="panel" style="font-size:12.5px;color:var(--muted);">
+      <div class="panel" data-i18n-html="fd_disc" style="font-size:12.5px;color:var(--muted);">
         <strong>Fixed Deposit Disclosure:</strong> Interest rates, credit ratings, premature withdrawal penalties, and deposit insurance limits (DICGC for scheduled banks) are governed by the respective bank/corporate issuer's offer terms.
       </div>
     </section>
@@ -1793,33 +1882,33 @@
     <section id="page-screener" class="page">
       <div class="section-head" style="margin-top: 4px;">
         <div>
-          <h2>NSE Stock Screener &amp; Growth Comparison</h2>
-          <p>All columns preserved with live NSE prices, company logos, Q2 FY27 performance, and CapEx catalysts. Click any company name for its detail page.</p>
+          <h2 data-i18n="stk_h2">NSE Stock Screener &amp; Growth Comparison</h2>
+          <p data-i18n="stk_sub">All columns preserved with live NSE prices, company logos, Q2 FY27 performance, and CapEx catalysts. Click any company name for its detail page.</p>
         </div>
       </div>
 
       <div class="controls">
         <div class="tabs">
-          <button class="tab-btn active" data-cat="All">All (9)</button>
-          <button class="tab-btn" data-cat="Dairy & Whey">Dairy &amp; Whey (4)</button>
-          <button class="tab-btn" data-cat="Protein Brands">Protein Brands (1)</button>
-          <button class="tab-btn" data-cat="Whey Raw Materials">Whey Raw Materials (4)</button>
+          <button class="tab-btn active" data-cat="All" data-i18n="tab_all">All (9)</button>
+          <button class="tab-btn" data-cat="Dairy & Whey" data-i18n="tab_dairy">Dairy &amp; Whey (4)</button>
+          <button class="tab-btn" data-cat="Protein Brands" data-i18n="tab_prot">Protein Brands (1)</button>
+          <button class="tab-btn" data-cat="Whey Raw Materials" data-i18n="tab_raw">Whey Raw Materials (4)</button>
         </div>
-        <input type="text" id="searchInput" class="search-box" placeholder="Search stock, ticker, or raw material..." />
+        <input type="text" id="searchInput" class="search-box" data-i18n-ph="stk_search_ph" placeholder="Search stock, ticker, or raw material..." />
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th data-sort="name">Company &amp; Ticker &#x2195;</th>
-              <th data-sort="cmpNum">Current Price &#x2195;</th>
-              <th data-sort="category">Category &amp; Whey Link</th>
-              <th data-sort="rev">Q2 FY27 Revenue</th>
-              <th data-sort="revYoY">Rev YoY % &#x2195;</th>
-              <th data-sort="ebitdaYoY">EBITDA &amp; Margin &#x2195;</th>
-              <th data-sort="patYoY">PAT (Q2 FY27) &#x2195;</th>
-              <th>Future Growth &amp; CapEx Catalysts</th>
+              <th data-sort="name" data-i18n="th_comp">Company &amp; Ticker &#x2195;</th>
+              <th data-sort="cmpNum" data-i18n="th_cmp">Current Price &#x2195;</th>
+              <th data-sort="category" data-i18n="th_cat">Category &amp; Whey Link</th>
+              <th data-sort="rev" data-i18n="th_rev">Q2 FY27 Revenue</th>
+              <th data-sort="revYoY" data-i18n="th_yoy">Rev YoY % &#x2195;</th>
+              <th data-sort="ebitdaYoY" data-i18n="th_ebitda">EBITDA &amp; Margin &#x2195;</th>
+              <th data-sort="patYoY" data-i18n="th_pat">PAT (Q2 FY27) &#x2195;</th>
+              <th data-i18n="th_cat2">Future Growth &amp; CapEx Catalysts</th>
             </tr>
           </thead>
           <tbody id="stockBody"></tbody>
@@ -1831,16 +1920,16 @@
     <section id="page-supply-chain" class="page">
       <div class="section-head" style="margin-top: 4px;">
         <div>
-          <h2>How Whey Protein Is Manufactured — Listed Value Chain</h2>
-          <p>From raw milk procurement to instantized, flavoured retail whey tubs and protein snacks.</p>
+          <h2 data-i18n="sup_h2">How Whey Protein Is Manufactured — Listed Value Chain</h2>
+          <p data-i18n="sup_sub">From raw milk procurement to instantized, flavoured retail whey tubs and protein snacks.</p>
         </div>
       </div>
 
       <div class="pipeline">
         <div class="pipe-step">
           <div class="pipe-num">01</div>
-          <h3>Milk &amp; Cheese Whey</h3>
-          <p>Raw milk is processed into cheese &amp; paneer, releasing liquid whey rich in beta-lactoglobulin &amp; alpha-lactalbumin.</p>
+          <h3 data-i18n="sup_1_t">Milk &amp; Cheese Whey</h3>
+          <p data-i18n="sup_1_d">Raw milk is processed into cheese &amp; paneer, releasing liquid whey rich in beta-lactoglobulin &amp; alpha-lactalbumin.</p>
           <div class="chip-row">
             <a href="#company/PARAGMILK" class="chip">PARAGMILK</a>
             <a href="#company/HATSUN" class="chip">HATSUN</a>
@@ -1850,8 +1939,8 @@
         </div>
         <div class="pipe-step">
           <div class="pipe-num">02</div>
-          <h3>Instantizing &amp; Carriers</h3>
-          <p>Whey powder is spray-dried with oleochemical food emulsifiers (preventing clumping) and maize maltodextrin/dextrose.</p>
+          <h3 data-i18n="sup_2_t">Instantizing &amp; Carriers</h3>
+          <p data-i18n="sup_2_d">Whey powder is spray-dried with oleochemical food emulsifiers (preventing clumping) and maize maltodextrin/dextrose.</p>
           <div class="chip-row">
             <a href="#company/FINEORG" class="chip">FINEORG</a>
             <a href="#company/GAEL" class="chip">GAEL</a>
@@ -1859,8 +1948,8 @@
         </div>
         <div class="pipe-step">
           <div class="pipe-num">03</div>
-          <h3>Flavouring &amp; Coloring</h3>
-          <p>Customized chocolate, vanilla, kesar, and fruit flavours plus food-grade colors create palatable consumer blends.</p>
+          <h3 data-i18n="sup_3_t">Flavouring &amp; Coloring</h3>
+          <p data-i18n="sup_3_d">Customized chocolate, vanilla, kesar, and fruit flavours plus food-grade colors create palatable consumer blends.</p>
           <div class="chip-row">
             <a href="#company/SHK" class="chip">SHK</a>
             <a href="#company/VIDHIING" class="chip">VIDHIING</a>
@@ -1868,8 +1957,8 @@
         </div>
         <div class="pipe-step">
           <div class="pipe-num">04</div>
-          <h3>Retail Protein Brands</h3>
-          <p>Packaged as B2C whey tubs, RTD shakes, protein bars, and crunchy cookies sold across pharmacies and quick-commerce.</p>
+          <h3 data-i18n="sup_4_t">Retail Protein Brands</h3>
+          <p data-i18n="sup_4_d">Packaged as B2C whey tubs, RTD shakes, protein bars, and crunchy cookies sold across pharmacies and quick-commerce.</p>
           <div class="chip-row">
             <a href="#company/PARAGMILK" class="chip">Avvatar</a>
             <a href="#company/ZYDUSWELL" class="chip">Max Protein</a>
@@ -1881,25 +1970,25 @@
         <article class="product-card">
           <img src="assets/whey_protein.jpg" alt="Whey Protein Tub" />
           <div class="product-body">
-            <span class="product-tag">Finished Supplement</span>
-            <h3 class="product-title">100% Vegetarian Native Whey</h3>
-            <p class="product-desc">Parag Milk Foods' Avvatar leverages captive cheese-whey streams in Manchar for end-to-end domestic manufacturing.</p>
+            <span class="product-tag" data-i18n="pc_1_tag">Finished Supplement</span>
+            <h3 class="product-title" data-i18n="pc_1_t">100% Vegetarian Native Whey</h3>
+            <p class="product-desc" data-i18n="pc_1_d">Parag Milk Foods' Avvatar leverages captive cheese-whey streams in Manchar for end-to-end domestic manufacturing.</p>
           </div>
         </article>
         <article class="product-card">
           <img src="assets/protein_snacks.jpg" alt="Protein Snacks" />
           <div class="product-body">
-            <span class="product-tag">Functional Foods</span>
-            <h3 class="product-title">Protein Bars, Cookies &amp; Paneer</h3>
-            <p class="product-desc">Zydus Wellness (RiteBite Max Protein) and dairy leaders (Parag's 4x paneer CapEx, Heritage Nourish+) target everyday protein intake.</p>
+            <span class="product-tag" data-i18n="pc_2_tag">Functional Foods</span>
+            <h3 class="product-title" data-i18n="pc_2_t">Protein Bars, Cookies &amp; Paneer</h3>
+            <p class="product-desc" data-i18n="pc_2_d">Zydus Wellness (RiteBite Max Protein) and dairy leaders (Parag's 4x paneer CapEx, Heritage Nourish+) target everyday protein intake.</p>
           </div>
         </article>
         <article class="product-card">
           <img src="assets/whey_ingredients.jpg" alt="Ingredients" />
           <div class="product-body">
-            <span class="product-tag">Specialty Inputs</span>
-            <h3 class="product-title">Emulsifiers, Maltodextrin &amp; Flavours</h3>
-            <p class="product-desc">B2B ingredient leaders (Fine Organic, GAEL, S H Kelkar, Vidhi) supply essential functional additives to every nutrition brand.</p>
+            <span class="product-tag" data-i18n="pc_3_tag">Specialty Inputs</span>
+            <h3 class="product-title" data-i18n="pc_3_t">Emulsifiers, Maltodextrin &amp; Flavours</h3>
+            <p class="product-desc" data-i18n="pc_3_d">B2B ingredient leaders (Fine Organic, GAEL, S H Kelkar, Vidhi) supply essential functional additives to every nutrition brand.</p>
           </div>
         </article>
       </div>
@@ -1908,7 +1997,7 @@
     <!-- PAGE 4: COMPANY PROFILE -->
     <section id="page-company" class="page">
       <div style="margin-bottom: 18px;">
-        <a href="#screener" class="btn btn-outline">&larr; Back to Screener</a>
+        <a href="#screener" class="btn btn-outline" data-i18n="back_screener">&larr; Back to Screener</a>
       </div>
       <div id="companyProfileRoot"></div>
     </section>
@@ -1917,56 +2006,56 @@
     <section id="page-compliance" class="page">
       <div class="section-head" style="margin-top: 4px;">
         <div>
-          <h2>Regulatory Disclosures, Compliance &amp; Contact</h2>
-          <p>Structured in accordance with SEBI &amp; AMFI guidelines for Mutual Fund Distributors.</p>
+          <h2 data-i18n="comp_h2">Regulatory Disclosures, Compliance &amp; Contact</h2>
+          <p data-i18n="comp_sub">Structured in accordance with SEBI &amp; AMFI guidelines for Mutual Fund Distributors.</p>
         </div>
       </div>
 
       <div class="profile-grid">
         <div class="panel">
-          <span class="badge badge-dark">AMFI Registered Mutual Fund Distributor</span>
+          <span class="badge badge-dark" data-i18n="comp_badge">AMFI Registered Mutual Fund Distributor</span>
           <h2 style="margin:12px 0 4px;font-size:24px;letter-spacing:-0.02em;">BHAVYA JAYESH GHUNCHALA</h2>
-          <p style="margin:0 0 18px;font-size:14px;color:var(--muted);">AMFI Registration Number: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD Compliant</p>
+          <p data-i18n-html="comp_arn" style="margin:0 0 18px;font-size:14px;color:var(--muted);">AMFI Registration Number: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD Compliant</p>
 
           <div class="metric-grid-4">
             <div class="metric-box">
-              <div class="kpi-label">Mobile Number</div>
+              <div class="kpi-label" data-i18n="comp_mob_l">Mobile Number</div>
               <div class="kpi-val" style="font-size:17px;"><a href="tel:+919227103010" style="color:var(--ink);text-decoration:none;">+91 9227 10 30 10</a></div>
-              <div class="kpi-sub">Call / Investor Support</div>
+              <div class="kpi-sub" data-i18n="comp_mob_s">Call / Investor Support</div>
             </div>
             <div class="metric-box">
-              <div class="kpi-label">Email Address</div>
+              <div class="kpi-label" data-i18n="comp_em_l">Email Address</div>
               <div class="kpi-val" style="font-size:15px;word-break:break-all;"><a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);text-decoration:none;">bhavya_ghunchala@yahoo.in</a></div>
-              <div class="kpi-sub">Official Correspondence</div>
+              <div class="kpi-sub" data-i18n="comp_em_s">Official Correspondence</div>
             </div>
           </div>
 
           <div class="metric-box" style="margin-top:12px;">
-            <div class="kpi-label">Registered Office Address</div>
-            <div style="font-size:15px;font-weight:700;margin-top:6px;">117, Siddharth Shopping Centre, Jamnagar, Gujarat - 361005</div>
+            <div class="kpi-label" data-i18n="comp_addr_l">Registered Office Address</div>
+            <div data-i18n="comp_addr_v" style="font-size:15px;font-weight:700;margin-top:6px;">117, Siddharth Shopping Centre, Jamnagar, Gujarat - 361005</div>
           </div>
 
           <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="btn" href="tel:+919227103010">Call +91 9227 10 30 10</a>
-            <a class="btn btn-outline" href="mailto:bhavya_ghunchala@yahoo.in">Email Distributor</a>
+            <a class="btn" data-i18n="btn_call" href="tel:+919227103010">Call +91 9227 10 30 10</a>
+            <a class="btn btn-outline" data-i18n="comp_btn_em" href="mailto:bhavya_ghunchala@yahoo.in">Email Distributor</a>
             <a class="btn btn-outline" href="https://www.instagram.com/bhavya_ghunchala/" target="_blank" rel="noopener">Instagram @bhavya_ghunchala</a>
           </div>
         </div>
 
         <div class="panel">
-          <div class="product-tag">Statutory SEBI &amp; AMFI Disclosures</div>
-          <h3 style="margin:8px 0 12px;font-size:18px;">Mandatory Investor Information</h3>
+          <div class="product-tag" data-i18n="comp_stat_tag">Statutory SEBI &amp; AMFI Disclosures</div>
+          <h3 data-i18n="comp_stat_h3" style="margin:8px 0 12px;font-size:18px;">Mandatory Investor Information</h3>
 
-          <div style="background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);padding:14px 16px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:14px;">
+          <div data-i18n="comp_quote" style="background:var(--bg-soft);color:var(--ink);border:1px solid var(--line);padding:14px 16px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:14px;">
             &ldquo;Mutual Fund investments are subject to market risks, read all scheme related documents carefully.&rdquo;
           </div>
 
           <ul class="catalyst-list" style="font-size:13px;line-height:1.6;">
-            <li><strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an AMFI-Registered Mutual Fund Distributor holding <strong>ARN-334325</strong> (not a SEBI-Registered Investment Adviser or Research Analyst).</li>
-            <li><strong>Commission Disclosure (Regular Plans):</strong> We distribute Regular Plans of Mutual Fund schemes and receive trail commissions from Asset Management Companies (AMCs), paid out of the scheme's Total Expense Ratio (TER). Direct Plans have a lower expense ratio with no distributor commission. Scheme-wise commission slabs are available upon request.</li>
-            <li><strong>Educational Equity Data Disclaimer:</strong> All listed company/sector data (dairy, protein, and raw-material stocks) on this portal is strictly for informational and educational awareness only. It does <strong>not</strong> constitute investment advice, stock tips, or a buy/sell recommendation.</li>
-            <li><strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns.</li>
-            <li><strong>Code of Conduct &amp; Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For grievances, contact <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>.</li>
+            <li data-i18n-html="disc_1"><strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an AMFI-Registered Mutual Fund Distributor holding <strong>ARN-334325</strong> (not a SEBI-Registered Investment Adviser or Research Analyst).</li>
+            <li data-i18n-html="disc_2"><strong>Commission Disclosure (Regular Plans):</strong> We distribute Regular Plans of Mutual Fund schemes and receive trail commissions from Asset Management Companies (AMCs), paid out of the scheme's Total Expense Ratio (TER). Direct Plans have a lower expense ratio with no distributor commission. Scheme-wise commission slabs are available upon request.</li>
+            <li data-i18n-html="disc_3"><strong>Educational Equity Data Disclaimer:</strong> All listed company/sector data (dairy, protein, and raw-material stocks) on this portal is strictly for informational and educational awareness only. It does <strong>not</strong> constitute investment advice, stock tips, or a buy/sell recommendation.</li>
+            <li data-i18n-html="disc_4"><strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns.</li>
+            <li data-i18n-html="disc_5"><strong>Code of Conduct &amp; Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For grievances, contact <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>.</li>
           </ul>
         </div>
       </div>
@@ -1977,7 +2066,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         BHAVYA JAYESH GHUNCHALA
-        <span>AMFI Registered Mutual Fund Distributor &bull; ARN-334325</span>
+        <span data-i18n="foot_sub">AMFI Registered Mutual Fund Distributor &bull; ARN-334325</span>
       </div>
     </div>
 
@@ -2007,13 +2096,13 @@
         <span class="contact-icon" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         </span>
-        <span>117, Siddharth Shopping Centre, Jamnagar, Gujarat - 361005</span>
+        <span data-i18n="comp_addr_v">117, Siddharth Shopping Centre, Jamnagar, Gujarat - 361005</span>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span><strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Equity/sector data is for educational awareness only and not investment advice. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full SEBI/AMFI Disclosures</a></span>
-      <span>Auto-reloads <code>protein_stocks_live.js</code> every 60s.</span>
+      <span data-i18n-html="foot_disc"><strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Equity/sector data is for educational awareness only and not investment advice. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full SEBI/AMFI Disclosures</a></span>
+      <span data-i18n-html="foot_auto">Auto-reloads <code>protein_stocks_live.js</code> every 60s.</span>
     </div>
   </footer>
 
@@ -2223,6 +2312,283 @@
       }
     ];
 
+    const TRANSLATIONS = {
+      en: {
+        nav_home: "Home", nav_mf: "MF & SIP", nav_ins: "Insurance", nav_fd: "Fixed Deposits", nav_stocks: "Stocks", nav_supply: "Supply Chain", nav_comp: "Disclosures",
+        mnav_mf: "Mutual Funds, SIP & SWP", mnav_ins: "Insurance (Life, Health, Motor)", mnav_fd: "Fixed Deposits", mnav_stocks: "NSE Stock Screener", mnav_supply: "Supply Chain & Products", mnav_comp: "Disclosures & Contact",
+        btn_refresh: "↻ Refresh Prices", btn_refreshing: "⟳ Refreshing...", btn_updated: "✓ Updated!",
+        theme_to_light: "☀ Light", theme_to_dark: "☾ Liquid Dark",
+        hero_kicker: "Bhavya Jayesh Ghunchala · AMFI Registered MFD (ARN-334325)",
+        hero_h1: 'Steady wealth, <span class="serif-accent">protected</span> for every stage of family life.',
+        hero_lead: "One trusted advisory desk in Jamnagar for <strong>Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, <strong>Fixed Deposits</strong>, and <strong>Equity Insights</strong>—structured around your family's goals.",
+        hero_cta1: "Book family consultation", hero_cta2: "Explore MF & SIP Calculator",
+        fw_title: "3-Pillar Family Wealth Framework", fw_1_k: "1. Grow", fw_1_v: "MF, SIP & SWP", fw_2_k: "2. Protect", fw_2_v: "Life, Health & Motor", fw_3_k: "3. Stabilize", fw_3_v: "FDs & Debt",
+        office_short: "117, Siddharth Shopping Centre, Jamnagar",
+        pil_head: "Why You Need All 3 Pillars for Wealth & Security", pil_sub: "True financial security requires growth, protection, and liquidity working together—not in isolation.",
+        pil_1_t: "Growth & Cash Flow (MF, SIP & SWP)", pil_1_d: "Equity &amp; hybrid mutual funds help your savings outpace long-term inflation. Build corpus with <strong>SIPs</strong> and draw monthly income via <strong>SWPs</strong>.", pil_1_cta: "Explore MF, SIP & SWP",
+        pil_2_t: "Risk Shield (Life, Health & Motor)", pil_2_d: "One hospital bill, accident, or loss of income can force early withdrawal of investments. <strong>Insurance</strong> protects your family and keeps your SIPs uninterrupted.", pil_2_cta: "Explore Insurance",
+        pil_3_t: "Stability & Liquidity (FDs & Debt)", pil_3_d: "<strong>Fixed Deposits</strong> provide emergency buffers and predictable capital preservation for near-term family goals without equity market swings.", pil_3_cta: "Explore Fixed Deposits",
+        prod_head: "Product Offerings", prod_sub: "Click any product to explore full details, or start a consultation directly below.", prod_cb: "Request a callback",
+        sc_mf_t: "Mutual Funds", sc_mf_d: "Equity, Hybrid & Debt Regular Plans matched to your risk profile, tax bracket, and goals.",
+        sc_sip_t: "SIP & SWP", sc_sip_d: "Automated monthly wealth building from ₹500/mo, or steady monthly SWP retirement payouts.",
+        sc_eq_t: "Stocks & Equity", sc_eq_d: "Track high-growth Indian sectors and listed businesses with our live NSE Stock Screener.",
+        sc_in_t: "Insurance", sc_in_d: "Term Life, Family Health & Motor/Vehicle protection to safeguard your family and assets.",
+        sc_fd_t: "Fixed Deposits", sc_fd_d: "Bank & Corporate Fixed Deposits for predictable returns, laddered liquidity, and safety.",
+        btn_details: "Details", btn_inquire: "Inquire", btn_calc: "Calculator", btn_start_sip: "Start SIP", btn_screener: "Screener", btn_quote: "Get Quote", btn_rates: "Check Rates",
+        lead_tag: "Direct Family Consultation • ARN-334325", lead_h2: "Book Your Financial Consultation", lead_sub: "Tell us your family goal and send directly via WhatsApp or Email for a personalized 1-on-1 plan.", lead_calc_btn: "Open SIP Calculator →",
+        f_name: "Full Name *", f_name_ph: "e.g. Rajesh Patel", f_phone: "Mobile / WhatsApp *", f_phone_ph: "e.g. +91 98XXXXXX10", f_email: "Email (Optional)", f_budget: "Approx. Amount / SIP", f_budget_ph: "e.g. ₹10,000/month or ₹2 Lakh",
+        f_need: "Family Financial Consultation Need",
+        opt_1: "Complete 3-Pillar Family Plan (Wealth + Insurance + FD)", opt_2: "First SIP & Long-Term Wealth Creation", opt_3: "Child Education / Marriage Goal Planning", opt_4: "Retirement Corpus & Monthly SWP Income", opt_5: "Health, Term Life & Motor Insurance Review", opt_6: "Fixed Deposits & Safe Short-Term Income",
+        f_prods: "Products Interested In", pp_mf: "Mutual Funds", pp_sip: "SIP", pp_swp: "SWP", pp_stocks: "Stocks", pp_ins: "Life & Health Insurance", pp_motor: "Motor Insurance", pp_fd: "Fixed Deposits",
+        f_note: "Goal / Message (Optional)", f_note_ph: "e.g. Looking for tax-saving ELSS, term insurance, or long-term SIP", f_err: "Please enter your Name and Mobile Number first.",
+        btn_wa: "Send via WhatsApp →", btn_em: "Send via Email", btn_call: "Call +91 9227 10 30 10",
+        mf_h2: "Mutual Funds, SIP & SWP", mf_sub: "Industry insights, scheme sub-categories, long-term compounding benefits, and interactive SIP estimator.", mf_cta: "Start Investing →",
+        kpi_1_l: "Industry Ending AUM", kpi_1_v: "₹83.39 Lakh Cr", kpi_1_s: "As of Oct 31, 2026 (AMFI)",
+        kpi_2_l: "Monthly Average AUM", kpi_2_v: "₹85.17 Lakh Cr", kpi_2_s: "October 2026 average asset base",
+        kpi_3_l: "Monthly SIP Inflow", kpi_3_v: "₹32,160 Cr", kpi_3_s: "Oct 2026 (Sep peak: ₹32,490 Cr)",
+        kpi_4_l: "Retail SIP Consistency", kpi_4_v: "₹32,000+ Cr/mo", kpi_4_s: "Sustained across Aug–Oct 2026",
+        sip_kicker: "INTERACTIVE WEALTH ESTIMATOR", sip_h2: "Plan Your Monthly SIP", sip_sub: "Slide to estimate potential long-term wealth, then send your plan directly to Bhavya Jayesh Ghunchala.",
+        sip_amt_lbl: "Monthly SIP Amount", sip_yrs_lbl: "Investment Period", sip_rate_lbl: "Illustrative Annual Return", sip_inv: "Invested", sip_gain: "Est. Gain", sip_tot: "Est. Value",
+        sip_apply: "Use This SIP in Inquiry Form →", sip_disc: "*Illustrative only. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.",
+        why_mf_h3: "Why Mutual Funds, SIP & SWP?", why_mf_sub: "SEBI-regulated, professionally managed, and built for long-term compounding & liquidity.",
+        why_1_t: "Why SIP (Systematic Investment Plan)?", why_1_d: "Automates monthly investing from ₹500/mo, uses rupee-cost averaging during market dips, and compounds wealth over 10–25 years without timing the market.",
+        why_2_t: "Why SWP (Systematic Withdrawal Plan)?", why_2_d: "Delivers a fixed monthly payout from your corpus (ideal for retirement or passive income) while the remaining balance stays invested.",
+        why_3_t: "Equity Funds (Long-Term Wealth)", why_3_d: "Large Cap, Flexi Cap, Mid Cap, Small Cap & ELSS (Section 80C tax-saving with 3-year lock-in).",
+        why_4_t: "Hybrid & Debt Funds (Balance & Liquidity)", why_4_d: "Balanced Advantage, Multi-Asset Allocation, Liquid Funds & Corporate Bond Funds for short-to-medium goals.",
+        ins_h2: "Insurance Protection — Life, Health & Motor", ins_sub: "Safeguard your family's lifestyle and prevent medical or life emergencies from disrupting your long-term investments.", ins_cta: "Book Insurance Review →",
+        ins_1_t: "Life Insurance", ins_1_d: "Protects your family's financial future if the primary earner is no longer around.", ins_1_a_t: "Pure Term Protection", ins_1_a_d: "High sum assured at affordable premiums.", ins_1_b_t: "Income & Loan Shield", ins_1_b_d: "Covers home/business loans & children's education.", ins_1_cta: "Inquire Life Cover",
+        ins_2_t: "Health Insurance", ins_2_d: "Shields your savings from rising medical inflation and unexpected hospitalization.", ins_2_a_t: "Individual & Family Floater", ins_2_a_d: "Cashless hospitalization across network hospitals.", ins_2_b_t: "Super Top-Up & Critical Illness", ins_2_b_d: "High-cover upgrades at low incremental cost.", ins_2_cta: "Inquire Health Cover",
+        ins_3_t: "Motor / Vehicle Insurance", ins_3_d: "Complete protection for private cars and two-wheelers against accidents and third-party liability.", ins_3_a_t: "Comprehensive & Third-Party", ins_3_a_d: "Covers own-damage, theft, and mandatory legal liability.", ins_3_b_t: "Zero-Dep & Engine Add-ons", ins_3_b_d: "Full part-replacement cover & 24x7 roadside help.", ins_3_cta: "Inquire Motor Cover",
+        ins_disc: "<strong>Insurance Disclosure:</strong> Insurance products are subject to the respective insurer's policy terms, conditions, underwriting, and waiting periods. No claim settlement or return guarantees are implied.",
+        fd_h2: "Fixed Deposits (Bank & Corporate FDs)", fd_sub: "Anchor your portfolio with predictable, low-volatility capital preservation and flexible interest payouts.", fd_cta: "Check Latest FD Options →",
+        fd_1_t: "Cumulative & Regular Payout FDs", fd_1_d: "Choose compounding at maturity for corpus growth, or monthly/quarterly/annual payouts for regular household income.",
+        fd_2_t: "FD Laddering & Liquidity", fd_2_d: "Split deposits across 1-year, 2-year, and 3–5-year maturities so funds become available periodically without breaking the entire deposit.",
+        fd_3_t: "Senior Citizen & Tax-Saver FDs", fd_3_d: "Explore senior-citizen rate benefits and 5-year tax-saving FDs eligible under Section 80C (subject to prevailing tax rules).",
+        fd_disc: "<strong>Fixed Deposit Disclosure:</strong> Interest rates, credit ratings, premature withdrawal penalties, and deposit insurance limits (DICGC for scheduled banks) are governed by the respective bank/corporate issuer's offer terms.",
+        stk_h2: "NSE Stock Screener & Growth Comparison", stk_sub: "All columns preserved with live NSE prices, company logos, Q2 FY27 performance, and CapEx catalysts. Click any company name for its detail page.",
+        tab_all: "All (9)", tab_dairy: "Dairy & Whey (4)", tab_prot: "Protein Brands (1)", tab_raw: "Whey Raw Materials (4)", stk_search_ph: "Search stock, ticker, or raw material...",
+        th_comp: "Company & Ticker ↕", th_cmp: "Current Price ↕", th_cat: "Category & Whey Link", th_rev: "Q2 FY27 Revenue", th_yoy: "Rev YoY % ↕", th_ebitda: "EBITDA & Margin ↕", th_pat: "PAT (Q2 FY27) ↕", th_cat2: "Future Growth & CapEx Catalysts",
+        back_screener: "← Back to Screener", prof_link: "Profile", prof_cmp: "Current Price", prof_val: "Valuation", prof_rev: "Q2 FY27 Revenue", prof_ebitda: "EBITDA & PAT", prof_cat: "Future Growth & CapEx Catalysts", prof_tv: "Open Live Chart on TradingView ↗", prof_all: "Compare All Stocks", prof_focus: "Product & Supply Chain Focus", prof_switch: "Part of India's growing protein and dairy-nutrition ecosystem. Switch stocks below:",
+        sup_h2: "How Whey Protein Is Manufactured — Listed Value Chain", sup_sub: "From raw milk procurement to instantized, flavoured retail whey tubs and protein snacks.",
+        sup_1_t: "Milk & Cheese Whey", sup_1_d: "Raw milk is processed into cheese & paneer, releasing liquid whey rich in beta-lactoglobulin & alpha-lactalbumin.",
+        sup_2_t: "Instantizing & Carriers", sup_2_d: "Whey powder is spray-dried with oleochemical food emulsifiers (preventing clumping) and maize maltodextrin/dextrose.",
+        sup_3_t: "Flavouring & Coloring", sup_3_d: "Customized chocolate, vanilla, kesar, and fruit flavours plus food-grade colors create palatable consumer blends.",
+        sup_4_t: "Retail Protein Brands", sup_4_d: "Packaged as B2C whey tubs, RTD shakes, protein bars, and crunchy cookies sold across pharmacies and quick-commerce.",
+        pc_1_tag: "Finished Supplement", pc_1_t: "100% Vegetarian Native Whey", pc_1_d: "Parag Milk Foods' Avvatar leverages captive cheese-whey streams in Manchar for end-to-end domestic manufacturing.",
+        pc_2_tag: "Functional Foods", pc_2_t: "Protein Bars, Cookies & Paneer", pc_2_d: "Zydus Wellness (RiteBite Max Protein) and dairy leaders (Parag's 4x paneer CapEx, Heritage Nourish+) target everyday protein intake.",
+        pc_3_tag: "Specialty Inputs", pc_3_t: "Emulsifiers, Maltodextrin & Flavours", pc_3_d: "B2B ingredient leaders (Fine Organic, GAEL, S H Kelkar, Vidhi) supply essential functional additives to every nutrition brand.",
+        comp_h2: "Regulatory Disclosures, Compliance & Contact", comp_sub: "Structured in accordance with SEBI & AMFI guidelines for Mutual Fund Distributors.",
+        comp_badge: "AMFI Registered Mutual Fund Distributor", comp_arn: 'AMFI Registration Number: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD Compliant',
+        comp_mob_l: "Mobile Number", comp_mob_s: "Call / Investor Support", comp_em_l: "Email Address", comp_em_s: "Official Correspondence", comp_addr_l: "Registered Office Address", comp_addr_v: "117, Siddharth Shopping Centre, Jamnagar, Gujarat - 361005", comp_btn_em: "Email Distributor",
+        comp_stat_tag: "Statutory SEBI & AMFI Disclosures", comp_stat_h3: "Mandatory Investor Information", comp_quote: "“Mutual Fund investments are subject to market risks, read all scheme related documents carefully.”",
+        disc_1: "<strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an AMFI-Registered Mutual Fund Distributor holding <strong>ARN-334325</strong> (not a SEBI-Registered Investment Adviser or Research Analyst).",
+        disc_2: "<strong>Commission Disclosure (Regular Plans):</strong> We distribute Regular Plans of Mutual Fund schemes and receive trail commissions from Asset Management Companies (AMCs), paid out of the scheme's Total Expense Ratio (TER). Direct Plans have a lower expense ratio with no distributor commission. Scheme-wise commission slabs are available upon request.",
+        disc_3: "<strong>Educational Equity Data Disclaimer:</strong> All listed company/sector data (dairy, protein, and raw-material stocks) on this portal is strictly for informational and educational awareness only. It does <strong>not</strong> constitute investment advice, stock tips, or a buy/sell recommendation.",
+        disc_4: "<strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns.",
+        disc_5: '<strong>Code of Conduct &amp; Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For grievances, contact <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>.',
+        foot_sub: "AMFI Registered Mutual Fund Distributor • ARN-334325",
+        foot_disc: '<strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Equity/sector data is for educational awareness only and not investment advice. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full SEBI/AMFI Disclosures</a>',
+        foot_auto: "Auto-reloads <code>protein_stocks_live.js</code> every 60s.",
+        yr_1: "Year", yr_n: "Years", pa_suf: "% p.a.", cr_unit: "Cr", l_unit: "L"
+      },
+      hi: {
+        nav_home: "होम", nav_mf: "MF व SIP", nav_ins: "बीमा", nav_fd: "फिक्स्ड डिपॉजिट", nav_stocks: "शेयर", nav_supply: "सप्लाई चेन", nav_comp: "डिस्क्लोजर",
+        mnav_mf: "म्यूचुअल फंड, SIP और SWP", mnav_ins: "बीमा (जीवन, स्वास्थ्य, मोटर)", mnav_fd: "फिक्स्ड डिपॉजिट (FD)", mnav_stocks: "NSE स्टॉक स्क्रीनर", mnav_supply: "सप्लाई चेन और उत्पाद", mnav_comp: "डिस्क्लोजर और संपर्क",
+        btn_refresh: "↻ भाव रीफ्रेश करें", btn_refreshing: "⟳ अपडेट हो रहा है...", btn_updated: "✓ अपडेट हो गया!",
+        theme_to_light: "☀ लाइट", theme_to_dark: "☾ डार्क",
+        hero_kicker: "भव्य जयेश घुंचाला · AMFI पंजीकृत MFD (ARN-334325)",
+        hero_h1: 'स्थिर संपत्ति, परिवार के हर पड़ाव पर <span class="serif-accent">सुरक्षित</span>।',
+        hero_lead: "जामनगर में <strong>म्यूचुअल फंड (SIP और SWP)</strong>, <strong>जीवन, स्वास्थ्य और मोटर बीमा</strong>, <strong>फिक्स्ड डिपॉजिट</strong> तथा <strong>इक्विटी जानकारी</strong> के लिए एक विश्वसनीय सलाहकार डेस्क—आपके परिवार के लक्ष्यों के अनुरूप।",
+        hero_cta1: "पारिवारिक परामर्श बुक करें", hero_cta2: "MF और SIP कैलकुलेटर देखें",
+        fw_title: "3-स्तंभ पारिवारिक संपत्ति ढांचा", fw_1_k: "1. बढ़ाएं", fw_1_v: "MF, SIP और SWP", fw_2_k: "2. सुरक्षित करें", fw_2_v: "जीवन, स्वास्थ्य, मोटर", fw_3_k: "3. स्थिरता", fw_3_v: "FD और डेट फंड",
+        office_short: "117, सिद्धार्थ शॉपिंग सेंटर, जामनगर",
+        pil_head: "संपत्ति और सुरक्षा के लिए तीनों स्तंभ क्यों ज़रूरी हैं", pil_sub: "सच्ची वित्तीय सुरक्षा के लिए ग्रोथ, सुरक्षा (बीमा) और तरलता (FD) का एक साथ काम करना ज़रूरी है।",
+        pil_1_t: "ग्रोथ और कैश फ्लो (MF, SIP और SWP)", pil_1_d: "इक्विटी और हाइब्रिड म्यूचुअल फंड आपकी बचत को महंगाई से आगे रखते हैं। <strong>SIP</strong> से फंड बनाएं और <strong>SWP</strong> से मासिक आय पाएं।", pil_1_cta: "MF, SIP और SWP देखें",
+        pil_2_t: "जोखिम सुरक्षा कवच (जीवन, स्वास्थ्य, मोटर)", pil_2_d: "अचानक अस्पताल खर्च या दुर्घटना आपकी जमा पूंजी को तोड़ सकती है। <strong>बीमा</strong> आपके परिवार की रक्षा करता है और आपकी SIP को बिना रुके चलने देता है।", pil_2_cta: "बीमा विकल्प देखें",
+        pil_3_t: "स्थिरता और तरलता (FD और डेट)", pil_3_d: "<strong>फिक्स्ड डिपॉजिट</strong> बिना शेयर बाजार के उतार-चढ़ाव के आपातकालीन फंड और नजदीकी लक्ष्यों के लिए सुरक्षित पूंजी प्रदान करते हैं।", pil_3_cta: "फिक्स्ड डिपॉजिट देखें",
+        prod_head: "वित्तीय उत्पाद सेवाएं", prod_sub: "पूरी जानकारी देखने के लिए किसी भी उत्पाद पर क्लिक करें, या नीचे सीधे परामर्श शुरू करें।", prod_cb: "कॉलबैक अनुरोध करें",
+        sc_mf_t: "म्यूचुअल फंड", sc_mf_d: "आपके जोखिम स्तर, टैक्स और लक्ष्यों के अनुसार इक्विटी, हाइब्रिड और डेट रेगुलर प्लान।",
+        sc_sip_t: "SIP और SWP", sc_sip_d: "₹500/माह से ऑटोमेटेड मासिक निवेश, या रिटायरमेंट के लिए नियमित SWP मासिक आय।",
+        sc_eq_t: "स्टॉक्स और इक्विटी", sc_eq_d: "हमारे लाइव NSE स्टॉक स्क्रीनर के साथ भारतीय सेक्टरों और सूचीबद्ध कंपनियों को ट्रैक करें।",
+        sc_in_t: "बीमा (इंश्योरेंस)", sc_in_d: "आपके परिवार और संपत्ति की सुरक्षा के लिए टर्म लाइफ, फैमिली हेल्थ और मोटर बीमा।",
+        sc_fd_t: "फिक्स्ड डिपॉजिट", sc_fd_d: "निश्चित रिटर्न, लैडरिंग लिक्विडिटी और सुरक्षा के लिए बैंक व कॉर्पोरेट FD।",
+        btn_details: "विवरण", btn_inquire: "पूछताछ", btn_calc: "कैलकुलेटर", btn_start_sip: "SIP शुरू करें", btn_screener: "स्क्रीनर", btn_quote: "कोट प्राप्त करें", btn_rates: "ब्याज दर देखें",
+        lead_tag: "सीधा पारिवारिक परामर्श • ARN-334325", lead_h2: "अपना वित्तीय परामर्श बुक करें", lead_sub: "अपने परिवार का लक्ष्य बताएं और व्यक्तिगत योजना के लिए सीधे WhatsApp या ईमेल भेजें।", lead_calc_btn: "SIP कैलकुलेटर खोलें →",
+        f_name: "पूरा नाम *", f_name_ph: "उदा. राजेश पटेल", f_phone: "मोबाइल / WhatsApp *", f_phone_ph: "उदा. +91 98XXXXXX10", f_email: "ईमेल (वैकल्पिक)", f_budget: "अनुमानित राशि / SIP", f_budget_ph: "उदा. ₹10,000/माह या ₹2 लाख",
+        f_need: "पारिवारिक वित्तीय परामर्श आवश्यकता",
+        opt_1: "संपूर्ण 3-स्तंभ पारिवारिक योजना (संपत्ति + बीमा + FD)", opt_2: "पहली SIP और दीर्घकालिक संपत्ति निर्माण", opt_3: "बच्चों की शिक्षा / विवाह लक्ष्य योजना", opt_4: "रिटायरमेंट फंड और मासिक SWP आय", opt_5: "स्वास्थ्य, टर्म लाइफ और मोटर बीमा समीक्षा", opt_6: "फिक्स्ड डिपॉजिट और सुरक्षित अल्पकालिक आय",
+        f_prods: "इच्छुक उत्पाद चुनें", pp_mf: "म्यूचुअल फंड", pp_sip: "SIP", pp_swp: "SWP", pp_stocks: "स्टॉक्स", pp_ins: "जीवन व स्वास्थ्य बीमा", pp_motor: "मोटर बीमा", pp_fd: "फिक्स्ड डिपॉजिट",
+        f_note: "लक्ष्य / संदेश (वैकल्पिक)", f_note_ph: "उदा. टैक्स सेविंग ELSS, टर्म बीमा या लंबी अवधि की SIP", f_err: "कृपया पहले अपना नाम और मोबाइल नंबर दर्ज करें।",
+        btn_wa: "WhatsApp पर भेजें →", btn_em: "ईमेल द्वारा भेजें", btn_call: "कॉल +91 9227 10 30 10",
+        mf_h2: "म्यूचुअल फंड, SIP और SWP", mf_sub: "उद्योग की जानकारी, स्कीम श्रेणियां, कंपाउंडिंग लाभ और इंटरैक्टिव SIP कैलकुलेटर।", mf_cta: "निवेश शुरू करें →",
+        kpi_1_l: "उद्योग की कुल AUM", kpi_1_v: "₹83.39 लाख करोड़", kpi_1_s: "31 अक्टूबर 2026 तक (AMFI)",
+        kpi_2_l: "मासिक औसत AUM", kpi_2_v: "₹85.17 लाख करोड़", kpi_2_s: "अक्टूबर 2026 औसत संपत्ति आधार",
+        kpi_3_l: "मासिक SIP निवेश", kpi_3_v: "₹32,160 करोड़", kpi_3_s: "अक्टूबर 2026 (सितंबर: ₹32,490 Cr)",
+        kpi_4_l: "रिटेल SIP निरंतरता", kpi_4_v: "₹32,000+ करोड़/माह", kpi_4_s: "अगस्त–अक्टूबर 2026 में लगातार",
+        sip_kicker: "इंटरैक्टिव वेल्थ एस्टिमेटर", sip_h2: "अपनी मासिक SIP की योजना बनाएं", sip_sub: "संभावित संपत्ति का अनुमान लगाने के लिए स्लाइड करें और सीधे भव्य जयेश घुंचाला को भेजें।",
+        sip_amt_lbl: "मासिक SIP राशि", sip_yrs_lbl: "निवेश अवधि", sip_rate_lbl: "अनुमानित वार्षिक रिटर्न", sip_inv: "कुल निवेश", sip_gain: "अनुमानित लाभ", sip_tot: "कुल मूल्य",
+        sip_apply: "इस SIP को पूछताछ फॉर्म में भरें →", sip_disc: "*केवल उदाहरण हेतु। म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, योजना से जुड़े सभी दस्तावेज ध्यान से पढ़ें।",
+        why_mf_h3: "म्यूचुअल फंड, SIP और SWP क्यों?", why_mf_sub: "SEBI द्वारा विनियमित, पेशेवर प्रबंधन और दीर्घकालिक कंपाउंडिंग व तरलता के लिए उपयुक्त।",
+        why_1_t: "SIP (व्यवस्थित निवेश योजना) क्यों?", why_1_d: "₹500/माह से ऑटोमेटेड निवेश, बाजार की गिरावट में रुपया-लागत औसत का लाभ और बिना मार्केट टाइमिंग के 10–25 वर्षों में संपत्ति निर्माण।",
+        why_2_t: "SWP (व्यवस्थित निकासी योजना) क्यों?", why_2_d: "रिटायरमेंट या नियमित आय के लिए आपके फंड से तय मासिक भुगतान, जबकि शेष राशि निवेशित रहती है।",
+        why_3_t: "इक्विटी फंड (दीर्घकालिक संपत्ति)", why_3_d: "लार्ज कैप, फ्लेक्सी कैप, मिड कैप, स्मॉल कैप और ELSS (धारा 80C के तहत टैक्स बचत, 3 वर्ष लॉक-इन)।",
+        why_4_t: "हाइब्रिड और डेट फंड (संतुलन व तरलता)", why_4_d: "बैलेंस्ड एडवांटेज, मल्टी-एसेट एलोकेशन, लिक्विड फंड और कॉर्पोरेट बॉन्ड फंड।",
+        ins_h2: "बीमा सुरक्षा — जीवन, स्वास्थ्य और मोटर", ins_sub: "अपने परिवार की जीवनशैली सुरक्षित रखें और मेडिकल या जीवन आपात स्थितियों में अपने निवेश को टूटने से बचाएं।", ins_cta: "बीमा समीक्षा बुक करें →",
+        ins_1_t: "जीवन बीमा (Life Insurance)", ins_1_d: "कमाने वाले सदस्य के न रहने पर परिवार के वित्तीय भविष्य की सुरक्षा करता है।", ins_1_a_t: "प्योर टर्म प्रोटेक्शन", ins_1_a_d: "किफायती प्रीमियम पर बड़ा बीमा कवर।", ins_1_b_t: "आय और ऋण सुरक्षा", ins_1_b_d: "होम/बिजनेस लोन और बच्चों की शिक्षा की सुरक्षा।", ins_1_cta: "लाइफ कवर पूछताछ",
+        ins_2_t: "स्वास्थ्य बीमा (Health Insurance)", ins_2_d: "बढ़ती मेडिकल महंगाई और अस्पताल खर्च से आपकी बचत को बचाता है।", ins_2_a_t: "इंडिविजुअल और फैमिली फ्लोटर", ins_2_a_d: "नेटवर्क अस्पतालों में कैशलेस इलाज।", ins_2_b_t: "सुपर टॉप-अप और क्रिटिकल इलनेस", ins_2_b_d: "कम खर्च में उच्च बीमा कवर।", ins_2_cta: "हेल्थ कवर पूछताछ",
+        ins_3_t: "मोटर / वाहन बीमा", ins_3_d: "दुर्घटनाओं और थर्ड-पार्टी दायित्व के खिलाफ कार और दोपहिया वाहनों की पूर्ण सुरक्षा।", ins_3_a_t: "कॉम्प्रिहेंसिव और थर्ड-पार्टी", ins_3_a_d: "वाहन क्षति, चोरी और कानूनी दायित्व कवर।", ins_3_b_t: "जीरो-डेप और इंजन ऐड-ऑन", ins_3_b_d: "पूरा पार्ट-रिप्लेसमेंट और 24x7 रोडसाइड सहायता।", ins_3_cta: "मोटर कवर पूछताछ",
+        ins_disc: "<strong>बीमा डिस्क्लोजर:</strong> बीमा उत्पाद संबंधित बीमा कंपनी की पॉलिसी शर्तों, अंडरराइटिंग और प्रतीक्षा अवधि के अधीन हैं। किसी क्लेम या रिटर्न की गारंटी नहीं दी जाती।",
+        fd_h2: "फिक्स्ड डिपॉजिट (बैंक और कॉर्पोरेट FD)", fd_sub: "निश्चित, कम अस्थिरता वाली पूंजी सुरक्षा और लचीले ब्याज भुगतान के साथ अपने पोर्टफोलियो को मजबूत करें।", fd_cta: "नवीनतम FD विकल्प देखें →",
+        fd_1_t: "संचयी और नियमित भुगतान FD", fd_1_d: "मैच्योरिटी पर कंपाउंडिंग चुनें या घर की नियमित आय के लिए मासिक/तिमाही/वार्षिक ब्याज भुगतान पाएं।",
+        fd_2_t: "FD लैडरिंग और तरलता", fd_2_d: "जमा को 1, 2 और 3–5 वर्ष की अवधि में विभाजित करें ताकि पूरी FD तोड़े बिना समय-समय पर पैसा मिलता रहे।",
+        fd_3_t: "वरिष्ठ नागरिक और टैक्स-सेवर FD", fd_3_d: "वरिष्ठ नागरिकों के लिए अतिरिक्त ब्याज लाभ और धारा 80C के तहत 5-वर्षीय टैक्स-सेविंग FD (कर नियमों के अधीन)।",
+        fd_disc: "<strong>FD डिस्क्लोजर:</strong> ब्याज दरें, क्रेडिट रेटिंग, समय-पूर्व निकासी शुल्क और जमा बीमा सीमा (DICGC) संबंधित बैंक/कंपनी की शर्तों के अधीन हैं।",
+        stk_h2: "NSE स्टॉक स्क्रीनर और ग्रोथ तुलना", stk_sub: "लाइव NSE भाव, कंपनी लोगो, Q2 FY27 परिणाम और कैपेक्स विवरण। किसी भी कंपनी के नाम पर क्लिक करें।",
+        tab_all: "सभी (9)", tab_dairy: "डेयरी और व्हे (4)", tab_prot: "प्रोटीन ब्रांड (1)", tab_raw: "व्हे कच्चा माल (4)", stk_search_ph: "स्टॉक, टिकर या कच्चा माल खोजें...",
+        th_comp: "कंपनी और टिकर ↕", th_cmp: "वर्तमान भाव ↕", th_cat: "श्रेणी और व्हे लिंक", th_rev: "Q2 FY27 आय", th_yoy: "आय YoY % ↕", th_ebitda: "EBITDA और मार्जिन ↕", th_pat: "शुद्ध लाभ (PAT) ↕", th_cat2: "भविष्य की ग्रोथ और कैपेक्स",
+        back_screener: "← स्क्रीनर पर वापस जाएं", prof_link: "प्रोफ़ाइल", prof_cmp: "वर्तमान भाव", prof_val: "मूल्यांकन", prof_rev: "Q2 FY27 आय", prof_ebitda: "EBITDA और PAT", prof_cat: "भविष्य की ग्रोथ और कैपेक्स", prof_tv: "TradingView पर लाइव चार्ट खोलें ↗", prof_all: "सभी स्टॉक्स की तुलना करें", prof_focus: "उत्पाद और सप्लाई चेन फोकस", prof_switch: "भारत के बढ़ते प्रोटीन और डेयरी इकोसिस्टम का हिस्सा। नीचे स्टॉक बदलें:",
+        sup_h2: "व्हे प्रोटीन कैसे बनता है — सूचीबद्ध वैल्यू चेन", sup_sub: "कच्चे दूध से लेकर इंस्टैंटाइज्ड, फ्लेवर्ड रिटेल व्हे टब और प्रोटीन स्नैक्स तक।",
+        sup_1_t: "दूध और चीज़ व्हे", sup_1_d: "कच्चे दूध से चीज़ व पनीर बनता है, जिससे बीटा-लैक्टोग्लोबुलिन युक्त लिक्विड व्हे निकलता है।",
+        sup_2_t: "इंस्टैंटाइजिंग और कैरियर", sup_2_d: "व्हे पाउडर को फूड इमल्सीफायर्स और मेज़ माल्टोडेक्सट्रिन/डेक्सट्रोज़ के साथ स्प्रे-ड्राई किया जाता है।",
+        sup_3_t: "फ्लेवरिंग और कलरिंग", sup_3_d: "चॉकलेट, वनीला, केसर, फ्रूट फ्लेवर और फूड-ग्रेड रंगों से स्वादिष्ट ब्लेंड तैयार होते हैं।",
+        sup_4_t: "रिटेल प्रोटीन ब्रांड", sup_4_d: "B2C व्हे टब, RTD शेक, प्रोटीन बार और कुकीज़ के रूप में फार्मेसी व क्विक-कॉमर्स पर बिक्री।",
+        pc_1_tag: "तैयार सप्लीमेंट", pc_1_t: "100% शाकाहारी नेटिव व्हे", pc_1_d: "पराग मिल्क फूड्स का Avvatar मंचर में घरेलू चीज़-व्हे से एंड-टू-एंड निर्माण करता है।",
+        pc_2_tag: "फंक्शनल फूड्स", pc_2_t: "प्रोटीन बार, कुकीज़ और पनीर", pc_2_d: "Zydus Wellness (Max Protein) और डेयरी कंपनियां दैनिक प्रोटीन सेवन को लक्ष्य बनाती हैं।",
+        pc_3_tag: "विशेष सामग्री", pc_3_t: "इमल्सीफायर्स, माल्टोडेक्सट्रिन और फ्लेवर", pc_3_d: "Fine Organic, GAEL, S H Kelkar और Vidhi हर न्यूट्रिशन ब्रांड को आवश्यक सामग्री सप्लाई करते हैं।",
+        comp_h2: "नियामक डिस्क्लोजर, अनुपालन और संपर्क", comp_sub: "म्यूचुअल फंड वितरकों के लिए SEBI और AMFI दिशानिर्देशों के अनुरूप।",
+        comp_badge: "AMFI पंजीकृत म्यूचुअल फंड वितरक", comp_arn: 'AMFI पंजीकरण संख्या: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD अनुपालित',
+        comp_mob_l: "मोबाइल नंबर", comp_mob_s: "कॉल / निवेशक सहायता", comp_em_l: "ईमेल पता", comp_em_s: "आधिकारिक पत्राचार", comp_addr_l: "पंजीकृत कार्यालय पता", comp_addr_v: "117, सिद्धार्थ शॉपिंग सेंटर, जामनगर, गुजरात - 361005", comp_btn_em: "ईमेल भेजें",
+        comp_stat_tag: "वैधानिक SEBI और AMFI डिस्क्लोजर", comp_stat_h3: "अनिवार्य निवेशक जानकारी", comp_quote: "“म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, योजना से संबंधित सभी दस्तावेजों को ध्यान से पढ़ें।”",
+        disc_1: "<strong>पंजीकरण स्थिति:</strong> भव्य जयेश घुंचाला एक AMFI-पंजीकृत म्यूचुअल फंड वितरक हैं (<strong>ARN-334325</strong>), वे SEBI-पंजीकृत निवेश सलाहकार या रिसर्च एनालिस्ट नहीं हैं।",
+        disc_2: "<strong>कमीशन डिस्क्लोजर (रेगुलर प्लान):</strong> हम म्यूचुअल फंड के रेगुलर प्लान वितरित करते हैं और AMC से ट्रेल कमीशन प्राप्त करते हैं, जो स्कीम के कुल व्यय अनुपात (TER) से दिया जाता है। डायरेक्ट प्लान में कम खर्च अनुपात होता है।",
+        disc_3: "<strong>शैक्षिक इक्विटी डेटा अस्वीकरण:</strong> इस पोर्टल पर सूचीबद्ध कंपनियों/सेक्टरों का डेटा केवल जानकारी और शैक्षिक जागरूकता के लिए है। यह निवेश सलाह या खरीद/बिक्री की सिफारिश <strong>नहीं</strong> है।",
+        disc_4: "<strong>कोई निश्चित रिटर्न नहीं:</strong> पिछला प्रदर्शन भविष्य के परिणामों की गारंटी नहीं है। कोई भी वितरक या AMC रिटर्न का आश्वासन नहीं देता।",
+        disc_5: '<strong>आचार संहिता व शिकायत निवारण:</strong> कार्य AMFI आचार संहिता के अनुरूप है। शिकायत के लिए <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> पर संपर्क करें या <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> पर जाएं।',
+        foot_sub: "AMFI पंजीकृत म्यूचुअल फंड वितरक • ARN-334325",
+        foot_disc: '<strong>वैधानिक अस्वीकरण:</strong> म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, सभी योजना दस्तावेज ध्यान से पढ़ें। इक्विटी डेटा केवल शैक्षिक जागरूकता हेतु है। <a href="#compliance" style="color:var(--ink);font-weight:600;">पूर्ण SEBI/AMFI डिस्क्लोजर देखें</a>',
+        foot_auto: "हर 60 सेकंड में <code>protein_stocks_live.js</code> ऑटो-रीलोड होता है।",
+        yr_1: "वर्ष", yr_n: "वर्ष", pa_suf: "% वार्षिक", cr_unit: "Cr", l_unit: "L"
+      },
+      gu: {
+        nav_home: "હોમ", nav_mf: "MF અને SIP", nav_ins: "વીમો", nav_fd: "ફિક્સ્ડ ડિપોઝિટ", nav_stocks: "શેર", nav_supply: "સપ્લાય ચેઇન", nav_comp: "ડિસ્ક્લોઝર",
+        mnav_mf: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mnav_ins: "વીમો (જીવન, આરોગ્ય, મોટર)", mnav_fd: "ફિક્સ્ડ ડિપોઝિટ (FD)", mnav_stocks: "NSE સ્ટોક સ્ક્રીનર", mnav_supply: "સપ્લાય ચેઇન અને ઉત્પાદનો", mnav_comp: "ડિસ્ક્લોઝર અને સંપર્ક",
+        btn_refresh: "↻ ભાવ રિફ્રેશ કરો", btn_refreshing: "⟳ અપડેટ થઈ રહ્યું છે...", btn_updated: "✓ અપડેટ થયું!",
+        theme_to_light: "☀ લાઇટ", theme_to_dark: "☾ ડાર્ક",
+        hero_kicker: "ભવ્ય જયેશ ઘુંચાલા · AMFI રજિસ્ટર્ડ MFD (ARN-334325)",
+        hero_h1: 'સ્થિર સંપત્તિ, પરિવારના દરેક તબક્કે <span class="serif-accent">સુરક્ષિત</span>.',
+        hero_lead: "જામનગરમાં <strong>મ્યુચ્યુઅલ ફંડ (SIP અને SWP)</strong>, <strong>જીવન, આરોગ્ય અને મોટર વીમો</strong>, <strong>ફિક્સ્ડ ડિપોઝિટ</strong> અને <strong>ઇક્વિટી માહિતી</strong> માટે એક વિશ્વસનીય સલાહકાર ડેસ્ક—તમારા પરિવારના લક્ષ્યો મુજબ.",
+        hero_cta1: "પારિવારિક પરામર્શ બુક કરો", hero_cta2: "MF અને SIP કેલ્ક્યુલેટર જુઓ",
+        fw_title: "૩-સ્તંભ પારિવારિક સંપત્તિ માળખું", fw_1_k: "૧. વૃદ્ધિ", fw_1_v: "MF, SIP અને SWP", fw_2_k: "૨. સુરક્ષા", fw_2_v: "જીવન, આરોગ્ય, મોટર", fw_3_k: "૩. સ્થિરતા", fw_3_v: "FD અને ડેટ ફંડ",
+        office_short: "૧૧૭, સિદ્ધાર્થ શોપિંગ સેન્ટર, જામનગર",
+        pil_head: "સંપત્તિ અને સુરક્ષા માટે ત્રણેય સ્તંભ કેમ જરૂરી છે", pil_sub: "સાચી નાણાકીય સુરક્ષા માટે વૃદ્ધિ, સુરક્ષા (વીમો) અને તરલતા (FD) સાથે મળીને કામ કરે તે જરૂરી છે.",
+        pil_1_t: "વૃદ્ધિ અને રોકડ પ્રવાહ (MF, SIP અને SWP)", pil_1_d: "ઇક્વિટી અને હાઇબ્રિડ મ્યુચ્યુઅલ ફંડ તમારી બચતને મોંઘવારીથી આગળ રાખે છે. <strong>SIP</strong> થી ફંડ બનાવો અને <strong>SWP</strong> થી માસિક આવક મેળવો.", pil_1_cta: "MF, SIP અને SWP જુઓ",
+        pil_2_t: "જોખમ સુરક્ષા કવચ (જીવન, આરોગ્ય, મોટર)", pil_2_d: "હોસ્પિટલનું મોટું બિલ કે અકસ્માત તમારી બચત તોડી શકે છે. <strong>વીમો</strong> પરિવારની રક્ષા કરે છે અને તમારી SIP અટક્યા વિના ચાલુ રાખે છે.", pil_2_cta: "વીમા વિકલ્પો જુઓ",
+        pil_3_t: "સ્થિરતા અને તરલતા (FD અને ડેટ)", pil_3_d: "<strong>ફિક્સ્ડ ડિપોઝિટ</strong> શેરબજારની વધઘટ વિના ઇમરજન્સી ફંડ અને નજીકના લક્ષ્યો માટે સુરક્ષિત મૂડી આપે છે.", pil_3_cta: "ફિક્સ્ડ ડિપોઝિટ જુઓ",
+        prod_head: "નાણાકીય ઉત્પાદનો", prod_sub: "સંપૂર્ણ માહિતી જોવા માટે કોઈપણ ઉત્પાદન પર ક્લિક કરો, અથવા નીચે સીધો પરામર્શ શરૂ કરો.", prod_cb: "કોલબેક વિનંતી કરો",
+        sc_mf_t: "મ્યુચ્યુઅલ ફંડ", sc_mf_d: "તમારી જોખમ ક્ષમતા, ટેક્સ અને લક્ષ્યો મુજબ ઇક્વિટી, હાઇબ્રિડ અને ડેટ રેગ્યુલર પ્લાન.",
+        sc_sip_t: "SIP અને SWP", sc_sip_d: "₹૫૦૦/માસ થી ઓટોમેટેડ માસિક રોકાણ, અથવા નિવૃત્તિ માટે નિયમિત SWP માસિક આવક.",
+        sc_eq_t: "સ્ટોક્સ અને ઇક્વિટી", sc_eq_d: "અમારા લાઇવ NSE સ્ટોક સ્ક્રીનર સાથે ભારતીય ક્ષેત્રો અને લિસ્ટેડ કંપનીઓને ટ્રેક કરો.",
+        sc_in_t: "વીમો (ઇન્શ્યોરન્સ)", sc_in_d: "તમારા પરિવાર અને સંપત્તિની સુરક્ષા માટે ટર્મ લાઇફ, ફેમિલી હેલ્થ અને મોટર વીમો.",
+        sc_fd_t: "ફિક્સ્ડ ડિપોઝિટ", sc_fd_d: "નિશ્ચિત વળતર, લેડરિંગ લિક્વિડિટી અને સુરક્ષા માટે બેંક અને કોર્પોરેટ FD.",
+        btn_details: "વિગતો", btn_inquire: "પૂછપરછ", btn_calc: "કેલ્ક્યુલેટર", btn_start_sip: "SIP શરૂ કરો", btn_screener: "સ્ક્રીનર", btn_quote: "ક્વોટ મેળવો", btn_rates: "વ્યાજ દર જુઓ",
+        lead_tag: "સીધો પારિવારિક પરામર્શ • ARN-334325", lead_h2: "તમારો નાણાકીય પરામર્શ બુક કરો", lead_sub: "તમારા પરિવારનો લક્ષ્ય જણાવો અને વ્યક્તિગત પ્લાન માટે સીધા WhatsApp અથવા ઇમેઇલ મોકલો.", lead_calc_btn: "SIP કેલ્ક્યુલેટર ખોલો →",
+        f_name: "પૂરું નામ *", f_name_ph: "દા.ત. રાજેશ પટેલ", f_phone: "મોબાઇલ / WhatsApp *", f_phone_ph: "દા.ત. +91 98XXXXXX10", f_email: "ઇમેઇલ (વૈકલ્પિક)", f_budget: "અંદાજિત રકમ / SIP", f_budget_ph: "દા.ત. ₹૧૦,૦૦૦/માસ અથવા ₹૨ લાખ",
+        f_need: "પારિવારિક નાણાકીય પરામર્શની જરૂરિયાત",
+        opt_1: "સંપૂર્ણ ૩-સ્તંભ પારિવારિક પ્લાન (સંપત્તિ + વીમો + FD)", opt_2: "પ્રથમ SIP અને લાંબા ગાળાની સંપત્તિ નિર્માણ", opt_3: "બાળકોના શિક્ષણ / લગ્ન લક્ષ્ય આયોજન", opt_4: "નિવૃત્તિ ફંડ અને માસિક SWP આવક", opt_5: "આરોગ્ય, ટર્મ લાઇફ અને મોટર વીમા સમીક્ષા", opt_6: "ફિક્સ્ડ ડિપોઝિટ અને સુરક્ષિત ટૂંકા ગાળાની આવક",
+        f_prods: "રસ ધરાવતા ઉત્પાદનો", pp_mf: "મ્યુચ્યુઅલ ફંડ", pp_sip: "SIP", pp_swp: "SWP", pp_stocks: "સ્ટોક્સ", pp_ins: "જીવન અને આરોગ્ય વીમો", pp_motor: "મોટર વીમો", pp_fd: "ફિક્સ્ડ ડિપોઝિટ",
+        f_note: "લક્ષ્ય / સંદેશ (વૈકલ્પિક)", f_note_ph: "દા.ત. ટેક્સ બચત ELSS, ટર્મ વીમો અથવા લાંબા ગાળાની SIP", f_err: "કૃપા કરીને પહેલા તમારું નામ અને મોબાઇલ નંબર દાખલ કરો.",
+        btn_wa: "WhatsApp દ્વારા મોકલો →", btn_em: "ઇમેઇલ દ્વારા મોકલો", btn_call: "કોલ +91 9227 10 30 10",
+        mf_h2: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mf_sub: "ઉદ્યોગની માહિતી, સ્કીમ પ્રકારો, કમ્પાઉન્ડિંગના ફાયદા અને ઇન્ટરેક્ટિવ SIP કેલ્ક્યુલેટર.", mf_cta: "રોકાણ શરૂ કરો →",
+        kpi_1_l: "ઉદ્યોગની કુલ AUM", kpi_1_v: "₹83.39 લાખ કરોડ", kpi_1_s: "૩૧ ઓક્ટોબર ૨૦૨૬ સુધી (AMFI)",
+        kpi_2_l: "માસિક સરેરાશ AUM", kpi_2_v: "₹85.17 લાખ કરોડ", kpi_2_s: "ઓક્ટોબર ૨૦૨૬ સરેરાશ એસેટ બેઝ",
+        kpi_3_l: "માસિક SIP પ્રવાહ", kpi_3_v: "₹32,160 કરોડ", kpi_3_s: "ઓક્ટો ૨૦૨૬ (સપ્ટે: ₹32,490 Cr)",
+        kpi_4_l: "રિટેલ SIP સાતત્ય", kpi_4_v: "₹32,000+ કરોડ/માસ", kpi_4_s: "ઓગસ્ટ–ઓક્ટોબર ૨૦૨૬ દરમિયાન",
+        sip_kicker: "ઇન્ટરેક્ટિવ વેલ્થ એસ્ટિમેટર", sip_h2: "તમારી માસિક SIP નું આયોજન કરો", sip_sub: "સંભવિત સંપત્તિનો અંદાજ જોવા સ્લાઇડ કરો અને સીધો ભવ્ય જયેશ ઘુંચાલાને મોકલો.",
+        sip_amt_lbl: "માસિક SIP રકમ", sip_yrs_lbl: "રોકાણ સમયગાળો", sip_rate_lbl: "અંદાજિત વાર્ષિક વળતર", sip_inv: "કુલ રોકાણ", sip_gain: "અંદાજિત નફો", sip_tot: "કુલ મૂલ્ય",
+        sip_apply: "આ SIP પૂછપરછ ફોર્મમાં વાપરો →", sip_disc: "*માત્ર ઉદાહરણ માટે. મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, યોજના સંબંધિત તમામ દસ્તાવેજો ધ્યાનથી વાંચો.",
+        why_mf_h3: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP શા માટે?", why_mf_sub: "SEBI નિયંત્રિત, વ્યાવસાયિક સંચાલિત અને લાંબા ગાળાના કમ્પાઉન્ડિંગ તથા તરલતા માટે ઉત્તમ.",
+        why_1_t: "SIP (સિસ્ટમેટિક ઇન્વેસ્ટમેન્ટ પ્લાન) શા માટે?", why_1_d: "₹૫૦૦/માસ થી ઓટોમેટેડ રોકાણ, બજારના ઘટાડામાં રૂપી-કોસ્ટ એવરેજિંગનો લાભ અને ૧૦–૨૫ વર્ષમાં સંપત્તિ નિર્માણ.",
+        why_2_t: "SWP (સિસ્ટમેટિક વિથડ્રોઅલ પ્લાન) શા માટે?", why_2_d: "નિવૃત્તિ કે નિયમિત આવક માટે તમારા ફંડમાંથી નિશ્ચિત માસિક ચૂકવણી, જ્યારે બાકીની રકમ રોકાયેલી રહે છે.",
+        why_3_t: "ઇક્વિટી ફંડ (લાંબા ગાળાની સંપત્તિ)", why_3_d: "લાર્જ કેપ, ફ્લેક્સી કેપ, મિડ કેપ, સ્મોલ કેપ અને ELSS (કલમ 80C હેઠળ ટેક્સ બચત, ૩ વર્ષ લોક-ઇન).",
+        why_4_t: "હાઇબ્રિડ અને ડેટ ફંડ (સંતુલન અને તરલતા)", why_4_d: "બેલેન્સ્ડ એડવાન્ટેજ, મલ્ટી-એસેટ એલોકેશન, લિક્વિડ ફંડ અને કોર્પોરેટ બોન્ડ ફંડ.",
+        ins_h2: "વીમા સુરક્ષા — જીવન, આરોગ્ય અને મોટર", ins_sub: "તમારા પરિવારની જીવનશૈલી સુરક્ષિત રાખો અને મેડિકલ કે જીવન કટોકટીમાં તમારા રોકાણને તૂટતા બચાવો.", ins_cta: "વીમા સમીક્ષા બુક કરો →",
+        ins_1_t: "જીવન વીમો (Life Insurance)", ins_1_d: "કમાનાર વ્યક્તિની ગેરહાજરીમાં પરિવારના નાણાકીય ભવિષ્યની રક્ષા કરે છે.", ins_1_a_t: "પ્યોર ટર્મ પ્રોટેક્શન", ins_1_a_d: "ઓછા પ્રીમિયમમાં મોટું વીમા કવચ.", ins_1_b_t: "આવક અને લોન સુરક્ષા", ins_1_b_d: "હોમ/બિઝનેસ લોન અને બાળકોના શિક્ષણની સુરક્ષા.", ins_1_cta: "લાઇફ કવર પૂછપરછ",
+        ins_2_t: "આરોગ્ય વીમો (Health Insurance)", ins_2_d: "વધતી તબીબી મોંઘવારી અને હોસ્પિટલના ખર્ચથી તમારી બચતને બચાવે છે.", ins_2_a_t: "ઇન્ડિવિઝ્યુઅલ અને ફેમિલી ફ્લોટર", ins_2_a_d: "નેટવર્ક હોસ્પિટલોમાં કેશલેસ સારવાર.", ins_2_b_t: "સુપર ટોપ-અપ અને ક્રિટિકલ ઇલનેસ", ins_2_b_d: "ઓછા ખર્ચમાં વધુ વીમા કવચ.", ins_2_cta: "હેલ્થ કવર પૂછપરછ",
+        ins_3_t: "મોટર / વાહન વીમો", ins_3_d: "અકસ્માત અને થર્ડ-પાર્ટી જવાબદારી સામે કાર અને ટુ-વ્હીલર માટે સંપૂર્ણ સુરક્ષા.", ins_3_a_t: "કોમ્પ્રિહેન્સિવ અને થર્ડ-પાર્ટી", ins_3_a_d: "વાહન નુકસાન, ચોરી અને કાયદેસર જવાબદારી કવર.", ins_3_b_t: "ઝીરો-ડેપ અને એન્જિન એડ-ઓન", ins_3_b_d: "સંપૂર્ણ પાર્ટ-રિપ્લેસમેન્ટ અને 24x7 રોડસાઇડ સહાય.", ins_3_cta: "મોટર કવર પૂછપરછ",
+        ins_disc: "<strong>વીમા ડિસ્ક્લોઝર:</strong> વીમા ઉત્પાદનો સંબંધિત વીમા કંપનીની પોલિસી શરતો, અંડરરાઇટિંગ અને વેઇટિંગ પીરિયડને આધીન છે. કોઈ ક્લેમ કે વળતરની ગેરંટી નથી.",
+        fd_h2: "ફિક્સ્ડ ડિપોઝિટ (બેંક અને કોર્પોરેટ FD)", fd_sub: "નિશ્ચિત, ઓછા જોખમવાળી મૂડી સુરક્ષા અને લવચીક વ્યાજ ચૂકવણી સાથે તમારા પોર્ટફોલિયોને મજબૂત બનાવો.", fd_cta: "તાજા FD વિકલ્પો જુઓ →",
+        fd_1_t: "ક્યુમ્યુલેટિવ અને નિયમિત વ્યાજ FD", fd_1_d: "મેચ્યોરિટી પર કમ્પાઉન્ડિંગ પસંદ કરો અથવા ઘરની નિયમિત આવક માટે માસિક/ત્રિમાસિક/વાર્ષિક વ્યાજ મેળવો.",
+        fd_2_t: "FD લેડરિંગ અને તરલતા", fd_2_d: "જમા રકમને ૧, ૨ અને ૩–૫ વર્ષમાં વહેંચો જેથી આખી FD તોડ્યા વિના સમયાંતરે નાણાં ઉપલબ્ધ રહે.",
+        fd_3_t: "વરિષ્ઠ નાગરિક અને ટેક્સ-સેવર FD", fd_3_d: "વરિષ્ઠ નાગરિકો માટે વધારાના વ્યાજ લાભ અને કલમ 80C હેઠળ ૫-વર્ષની ટેક્સ-સેવિંગ FD (કર નિયમોને આધીન).",
+        fd_disc: "<strong>FD ડિસ્ક્લોઝર:</strong> વ્યાજ દરો, ક્રેડિટ રેટિંગ, સમય પહેલા ઉપાડના નિયમો અને ડિપોઝિટ વીમા મર્યાદા (DICGC) સંબંધિત બેંક/કંપનીની શરતોને આધીન છે.",
+        stk_h2: "NSE સ્ટોક સ્ક્રીનર અને ગ્રોથ તુલના", stk_sub: "લાઇવ NSE ભાવ, કંપની લોગો, Q2 FY27 પરિણામો અને કેપેક્સ વિગતો. વિગતવાર પેજ માટે કંપનીના નામ પર ક્લિક કરો.",
+        tab_all: "બધા (9)", tab_dairy: "ડેરી અને વ્હે (4)", tab_prot: "પ્રોટીન બ્રાન્ડ્સ (1)", tab_raw: "વ્હે કાચો માલ (4)", stk_search_ph: "સ્ટોક, ટિકર અથવા કાચો માલ શોધો...",
+        th_comp: "કંપની અને ટિકર ↕", th_cmp: "વર્તમાન ભાવ ↕", th_cat: "કેટેગરી અને વ્હે લિંક", th_rev: "Q2 FY27 આવક", th_yoy: "આવક YoY % ↕", th_ebitda: "EBITDA અને માર્જિન ↕", th_pat: "ચોખ્ખો નફો (PAT) ↕", th_cat2: "ભવિષ્યની વૃદ્ધિ અને કેપેક્સ",
+        back_screener: "← સ્ક્રીનર પર પાછા જાઓ", prof_link: "પ્રોફાઇલ", prof_cmp: "વર્તમાન ભાવ", prof_val: "મૂલ્યાંકન", prof_rev: "Q2 FY27 આવક", prof_ebitda: "EBITDA અને PAT", prof_cat: "ભવિષ્યની વૃદ્ધિ અને કેપેક્સ", prof_tv: "TradingView પર લાઇવ ચાર્ટ ખોલો ↗", prof_all: "બધા સ્ટોક્સની તુલના કરો", prof_focus: "ઉત્પાદન અને સપ્લાય ચેઇન ફોકસ", prof_switch: "ભારતના વધતા પ્રોટીન અને ડેરી ઇકોસિસ્ટમનો ભાગ. નીચે સ્ટોક બદલો:",
+        sup_h2: "વ્હે પ્રોટીન કેવી રીતે બને છે — લિસ્ટેડ વેલ્યુ ચેઇન", sup_sub: "કાચા દૂધથી લઈને ઇન્સ્ટન્ટાઇઝ્ડ, ફ્લેવર્ડ રિટેલ વ્હે ટબ અને પ્રોટીન સ્નેક્સ સુધી.",
+        sup_1_t: "દૂધ અને ચીઝ વ્હે", sup_1_d: "કાચા દૂધમાંથી ચીઝ અને પનીર બને છે, જેમાંથી બીટા-લેક્ટોગ્લોબ્યુલિન ધરાવતું લિક્વિડ વ્હે નીકળે છે.",
+        sup_2_t: "ઇન્સ્ટન્ટાઇઝિંગ અને કેરિયર્સ", sup_2_d: "વ્હે પાવડરને ફૂડ ઇમલ્સિફાયર્સ અને મકાઈના માલ્ટોડેક્સ્ટ્રિન/ડેક્સ્ટ્રોઝ સાથે સ્પ્રે-ડ્રાય કરવામાં આવે છે.",
+        sup_3_t: "ફ્લેવરિંગ અને કલરિંગ", sup_3_d: "ચોકલેટ, વેનીલા, કેસર, ફ્રૂટ ફ્લેવર અને ફૂડ-ગ્રેડ રંગોથી સ્વાદિષ્ટ બ્લેન્ડ તૈયાર થાય છે.",
+        sup_4_t: "રિટેલ પ્રોટીન બ્રાન્ડ્સ", sup_4_d: "B2C વ્હે ટબ, RTD શેક, પ્રોટીન બાર અને કૂકીઝ સ્વરૂપે ફાર્મસી અને ક્વિક-કોમર્સ પર વેચાણ.",
+        pc_1_tag: "તૈયાર સપ્લિમેન્ટ", pc_1_t: "૧૦૦% શાકાહારી નેટિવ વ્હે", pc_1_d: "પરાગ મિલ્ક ફૂડ્સનું Avvatar મંચરમાં સ્થાનિક ચીઝ-વ્હેમાંથી એન્ડ-ટુ-એન્ડ ઉત્પાદન કરે છે.",
+        pc_2_tag: "ફંક્શનલ ફૂડ્સ", pc_2_t: "પ્રોટીન બાર, કૂકીઝ અને પનીર", pc_2_d: "Zydus Wellness (Max Protein) અને ડેરી કંપનીઓ દૈનિક પ્રોટીન જરૂરિયાતને લક્ષ્ય બનાવે છે.",
+        pc_3_tag: "ખાસ ઘટકો", pc_3_t: "ઇમલ્સિફાયર્સ, માલ્ટોડેક્સ્ટ્રિન અને ફ્લેવર્સ", pc_3_d: "Fine Organic, GAEL, S H Kelkar અને Vidhi દરેક ન્યુટ્રિશન બ્રાન્ડને જરૂરી ઘટકો સપ્લાય કરે છે.",
+        comp_h2: "નિયમનકારી ડિસ્ક્લોઝર, અનુપાલન અને સંપર્ક", comp_sub: "મ્યુચ્યુઅલ ફંડ વિતરકો માટે SEBI અને AMFI માર્ગદર્શિકા મુજબ.",
+        comp_badge: "AMFI રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક", comp_arn: 'AMFI રજિસ્ટ્રેશન નંબર: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD અનુપાલિત',
+        comp_mob_l: "મોબાઇલ નંબર", comp_mob_s: "કોલ / રોકાણકાર સહાય", comp_em_l: "ઇમેઇલ સરનામું", comp_em_s: "સત્તાવાર પત્રવ્યવહાર", comp_addr_l: "રજિસ્ટર્ડ ઓફિસ સરનામું", comp_addr_v: "૧૧૭, સિદ્ધાર્થ શોપિંગ સેન્ટર, જામનગર, ગુજરાત - ૩૬૧૦૦૫", comp_btn_em: "ઇમેઇલ મોકલો",
+        comp_stat_tag: "વૈધાનિક SEBI અને AMFI ડિસ્ક્લોઝર", comp_stat_h3: "ફરજિયાત રોકાણકાર માહિતી", comp_quote: "“મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, યોજના સંબંધિત તમામ દસ્તાવેજો ધ્યાનથી વાંચો.”",
+        disc_1: "<strong>રજિસ્ટ્રેશન સ્થિતિ:</strong> ભવ્ય જયેશ ઘુંચાલા AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક છે (<strong>ARN-334325</strong>), તેઓ SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર કે રિસર્ચ એનાલિસ્ટ નથી.",
+        disc_2: "<strong>કમિશન ડિસ્ક્લોઝર (રેગ્યુલર પ્લાન):</strong> અમે મ્યુચ્યુઅલ ફંડના રેગ્યુલર પ્લાનનું વિતરણ કરીએ છીએ અને AMC પાસેથી ટ્રેઇલ કમિશન મેળવીએ છીએ, જે સ્કીમના ટોટલ એક્સપેન્સ રેશિયો (TER) માંથી ચૂકવાય છે. ડાયરેક્ટ પ્લાનમાં ઓછો ખર્ચ રેશિયો હોય છે.",
+        disc_3: "<strong>શૈક્ષણિક ઇક્વિટી ડેટા અસ્વીકરણ:</strong> આ પોર્ટલ પર લિસ્ટેડ કંપનીઓ/સેક્ટરનો ડેટા માત્ર માહિતી અને શૈક્ષણિક જાગૃતિ માટે છે. તે રોકાણ સલાહ કે ખરીદ/વેચાણની ભલામણ <strong>નથી</strong>.",
+        disc_4: "<strong>કોઈ નિશ્ચિત વળતર નહીં:</strong> ભૂતકાળનું પ્રદર્શન ભવિષ્યના પરિણામોની ખાતરી નથી. કોઈપણ વિતરક કે AMC વળતરની બાંયધરી આપતું નથી.",
+        disc_5: '<strong>આચારસંહિતા અને ફરિયાદ નિવારણ:</strong> કામગીરી AMFI આચારસંહિતા મુજબ છે. ફરિયાદ માટે <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> પર સંપર્ક કરો અથવા <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> પર જાઓ.',
+        foot_sub: "AMFI રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક • ARN-334325",
+        foot_disc: '<strong>વૈધાનિક અસ્વીકરણ:</strong> મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, તમામ દસ્તાવેજો ધ્યાનથી વાંચો. ઇક્વિટી ડેટા માત્ર શૈક્ષણિક જાગૃતિ માટે છે. <a href="#compliance" style="color:var(--ink);font-weight:600;">સંપૂર્ણ SEBI/AMFI ડિસ્ક્લોઝર જુઓ</a>',
+        foot_auto: "દર ૬૦ સેકન્ડે <code>protein_stocks_live.js</code> ઓટો-રિલોડ થાય છે.",
+        yr_1: "વર્ષ", yr_n: "વર્ષ", pa_suf: "% વાર્ષિક", cr_unit: "Cr", l_unit: "L"
+      }
+    };
+
+    let currentLang = localStorage.getItem("bjg_lang") || "en";
+    if (!TRANSLATIONS[currentLang]) currentLang = "en";
+
+    function t(key) {
+      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "en";
+      localStorage.setItem("bjg_lang", currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = t(el.dataset.i18nHtml);
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        el.setAttribute("placeholder", t(el.dataset.i18nPh));
+      });
+
+      document.querySelectorAll(".lang-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      const cycleBtn = document.getElementById("langCycleBtn");
+      if (cycleBtn) {
+        cycleBtn.textContent = currentLang === "hi" ? "हिं" : (currentLang === "gu" ? "ગુજ" : "EN");
+      }
+
+      if (typeof applyTheme === "function") {
+        applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+      }
+      if (typeof updateSipCalc === "function") updateSipCalc();
+      if (typeof renderScreener === "function") renderScreener();
+      if (location.hash.startsWith("#company/") && typeof renderCompanyProfile === "function") {
+        renderCompanyProfile(location.hash.split("/")[1]);
+      }
+    }
+
     let currentCat = "All";
     let sortKey = "revYoY";
     let sortAsc = false;
@@ -2283,7 +2649,7 @@
                 <button class="stock-name-btn" onclick="location.hash='#company/${s.ticker}'">${s.name}</button>
                 <div class="ticker-row">
                   <a class="ticker-link" href="https://www.tradingview.com/chart/?symbol=${s.tvSymbol}" target="_blank" rel="noopener">NSE:${s.ticker} &#x2197;</a>
-                  <a class="profile-link" href="#company/${s.ticker}">Profile</a>
+                  <a class="profile-link" href="#company/${s.ticker}">${t("prof_link")}</a>
                 </div>
               </div>
             </div>
@@ -2333,41 +2699,41 @@
             <p style="font-size:14px;color:var(--ink-2);margin:0 0 18px;">${s.wheyLink}</p>
             <div class="metric-grid-4">
               <div class="metric-box">
-                <div class="kpi-label">Current Price</div>
+                <div class="kpi-label">${t("prof_cmp")}</div>
                 <div class="kpi-val">${s.cmp}</div>
                 <div class="kpi-sub">52W H/L: ${s.highLow}</div>
               </div>
               <div class="metric-box">
-                <div class="kpi-label">Valuation</div>
+                <div class="kpi-label">${t("prof_val")}</div>
                 <div class="kpi-val">${s.mcap}</div>
                 <div class="kpi-sub">Stock P/E: ${s.pe}</div>
               </div>
               <div class="metric-box">
-                <div class="kpi-label">Q2 FY27 Revenue</div>
+                <div class="kpi-label">${t("prof_rev")}</div>
                 <div class="kpi-val">${s.revCr}</div>
                 <div class="kpi-sub">YoY: ${fmtPct(s.revYoY)}</div>
               </div>
               <div class="metric-box">
-                <div class="kpi-label">EBITDA &amp; PAT</div>
+                <div class="kpi-label">${t("prof_ebitda")}</div>
                 <div class="kpi-val">${s.ebitda}</div>
                 <div class="kpi-sub">Margin ${s.ebitdaMargin} &bull; PAT ${s.pat}</div>
               </div>
             </div>
-            <h3 style="margin:20px 0 10px;font-size:16px;">Future Growth &amp; CapEx Catalysts</h3>
+            <h3 style="margin:20px 0 10px;font-size:16px;">${t("prof_cat")}</h3>
             <ul class="catalyst-list" style="font-size:14px;">
               ${s.catalysts.map(c => `<li style="margin-bottom:8px;">${c}</li>`).join("")}
             </ul>
             <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="btn" href="https://www.tradingview.com/chart/?symbol=${s.tvSymbol}" target="_blank" rel="noopener">Open Live Chart on TradingView &#x2197;</a>
-              <a class="btn btn-outline" href="#screener">Compare All Stocks</a>
+              <a class="btn" href="https://www.tradingview.com/chart/?symbol=${s.tvSymbol}" target="_blank" rel="noopener">${t("prof_tv")}</a>
+              <a class="btn btn-outline" href="#screener">${t("prof_all")}</a>
             </div>
           </div>
 
           <div class="panel">
             <img class="profile-photo" src="${s.photo}" alt="${s.productCaption}" />
-            <div class="product-tag">Product &amp; Supply Chain Focus</div>
+            <div class="product-tag">${t("prof_focus")}</div>
             <h3 style="margin:6px 0 8px;font-size:18px;">${s.productCaption}</h3>
-            <p style="margin:0;font-size:13px;color:var(--ink-2);">Part of India's growing protein and dairy-nutrition ecosystem. Switch stocks below:</p>
+            <p style="margin:0;font-size:13px;color:var(--ink-2);">${t("prof_switch")}</p>
             <div class="chip-row" style="margin-top:14px;">
               ${stocks.map(x => `<a href="#company/${x.ticker}" class="chip" style="${x.ticker === s.ticker ? 'background:var(--dark);color:#fff;border-color:var(--dark);' : ''}">${x.ticker}</a>`).join("")}
             </div>
@@ -2432,7 +2798,7 @@
       const btn = document.getElementById("refreshBtn");
       if (manual) {
         btn.disabled = true;
-        btn.textContent = "⟳ Refreshing...";
+        btn.textContent = t("btn_refreshing");
       }
       try {
         const isLocal = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -2441,8 +2807,8 @@
           if (resp.ok) {
             window.LIVE_STOCK_PRICES = await resp.json();
             patchPricesInPlace();
-            btn.textContent = "✓ Updated!";
-            setTimeout(() => { btn.textContent = "↻ Refresh Prices"; }, 1800);
+            btn.textContent = t("btn_updated");
+            setTimeout(() => { btn.textContent = t("btn_refresh"); }, 1800);
             btn.disabled = false;
             return;
           }
@@ -2456,8 +2822,8 @@
             window.LIVE_STOCK_PRICES = JSON.parse(jsonStr);
             patchPricesInPlace();
             if (manual) {
-              btn.textContent = "✓ Updated!";
-              setTimeout(() => { btn.textContent = "↻ Refresh Prices"; }, 1800);
+              btn.textContent = t("btn_updated");
+              setTimeout(() => { btn.textContent = t("btn_refresh"); }, 1800);
               btn.disabled = false;
             }
             return;
@@ -2473,14 +2839,14 @@
       s.onload = () => {
         patchPricesInPlace();
         if (manual) {
-          btn.textContent = "✓ Updated!";
-          setTimeout(() => { btn.textContent = "↻ Refresh Prices"; }, 1800);
+          btn.textContent = t("btn_updated");
+          setTimeout(() => { btn.textContent = t("btn_refresh"); }, 1800);
           btn.disabled = false;
         }
       };
       s.onerror = () => {
         if (manual) {
-          btn.textContent = "↻ Refresh Prices";
+          btn.textContent = t("btn_refresh");
           btn.disabled = false;
         }
       };
@@ -2524,8 +2890,8 @@
 
     // Interactive SIP Calculator
     function fmtINRCompact(num) {
-      if (num >= 10000000) return "₹" + (num / 10000000).toFixed(2) + " Cr";
-      if (num >= 100000) return "₹" + (num / 100000).toFixed(2) + " L";
+      if (num >= 10000000) return "₹" + (num / 10000000).toFixed(2) + " " + t("cr_unit");
+      if (num >= 100000) return "₹" + (num / 100000).toFixed(2) + " " + t("l_unit");
       return "₹" + Math.round(num).toLocaleString("en-IN");
     }
 
@@ -2540,8 +2906,8 @@
       const gain = fv - inv;
 
       document.getElementById("sipAmtLabel").textContent = "₹" + P.toLocaleString("en-IN");
-      document.getElementById("sipYearsLabel").textContent = yrs + (yrs === 1 ? " Year" : " Years");
-      document.getElementById("sipRateLabel").textContent = ann + "% p.a.";
+      document.getElementById("sipYearsLabel").textContent = yrs + " " + (yrs === 1 ? t("yr_1") : t("yr_n"));
+      document.getElementById("sipRateLabel").textContent = ann + t("pa_suf");
       document.getElementById("sipInvested").textContent = fmtINRCompact(inv);
       document.getElementById("sipGain").textContent = fmtINRCompact(gain);
       document.getElementById("sipTotal").textContent = fmtINRCompact(fv);
@@ -2634,7 +3000,7 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem("bjg_theme", theme);
-      const label = theme === "dark" ? "☀ Light" : "☾ Liquid Dark";
+      const label = theme === "dark" ? t("theme_to_light") : t("theme_to_dark");
       const btn1 = document.getElementById("themeToggle");
       const btn2 = document.getElementById("themeToggleMobile");
       if (btn1) btn1.textContent = label;
@@ -2652,7 +3018,20 @@
     document.getElementById("themeToggle").addEventListener("click", toggleTheme);
     document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
 
-    renderScreener();
+    // Language Switcher Listeners
+    document.querySelectorAll(".lang-pill").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+    const langCycleBtn = document.getElementById("langCycleBtn");
+    if (langCycleBtn) {
+      langCycleBtn.addEventListener("click", () => {
+        const order = ["en", "hi", "gu"];
+        const next = order[(order.indexOf(currentLang) + 1) % order.length];
+        applyLanguage(next);
+      });
+    }
+
+    applyLanguage(currentLang);
     navigate();
   </script>
 </body>
