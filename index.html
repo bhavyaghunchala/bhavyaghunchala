@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bhavya Jayesh Ghunchala (ARN-334325) — Mutual Funds, SIP, Stocks, Insurance &amp; Fixed Deposits</title>
+  <meta name="description" content="AMFI Registered Mutual Fund Distributor (ARN-334325) with 5+ years of experience and 250+ clients served pan-India. Mutual Funds (SIP & SWP), Life, Health & Motor Insurance, Fixed Deposits, and Equity Insights." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bhavya Jayesh Ghunchala (ARN-334325) — Family Wealth, SIP & Insurance Desk" />
+  <meta property="og:description" content="5+ Years Experience · 250+ Clients Served · Pan-India Paperless Desk. Book a free 15-min Portfolio & Insurance Gap Audit." />
+  <meta property="og:image" content="https://bhavyaghunchala.github.io/bhavyaghunchala/assets/mf_wealth.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1479,6 +1485,295 @@
       .metric-grid-4 { grid-template-columns: 1fr; }
       .footer-shell { padding: 22px 14px 32px; }
     }
+
+    /* Marketing & Conversion Components */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 0 0 28px;
+    }
+    .trust-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+    }
+    .trust-stat:hover { transform: translateY(-2px); border-color: var(--ink); }
+    .trust-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .trust-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-top: 4px;
+    }
+    .trust-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    [data-theme="dark"] .trust-stat {
+      background: rgba(22, 22, 27, 0.56);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .compare-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .compare-card.highlight {
+      border-color: var(--ink);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="dark"] .compare-card {
+      background: rgba(22, 22, 27, 0.56);
+      backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    [data-theme="dark"] .compare-card.highlight {
+      background: linear-gradient(145deg, rgba(32, 32, 42, 0.78), rgba(14, 14, 20, 0.88));
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .compare-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .compare-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .delay-callout {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      font-size: 12px;
+      color: #fca5a5;
+      line-height: 1.45;
+    }
+    .lead-success-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--pos-bg);
+      border: 1px solid var(--pos);
+      color: var(--pos);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Sticky Audit CTA Bar */
+    .sticky-cta-bar {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(15, 15, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    [data-theme="light"] .sticky-cta-bar {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--line);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+    .sticky-cta-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #ffffff;
+      color: #0a0a0a;
+      transition: transform 0.2s var(--ease), opacity 0.2s ease;
+    }
+    [data-theme="light"] .sticky-cta-btn {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    .sticky-cta-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .sticky-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .sticky-wa-btn:hover { opacity: 0.92; }
+
+    /* Quick Audit Modal */
+    .audit-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .audit-modal-backdrop.open { display: flex; }
+    .audit-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    [data-theme="dark"] .audit-modal {
+      background: #111116;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .audit-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .footer-shell { padding-bottom: 84px; }
+
+    @media (max-width: 1024px) {
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+      .partner-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .trust-strip { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .partner-strip { grid-template-columns: 1fr; }
+      .sticky-cta-bar {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        justify-content: space-between;
+      }
+      .sticky-cta-btn { flex: 1; text-align: center; }
+    }
+
+    /* Partner Ecosystem & Testimonials */
+    .partner-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .partner-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    [data-theme="dark"] .partner-pill {
+      background: rgba(22, 22, 27, 0.56);
+      backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .partner-pill strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .partner-pill span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    [data-theme="dark"] .testimonial-card {
+      background: rgba(22, 22, 27, 0.56);
+      backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .testimonial-card.extra-review { display: none; }
+    .testimonial-grid.show-all .testimonial-card.extra-review { display: flex; }
+    .testimonial-quote {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .testimonial-author {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    .testimonial-author strong { color: var(--ink); }
+    .testimonial-author span { color: var(--muted); }
   </style>
 </head>
 <body>
@@ -1586,6 +1881,30 @@
         </div>
       </div>
 
+      <!-- REAL TRUST METRICS STRIP -->
+      <div class="trust-strip" aria-label="Advisory Track Record">
+        <div class="trust-stat">
+          <div class="trust-val">5+ Years</div>
+          <div class="trust-lbl" data-i18n="tr_1_l">Advisory &amp; Distribution Experience</div>
+          <div class="trust-sub" data-i18n="tr_1_s">Consistent guidance across market cycles</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-val">250+ Clients</div>
+          <div class="trust-lbl" data-i18n="tr_2_l">Families &amp; Professionals Served</div>
+          <div class="trust-sub" data-i18n="tr_2_s">Goal-mapped SIPs, Insurance &amp; FDs</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-val">Pan-India</div>
+          <div class="trust-lbl" data-i18n="tr_3_l">100% Paperless Digital Onboarding</div>
+          <div class="trust-sub" data-i18n="tr_3_s">Jamnagar desk serving clients nationwide</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-val">ARN-334325</div>
+          <div class="trust-lbl" data-i18n="tr_4_l">AMFI Registered &amp; KYD Compliant</div>
+          <div class="trust-sub" data-i18n="tr_4_s">Free 15-min Portfolio &amp; Cover Audit</div>
+        </div>
+      </div>
+
       <!-- WHY YOU NEED ALL 3 PRODUCTS -->
       <div class="section-head" style="margin-top:6px;">
         <div>
@@ -1671,6 +1990,128 @@
         </article>
       </div>
 
+      <!-- WHY PERSONAL ADVISORY VS DIY APPS -->
+      <div class="section-head" style="margin-top:8px;">
+        <div>
+          <h2 data-i18n="cmp_head">Why Families Choose Personal Advisory Over DIY Apps</h2>
+          <p data-i18n="cmp_sub">Apps let you click "Buy." A dedicated distributor helps you stay invested, protect your family, and avoid costly gaps.</p>
+        </div>
+        <button class="btn" data-i18n="cmp_cta" onclick="openAuditModal('Portfolio & Insurance Audit')">Book Free 15-Min Audit &rarr;</button>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="product-tag" style="color:var(--muted);" data-i18n="cmp_diy_tag">Self-Service DIY Apps</div>
+          <h3 style="margin:6px 0 0;font-size:18px;" data-i18n="cmp_diy_h">Isolated Transactions, Zero Context</h3>
+          <ul class="compare-list">
+            <li><span>&times;</span><span data-i18n="cmp_diy_1">Random fund picking based on last year's top-return charts</span></li>
+            <li><span>&times;</span><span data-i18n="cmp_diy_2">Panic redemptions during market dips with nobody to call</span></li>
+            <li><span>&times;</span><span data-i18n="cmp_diy_3">No check on whether your Term Life or Health cover has hidden gaps</span></li>
+            <li><span>&times;</span><span data-i18n="cmp_diy_4">Automated support tickets when your family needs claim assistance</span></li>
+          </ul>
+        </div>
+        <div class="compare-card highlight">
+          <div class="product-tag" data-i18n="cmp_adv_tag">Bhavya J. Ghunchala Desk &bull; 5+ Yrs &bull; 250+ Clients</div>
+          <h3 style="margin:6px 0 0;font-size:18px;" data-i18n="cmp_adv_h">One Coordinated Family Wealth &amp; Protection Plan</h3>
+          <ul class="compare-list">
+            <li><span>&#10003;</span><span data-i18n="cmp_adv_1"><strong>Goal-Based Allocation:</strong> SIPs, SWPs, Insurance &amp; FDs aligned to your exact timeline</span></li>
+            <li><span>&#10003;</span><span data-i18n="cmp_adv_2"><strong>Market-Cycle Handholding:</strong> Direct phone &amp; WhatsApp access to keep compounding intact</span></li>
+            <li><span>&#10003;</span><span data-i18n="cmp_adv_3"><strong>Claim &amp; Policy Support:</strong> Personal guidance on nominees, cashless hospitals &amp; renewals</span></li>
+            <li><span>&#10003;</span><span data-i18n="cmp_adv_4"><strong>Pan-India Paperless Execution:</strong> 100% digital KYC, tracking &amp; annual portfolio review</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- OPEN-ARCHITECTURE PARTNER ECOSYSTEM (NO COMPANY NAMES) -->
+      <div class="section-head" style="margin-top:8px;">
+        <div>
+          <h2>50+ AMCs &amp; All Leading Insurers — Unbiased Product Access</h2>
+          <p>Tie-ups across India's asset management, insurance, and deposit ecosystem so recommendations fit your goal—not a single provider.</p>
+        </div>
+      </div>
+
+      <div class="partner-strip">
+        <div class="partner-pill">
+          <strong>50+ SEBI-Registered AMCs</strong>
+          <span>Equity, Hybrid, Debt, ELSS Tax Saver (80C), SIP &amp; Retirement SWP plans across all leading fund houses.</span>
+        </div>
+        <div class="partner-pill">
+          <strong>All Leading Life &amp; Health Insurers</strong>
+          <span>Pure Term Life protection, Individual &amp; Family Floater Health plans, and Super Top-Ups.</span>
+        </div>
+        <div class="partner-pill">
+          <strong>Motor &amp; Vehicle Insurance</strong>
+          <span>Comprehensive &amp; Third-Party cover for private cars and two-wheelers with zero-dep &amp; roadside add-ons.</span>
+        </div>
+        <div class="partner-pill">
+          <strong>Bank &amp; Corporate FDs + Loans</strong>
+          <span>Cumulative &amp; regular-payout Fixed Deposits, FD laddering, plus documentation guidance on loan options.</span>
+        </div>
+      </div>
+
+      <!-- CLIENT TESTIMONIALS -->
+      <div class="section-head" style="margin-top:8px;">
+        <div>
+          <h2>What Clients Say (250+ Served)</h2>
+          <p>Real feedback from families and investors guided across Mutual Funds, SIPs, Insurance, Fixed Deposits &amp; Loans.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="toggleReviewsBtn" onclick="toggleAllReviews()">View All 12 Reviews</button>
+      </div>
+
+      <div class="testimonial-grid" id="testimonialGrid">
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;Bhavya has provided clear and helpful guidance regarding mutual fund investments. He explains different investment options, associated risks and benefits in a simple manner. I appreciate his professional approach.&rdquo;</p>
+          <div class="testimonial-author"><strong>A.P.</strong><span>Jamnagar &bull; Mutual Funds</span></div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;Bhavya helped me understand the importance of systematic investment planning through SIPs. His guidance has made it easier for me to understand long-term financial planning and disciplined investing.&rdquo;</p>
+          <div class="testimonial-author"><strong>Raj K.</strong><span>Jamnagar &bull; SIP Planning</span></div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;Bhavya explained different life insurance options and helped me understand the importance of financial protection for my family. I appreciate his patient approach and transparent communication.&rdquo;</p>
+          <div class="testimonial-author"><strong>Manoj S.</strong><span>Jamnagar &bull; Life Insurance</span></div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;I received helpful guidance regarding health insurance coverage, policy features and important terms and conditions. Bhavya made it easier for me to understand the available options.&rdquo;</p>
+          <div class="testimonial-author"><strong>Nirav P.</strong><span>Jamnagar &bull; Health Insurance</span></div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;Bhavya explained fixed deposit options, interest rates, tenure and other important details clearly. His professional approach helped me understand the available savings options.&rdquo;</p>
+          <div class="testimonial-author"><strong>Jaydeep S.</strong><span>Jamnagar &bull; Fixed Deposits</span></div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-quote">&ldquo;As a first-time investor, I had many questions about mutual funds and SIPs. Bhavya explained the basics patiently and helped me understand investment risks before making decisions.&rdquo;</p>
+          <div class="testimonial-author"><strong>Diya K.</strong><span>Jamnagar &bull; First-Time SIP</span></div>
+        </article>
+        <article class="testimonial-card extra-review">
+          <p class="testimonial-quote">&ldquo;Bhavya takes time to understand financial goals before discussing investment options. His guidance on financial planning and different financial products has been informative and useful.&rdquo;</p>
+          <div class="testimonial-author"><strong>Vishal R.</strong><span>Jamnagar &bull; Financial Planning</span></div>
+        </article>
+        <article class="testimonial-card extra-review">
+          <p class="testimonial-quote">&ldquo;Bhavya provided useful information about available loan options, eligibility requirements and documentation. His support made the overall process easier to understand.&rdquo;</p>
+          <div class="testimonial-author"><strong>Himanshu P.</strong><span>Jamnagar &bull; Loan Guidance</span></div>
+        </article>
+        <article class="testimonial-card extra-review">
+          <p class="testimonial-quote">&ldquo;Bhavya provides information about both investment and insurance products. I appreciate that he explains the differences between wealth creation and financial protection in a simple way.&rdquo;</p>
+          <div class="testimonial-author"><strong>Priya M.</strong><span>Jamnagar &bull; Wealth &amp; Protection</span></div>
+        </article>
+        <article class="testimonial-card extra-review">
+          <p class="testimonial-quote">&ldquo;Good customer service and timely communication. Bhavya is approachable, answers queries patiently and provides helpful information whenever I need assistance.&rdquo;</p>
+          <div class="testimonial-author"><strong>Neha R.</strong><span>Jamnagar &bull; Client Support</span></div>
+        </article>
+        <article class="testimonial-card extra-review">
+          <p class="testimonial-quote">&ldquo;Bhavya helped me understand how mutual funds, SIPs and insurance can play different roles in financial planning. His guidance has helped me become more aware of my financial goals.&rdquo;</p>
+          <div class="testimonial-author"><strong>Sneha B.</strong><span>Jamnagar &bull; Goal Awareness</span></div>
+        </article>
+        <article class="testimonial-card extra-review">
+          <p class="testimonial-quote">&ldquo;My experience with Bhavya has been professional and informative. Whether discussing mutual funds, SIPs, insurance, fixed deposits or loans, he explains the available options with patience and clarity.&rdquo;</p>
+          <div class="testimonial-author"><strong>Keya P.</strong><span>Jamnagar &bull; All-Round Advisory</span></div>
+        </article>
+      </div>
+      <div style="margin-bottom:32px;font-size:11px;color:var(--muted);">
+        *Client feedback reflects individual advisory and service experiences and does not imply assured or guaranteed investment returns.
+      </div>
+
       <!-- DIRECT FAMILY CONSULTATION & LEAD CAPTURE -->
       <div id="leadCaptureSection" class="lead-panel" style="margin-bottom:32px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px;">
@@ -1736,10 +2177,11 @@
           </div>
 
           <div id="leadError" data-i18n="f_err" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number first.</div>
+          <div id="leadSuccess" class="lead-success-box"></div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-            <button type="button" class="btn" data-i18n="btn_wa" onclick="submitLead('whatsapp')">Send via WhatsApp &rarr;</button>
-            <button type="button" class="btn btn-outline" data-i18n="btn_em" onclick="submitLead('email')">Send via Email</button>
+            <button type="button" class="btn" id="leadSubmitWaBtn" data-i18n="btn_wa" onclick="submitLead('whatsapp')">Send via WhatsApp &rarr;</button>
+            <button type="button" class="btn btn-outline" id="leadSubmitEmBtn" data-i18n="btn_em" onclick="submitLead('email')">Save &amp; Send via Email</button>
             <a class="btn btn-outline" data-i18n="btn_call" href="tel:+919227103010">Call +91 9227 10 30 10</a>
           </div>
         </form>
@@ -1817,6 +2259,9 @@
                   <div class="sip-stat-label" data-i18n="sip_tot">Est. Value</div>
                   <div class="sip-stat-val" id="sipTotal">&#8377;23.23 L</div>
                 </div>
+              </div>
+              <div class="delay-callout" id="sipDelayCallout">
+                <strong>Cost of Waiting 5 Years:</strong> Delaying this SIP by 5 years could reduce your illustrative corpus by <strong id="sipDelayLoss">&#8377;10.75 L</strong>.
               </div>
             </div>
           </div>
@@ -2121,6 +2566,57 @@
       </div>
     </section>
   </main>
+
+  <!-- Sticky Audit CTA Bar (Visible Across All Tabs) -->
+  <div class="sticky-cta-bar" role="region" aria-label="Quick Consultation">
+    <button type="button" class="sticky-cta-btn" data-i18n="sticky_audit" onclick="openAuditModal('Free Portfolio & Insurance Audit')">Free Portfolio &amp; Cover Audit</button>
+    <a class="sticky-wa-btn" href="https://wa.me/919227103010?text=Hello%20Bhavya%20Jayesh%20Ghunchala%20(ARN-334325)%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20Portfolio%20%26%20Insurance%20Audit." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <!-- Quick Audit Modal (Accessible From Any Tab) -->
+  <div class="audit-modal-backdrop" id="auditModalBackdrop" aria-hidden="true">
+    <div class="audit-modal" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+      <button type="button" class="audit-close" onclick="closeAuditModal()" aria-label="Close">&times;</button>
+      <div class="product-tag" style="margin-bottom:6px;">5+ Yrs Experience &bull; 250+ Clients &bull; Pan-India</div>
+      <h3 id="auditModalTitle" style="margin:0 0 6px;font-size:21px;letter-spacing:-0.02em;" data-i18n="mod_h3">Free 15-Min Portfolio &amp; Insurance Audit</h3>
+      <p style="margin:0 0 16px;font-size:13px;color:var(--muted);" data-i18n="mod_sub">Share your details for an honest review of your existing SIPs, tax savings, or family insurance cover—zero obligation.</p>
+      <form id="quickAuditForm" onsubmit="return false;">
+        <div class="field">
+          <label for="auditName" data-i18n="f_name">Full Name *</label>
+          <input type="text" id="auditName" placeholder="e.g. Rajesh Patel" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="auditPhone" data-i18n="f_phone">Mobile / WhatsApp *</label>
+            <input type="tel" id="auditPhone" placeholder="e.g. +91 98XXXXXX10" required />
+          </div>
+          <div class="field">
+            <label for="auditCity">City (Pan-India)</label>
+            <input type="text" id="auditCity" placeholder="e.g. Jamnagar / Mumbai / Ahmedabad" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="auditGoal">Primary Goal</label>
+          <select id="auditGoal">
+            <option value="Free Portfolio & Insurance Gap Audit">Free Portfolio &amp; Insurance Gap Audit</option>
+            <option value="Start Monthly SIP / Wealth Creation">Start Monthly SIP / Wealth Creation</option>
+            <option value="Tax Saving (ELSS 80C)">Tax Saving (ELSS 80C)</option>
+            <option value="Term Life & Family Health Cover">Term Life &amp; Family Health Cover</option>
+            <option value="Motor / Car & Two-Wheeler Insurance">Motor / Car &amp; Two-Wheeler Insurance</option>
+            <option value="Retirement Corpus & Monthly SWP">Retirement Corpus &amp; Monthly SWP</option>
+            <option value="Fixed Deposits (Bank / Corporate)">Fixed Deposits (Bank / Corporate)</option>
+            <option value="Loan Options & Documentation Support">Loan Options &amp; Documentation Support</option>
+          </select>
+        </div>
+        <div id="auditError" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number.</div>
+        <div id="auditSuccess" class="lead-success-box"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn" id="auditSubmitBtn" style="flex:1;" onclick="submitQuickAudit()">Book Free Audit &rarr;</button>
+          <a class="btn btn-outline" href="tel:+919227103010">Call Now</a>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <footer class="footer-shell">
     <div class="footer-top">
@@ -2449,7 +2945,29 @@
         foot_sub: "AMFI Registered Mutual Fund Distributor • ARN-334325",
         foot_disc: '<strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Equity/sector data is for educational awareness only and not investment advice. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full SEBI/AMFI Disclosures</a>',
         foot_auto: "Auto-reloads <code>protein_stocks_live.js</code> every 60s.",
-        yr_1: "Year", yr_n: "Years", pa_suf: "% p.a.", cr_unit: "Cr", l_unit: "L"
+        yr_1: "Year", yr_n: "Years", pa_suf: "% p.a.", cr_unit: "Cr", l_unit: "L",
+        tr_1_l: "Advisory & Distribution Experience", tr_1_s: "Consistent guidance across market cycles",
+        tr_2_l: "Families & Professionals Served", tr_2_s: "Goal-mapped SIPs, Insurance & FDs",
+        tr_3_l: "100% Paperless Digital Onboarding", tr_3_s: "Jamnagar desk serving clients nationwide",
+        tr_4_l: "AMFI Registered & KYD Compliant", tr_4_s: "Free 15-min Portfolio & Cover Audit",
+        cmp_head: "Why Families Choose Personal Advisory Over DIY Apps",
+        cmp_sub: 'Apps let you click "Buy." A dedicated distributor helps you stay invested, protect your family, and avoid costly gaps.',
+        cmp_cta: "Book Free 15-Min Audit →",
+        cmp_diy_tag: "Self-Service DIY Apps",
+        cmp_diy_h: "Isolated Transactions, Zero Context",
+        cmp_diy_1: "Random fund picking based on last year's top-return charts",
+        cmp_diy_2: "Panic redemptions during market dips with nobody to call",
+        cmp_diy_3: "No check on whether your Term Life or Health cover has hidden gaps",
+        cmp_diy_4: "Automated support tickets when your family needs claim assistance",
+        cmp_adv_tag: "Bhavya J. Ghunchala Desk • 5+ Yrs • 250+ Clients",
+        cmp_adv_h: "One Coordinated Family Wealth & Protection Plan",
+        cmp_adv_1: "<strong>Goal-Based Allocation:</strong> SIPs, SWPs, Insurance &amp; FDs aligned to your exact timeline",
+        cmp_adv_2: "<strong>Market-Cycle Handholding:</strong> Direct phone &amp; WhatsApp access to keep compounding intact",
+        cmp_adv_3: "<strong>Claim &amp; Policy Support:</strong> Personal guidance on nominees, cashless hospitals &amp; renewals",
+        cmp_adv_4: "<strong>Pan-India Paperless Execution:</strong> 100% digital KYC, tracking &amp; annual portfolio review",
+        sticky_audit: "Free Portfolio & Cover Audit",
+        mod_h3: "Free 15-Min Portfolio & Insurance Audit",
+        mod_sub: "Share your details for an honest review of your existing SIPs, tax savings, or family insurance cover—zero obligation."
       },
       hi: {
         nav_home: "होम", nav_mf: "MF व SIP", nav_ins: "बीमा", nav_fd: "फिक्स्ड डिपॉजिट", nav_stocks: "शेयर", nav_supply: "सप्लाई चेन", nav_comp: "डिस्क्लोजर",
@@ -2972,6 +3490,19 @@
       document.getElementById("sipGain").textContent = fmtINRCompact(gain);
       document.getElementById("sipTotal").textContent = fmtINRCompact(fv);
 
+      // Cost of Waiting 5 Years (or 2 years if horizon <= 5)
+      const delayYrs = yrs > 5 ? 5 : Math.max(1, yrs - 1);
+      const delayWrap = document.getElementById("sipDelayCallout");
+      if (delayWrap && yrs > 1) {
+        const nDelayed = (yrs - delayYrs) * 12;
+        const fvDelayed = r > 0 ? P * ((Math.pow(1 + r, nDelayed) - 1) / r) * (1 + r) : P * nDelayed;
+        const loss = Math.max(0, fv - fvDelayed);
+        delayWrap.innerHTML = `<strong>Cost of Waiting ${delayYrs} Year${delayYrs > 1 ? "s" : ""}:</strong> Delaying this SIP by ${delayYrs} year${delayYrs > 1 ? "s" : ""} reduces your illustrative corpus by <strong>${fmtINRCompact(loss)}</strong>.`;
+        delayWrap.style.display = "block";
+      } else if (delayWrap) {
+        delayWrap.style.display = "none";
+      }
+
       ["sipAmt", "sipYears", "sipRate"].forEach(id => {
         const el = document.getElementById(id);
         const min = parseFloat(el.min), max = parseFloat(el.max), val = parseFloat(el.value);
@@ -3018,7 +3549,116 @@
       setTimeout(() => { document.getElementById("leadName").focus(); }, 300);
     }
 
-    function submitLead(channel) {
+    // Lead Capture Config (Web3Forms linked to bhavya_ghunchala@yahoo.in)
+    const LEAD_CONFIG = {
+      web3formsKey: "b439b2c3-1605-4bc5-a1be-215377b1d6b6",
+      whatsappNumber: "919227103010",
+      email: "bhavya_ghunchala@yahoo.in"
+    };
+
+    async function sendToWeb3Forms(payload) {
+      if (!LEAD_CONFIG.web3formsKey) return { skipped: true };
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: LEAD_CONFIG.web3formsKey,
+            subject: payload.subject || "New Financial Consultation Lead — ARN-334325",
+            from_name: "Bhavya J. Ghunchala Website",
+            ...payload
+          })
+        });
+        return await res.json();
+      } catch (err) {
+        return { success: false, error: err.message };
+      }
+    }
+
+    function toggleAllReviews() {
+      const grid = document.getElementById("testimonialGrid");
+      const btn = document.getElementById("toggleReviewsBtn");
+      if (!grid || !btn) return;
+      const expanded = grid.classList.toggle("show-all");
+      btn.textContent = expanded ? "Show Top 6 Reviews" : "View All 12 Reviews";
+    }
+
+    function openAuditModal(defaultGoal) {
+      const backdrop = document.getElementById("auditModalBackdrop");
+      if (!backdrop) return;
+      if (defaultGoal) {
+        const sel = document.getElementById("auditGoal");
+        const match = Array.from(sel.options).find(o => o.value.toLowerCase().includes(defaultGoal.toLowerCase()));
+        if (match) sel.value = match.value;
+      }
+      document.getElementById("auditError").style.display = "none";
+      document.getElementById("auditSuccess").style.display = "none";
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => { const n = document.getElementById("auditName"); if (n) n.focus(); }, 80);
+    }
+
+    function closeAuditModal() {
+      const backdrop = document.getElementById("auditModalBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+    }
+
+    const auditBackdropEl = document.getElementById("auditModalBackdrop");
+    if (auditBackdropEl) {
+      auditBackdropEl.addEventListener("click", (e) => {
+        if (e.target === auditBackdropEl) closeAuditModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAuditModal();
+    });
+
+    async function submitQuickAudit() {
+      const name = document.getElementById("auditName").value.trim();
+      const phone = document.getElementById("auditPhone").value.trim();
+      const city = document.getElementById("auditCity").value.trim();
+      const goal = document.getElementById("auditGoal").value;
+      const errEl = document.getElementById("auditError");
+      const okEl = document.getElementById("auditSuccess");
+      const btn = document.getElementById("auditSubmitBtn");
+
+      if (!name || !phone) {
+        errEl.style.display = "block";
+        okEl.style.display = "none";
+        return;
+      }
+      errEl.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const msg = [
+        "Hello Bhavya Jayesh Ghunchala (ARN-334325),",
+        "I would like to book my Free 15-Min Portfolio & Insurance Audit:",
+        `• Name: ${name}`,
+        `• Mobile: ${phone}`,
+        city ? `• City: ${city}` : null,
+        `• Primary Goal: ${goal}`
+      ].filter(Boolean).join("\n");
+
+      await sendToWeb3Forms({
+        subject: `Free Audit Request: ${name} (${goal})`,
+        name,
+        phone,
+        city: city || "Not specified",
+        goal
+      });
+
+      const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      okEl.innerHTML = `<strong>Request Received!</strong> Thank you, ${name}. Opening WhatsApp to confirm your 15-min slot—or <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">click here if it didn't open</a>.`;
+      okEl.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Book Free Audit →";
+      window.open(waUrl, "_blank", "noopener");
+    }
+
+    async function submitLead(channel) {
       const name = document.getElementById("leadName").value.trim();
       const phone = document.getElementById("leadPhone").value.trim();
       const email = document.getElementById("leadEmail").value.trim();
@@ -3026,9 +3666,11 @@
       const familyNeed = document.getElementById("leadFamilyNeed").value;
       const note = document.getElementById("leadNote").value.trim();
       const errEl = document.getElementById("leadError");
+      const okEl = document.getElementById("leadSuccess");
 
       if (!name || !phone) {
         errEl.style.display = "block";
+        if (okEl) okEl.style.display = "none";
         return;
       }
       errEl.style.display = "none";
@@ -3048,11 +3690,36 @@
         note ? `• Goal / Note: ${note}` : null
       ].filter(Boolean).join("\n");
 
+      const waBtn = document.getElementById("leadSubmitWaBtn");
+      const emBtn = document.getElementById("leadSubmitEmBtn");
+      if (waBtn) waBtn.disabled = true;
+      if (emBtn) emBtn.disabled = true;
+
+      await sendToWeb3Forms({
+        subject: `New Consultation Lead: ${name} (${prodText})`,
+        name,
+        phone,
+        email: email || "Not provided",
+        family_need: familyNeed,
+        products: prodText,
+        budget: budget || "Not specified",
+        note: note || "None"
+      });
+
+      if (waBtn) waBtn.disabled = false;
+      if (emBtn) emBtn.disabled = false;
+
+      const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      if (okEl) {
+        okEl.innerHTML = `<strong>Thank you, ${name}!</strong> Your consultation details are ready. <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">Continue on WhatsApp</a> or call +91 9227 10 30 10.`;
+        okEl.style.display = "block";
+      }
+
       if (channel === "whatsapp") {
-        window.open("https://wa.me/919227103010?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        window.open(waUrl, "_blank", "noopener");
       } else {
         const subject = `New Financial Inquiry from ${name} (${prodText})`;
-        window.location.href = `mailto:bhavya_ghunchala@yahoo.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+        window.location.href = `mailto:${LEAD_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
       }
     }
 
