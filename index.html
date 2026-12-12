@@ -1929,6 +1929,38 @@
     @media (max-width: 640px) {
       .quick-call-row { grid-template-columns: 1fr; }
     }
+
+    /* Smooth Minimal Transitions & Scroll Reveal */
+    .page.active {
+      animation: pageFadeUp 0.42s var(--ease) both;
+    }
+    @keyframes pageFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .audit-modal-backdrop.open .audit-modal {
+      animation: modalPop 0.28s var(--ease) both;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .testimonial-card, .journey-card, .checklist-item, .faq-item {
+      transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .testimonial-card:hover, .checklist-item:hover, .faq-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+    }
   </style>
 </head>
 <body>
@@ -2057,7 +2089,7 @@
       </div>
 
       <!-- REAL TRUST METRICS STRIP -->
-      <div class="trust-strip" aria-label="Advisory Track Record">
+      <div class="trust-strip reveal" aria-label="Advisory Track Record">
         <div class="trust-stat">
           <div class="trust-val">5+ Years</div>
           <div class="trust-lbl" data-i18n="tr_1_l">Advisory &amp; Distribution Experience</div>
@@ -2074,41 +2106,13 @@
           <div class="trust-sub" data-i18n="tr_3_s">Jamnagar desk serving clients nationwide</div>
         </div>
         <div class="trust-stat">
-          <div class="trust-val">ARN-334325</div>
-          <div class="trust-lbl" data-i18n="tr_4_l">AMFI Registered &amp; KYD Compliant</div>
-          <div class="trust-sub" data-i18n="tr_4_s">Free 15-min Portfolio &amp; Cover Audit</div>
+          <div class="trust-val">50+ Partners</div>
+          <div class="trust-lbl" data-i18n="tr_4_l">AMCs &amp; All Leading Insurers</div>
+          <div class="trust-sub" data-i18n="tr_4_s">MF, SIP, Life, Health, Motor &amp; FDs</div>
         </div>
       </div>
 
-      <!-- WHY YOU NEED ALL 3 PRODUCTS -->
-      <div class="section-head" style="margin-top:6px;">
-        <div>
-          <h2 data-i18n="pil_head">Why You Need All 3 Pillars for Wealth &amp; Security</h2>
-          <p data-i18n="pil_sub">True financial security requires growth, protection, and liquidity working together—not in isolation.</p>
-        </div>
-      </div>
-      <div class="pillar-grid">
-        <div class="panel">
-          <div class="service-icon">01</div>
-          <h3 data-i18n="pil_1_t" style="margin:0 0 8px;font-size:17px;">Growth &amp; Cash Flow (MF, SIP &amp; SWP)</h3>
-          <p data-i18n-html="pil_1_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Equity &amp; hybrid mutual funds help your savings outpace long-term inflation. Build corpus with <strong>SIPs</strong> and draw monthly income via <strong>SWPs</strong>.</p>
-          <a href="#mutual-funds" class="btn btn-outline" data-i18n="pil_1_cta" style="font-size:12px;padding:6px 12px;">Explore MF, SIP &amp; SWP</a>
-        </div>
-        <div class="panel">
-          <div class="service-icon">02</div>
-          <h3 data-i18n="pil_2_t" style="margin:0 0 8px;font-size:17px;">Risk Shield (Life, Health &amp; Motor)</h3>
-          <p data-i18n-html="pil_2_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">One hospital bill, accident, or loss of income can force early withdrawal of investments. <strong>Insurance</strong> protects your family and keeps your SIPs uninterrupted.</p>
-          <a href="#insurance" class="btn btn-outline" data-i18n="pil_2_cta" style="font-size:12px;padding:6px 12px;">Explore Insurance</a>
-        </div>
-        <div class="panel">
-          <div class="service-icon">03</div>
-          <h3 data-i18n="pil_3_t" style="margin:0 0 8px;font-size:17px;">Stability &amp; Liquidity (FDs &amp; Debt)</h3>
-          <p data-i18n-html="pil_3_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);"><strong>Fixed Deposits</strong> provide emergency buffers and predictable capital preservation for near-term family goals without equity market swings.</p>
-          <a href="#fixed-deposits" class="btn btn-outline" data-i18n="pil_3_cta" style="font-size:12px;padding:6px 12px;">Explore Fixed Deposits</a>
-        </div>
-      </div>
-
-      <!-- 5 FINANCIAL PRODUCTS SHOWCASE -->
+      <!-- 4 FINANCIAL PRODUCTS SHOWCASE -->
       <div class="section-head" style="margin-top:8px;">
         <div>
           <h2 data-i18n="prod_head">Product Offerings</h2>
@@ -2156,93 +2160,8 @@
         </article>
       </div>
 
-      <!-- THE 3-STEP ADVISORY EXPERIENCE (DITTO-INSPIRED) -->
-      <div class="section-head" style="margin-top:8px;">
-        <div>
-          <h2>How We Work &mdash; Clear, Paperless &amp; Zero-Spam</h2>
-          <p>From your first 15-minute call to ongoing SIP reviews and insurance claim support.</p>
-        </div>
-      </div>
-
-      <div class="journey-grid">
-        <div class="journey-card">
-          <div class="journey-badge">01 &bull; 15-Min Call &bull; Zero Cost</div>
-          <h3 style="margin:0 0 8px;font-size:17px;">Get Honest Guidance</h3>
-          <p style="margin:0;font-size:13px;color:var(--ink-2);">Speak directly with Bhavya (ARN-334325, 5+ yrs experience) instead of pushy telemarketers—with a strict zero-spam guarantee.</p>
-        </div>
-        <div class="journey-card">
-          <div class="journey-badge">02 &bull; 50+ AMCs &amp; Leading Insurers</div>
-          <h3 style="margin:0 0 8px;font-size:17px;">End-to-End Paperless Setup</h3>
-          <p style="margin:0;font-size:13px;color:var(--ink-2);">Understand options in plain language, spot hidden clauses before buying, and complete digital KYC &amp; applications together pan-India.</p>
-        </div>
-        <div class="journey-card">
-          <div class="journey-badge">03 &bull; Ongoing Reviews &amp; Claims</div>
-          <h3 style="margin:0 0 8px;font-size:17px;">Lifetime Portfolio &amp; Claim Support</h3>
-          <p style="margin:0;font-size:13px;color:var(--ink-2);">Stay disciplined during market swings with annual reviews—and get direct assistance whenever your family files a health, life, or motor claim.</p>
-        </div>
-      </div>
-
-      <!-- WHY PERSONAL ADVISORY VS DIY APPS -->
-      <div class="section-head" style="margin-top:8px;">
-        <div>
-          <h2 data-i18n="cmp_head">Why Families Choose Personal Advisory Over DIY Apps</h2>
-          <p data-i18n="cmp_sub">Apps let you click "Buy." A dedicated distributor helps you stay invested, protect your family, and avoid costly gaps.</p>
-        </div>
-        <button class="btn" data-i18n="cmp_cta" onclick="openAuditModal('Portfolio & Insurance Audit')">Book Free 15-Min Audit &rarr;</button>
-      </div>
-
-      <div class="compare-grid">
-        <div class="compare-card">
-          <div class="product-tag" style="color:var(--muted);" data-i18n="cmp_diy_tag">Self-Service DIY Apps</div>
-          <h3 style="margin:6px 0 0;font-size:18px;" data-i18n="cmp_diy_h">Isolated Transactions, Zero Context</h3>
-          <ul class="compare-list">
-            <li><span>&times;</span><span data-i18n="cmp_diy_1">Random fund picking based on last year's top-return charts</span></li>
-            <li><span>&times;</span><span data-i18n="cmp_diy_2">Panic redemptions during market dips with nobody to call</span></li>
-            <li><span>&times;</span><span data-i18n="cmp_diy_3">No check on whether your Term Life or Health cover has hidden gaps</span></li>
-            <li><span>&times;</span><span data-i18n="cmp_diy_4">Automated support tickets when your family needs claim assistance</span></li>
-          </ul>
-        </div>
-        <div class="compare-card highlight">
-          <div class="product-tag" data-i18n="cmp_adv_tag">Bhavya J. Ghunchala Desk &bull; 5+ Yrs &bull; 250+ Clients</div>
-          <h3 style="margin:6px 0 0;font-size:18px;" data-i18n="cmp_adv_h">One Coordinated Family Wealth &amp; Protection Plan</h3>
-          <ul class="compare-list">
-            <li><span>&#10003;</span><span data-i18n="cmp_adv_1"><strong>Goal-Based Allocation:</strong> SIPs, SWPs, Insurance &amp; FDs aligned to your exact timeline</span></li>
-            <li><span>&#10003;</span><span data-i18n="cmp_adv_2"><strong>Market-Cycle Handholding:</strong> Direct phone &amp; WhatsApp access to keep compounding intact</span></li>
-            <li><span>&#10003;</span><span data-i18n="cmp_adv_3"><strong>Claim &amp; Policy Support:</strong> Personal guidance on nominees, cashless hospitals &amp; renewals</span></li>
-            <li><span>&#10003;</span><span data-i18n="cmp_adv_4"><strong>Pan-India Paperless Execution:</strong> 100% digital KYC, tracking &amp; annual portfolio review</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- OPEN-ARCHITECTURE PARTNER ECOSYSTEM (NO COMPANY NAMES) -->
-      <div class="section-head" style="margin-top:8px;">
-        <div>
-          <h2>50+ AMCs &amp; All Leading Insurers — Unbiased Product Access</h2>
-          <p>Tie-ups across India's asset management, insurance, and deposit ecosystem so recommendations fit your goal—not a single provider.</p>
-        </div>
-      </div>
-
-      <div class="partner-strip">
-        <div class="partner-pill">
-          <strong>50+ SEBI-Registered AMCs</strong>
-          <span>Equity, Hybrid, Debt, ELSS Tax Saver (80C), SIP &amp; Retirement SWP plans across all leading fund houses.</span>
-        </div>
-        <div class="partner-pill">
-          <strong>All Leading Life &amp; Health Insurers</strong>
-          <span>Pure Term Life protection, Individual &amp; Family Floater Health plans, and Super Top-Ups.</span>
-        </div>
-        <div class="partner-pill">
-          <strong>Motor &amp; Vehicle Insurance</strong>
-          <span>Comprehensive &amp; Third-Party cover for private cars and two-wheelers with zero-dep &amp; roadside add-ons.</span>
-        </div>
-        <div class="partner-pill">
-          <strong>Bank &amp; Corporate FDs + Loans</strong>
-          <span>Cumulative &amp; regular-payout Fixed Deposits, FD laddering, plus documentation guidance on loan options.</span>
-        </div>
-      </div>
-
       <!-- CLIENT TESTIMONIALS -->
-      <div class="section-head" style="margin-top:8px;">
+      <div class="section-head reveal" style="margin-top:8px;">
         <div>
           <h2>What Clients Say (250+ Served)</h2>
           <p>Real feedback from families and investors guided across Mutual Funds, SIPs, Insurance, Fixed Deposits &amp; Loans.</p>
@@ -2263,15 +2182,15 @@
           <p class="testimonial-quote">&ldquo;Bhavya explained different life insurance options and helped me understand the importance of financial protection for my family. I appreciate his patient approach and transparent communication.&rdquo;</p>
           <div class="testimonial-author"><strong>Manoj S.</strong><span>Jamnagar &bull; Life Insurance</span></div>
         </article>
-        <article class="testimonial-card">
+        <article class="testimonial-card extra-review">
           <p class="testimonial-quote">&ldquo;I received helpful guidance regarding health insurance coverage, policy features and important terms and conditions. Bhavya made it easier for me to understand the available options.&rdquo;</p>
           <div class="testimonial-author"><strong>Nirav P.</strong><span>Jamnagar &bull; Health Insurance</span></div>
         </article>
-        <article class="testimonial-card">
+        <article class="testimonial-card extra-review">
           <p class="testimonial-quote">&ldquo;Bhavya explained fixed deposit options, interest rates, tenure and other important details clearly. His professional approach helped me understand the available savings options.&rdquo;</p>
           <div class="testimonial-author"><strong>Jaydeep S.</strong><span>Jamnagar &bull; Fixed Deposits</span></div>
         </article>
-        <article class="testimonial-card">
+        <article class="testimonial-card extra-review">
           <p class="testimonial-quote">&ldquo;As a first-time investor, I had many questions about mutual funds and SIPs. Bhavya explained the basics patiently and helped me understand investment risks before making decisions.&rdquo;</p>
           <div class="testimonial-author"><strong>Diya K.</strong><span>Jamnagar &bull; First-Time SIP</span></div>
         </article>
@@ -2312,8 +2231,8 @@
         </div>
       </div>
 
-      <div class="faq-list">
-        <details class="faq-item" open>
+      <div class="faq-list reveal">
+        <details class="faq-item">
           <summary>Do I have to pay any consultation fee for the 15-minute audit?</summary>
           <p>No. Your 15-minute portfolio, SIP, and insurance gap review is completely free with zero obligation. For Mutual Funds, we distribute Regular Plans disclosed transparently under AMFI guidelines (trail commissions are paid by the AMC out of the scheme's TER).</p>
         </details>
@@ -2332,7 +2251,7 @@
       </div>
 
       <!-- DIRECT FAMILY CONSULTATION & LEAD CAPTURE -->
-      <div id="leadCaptureSection" class="lead-panel" style="margin-bottom:32px;">
+      <div id="leadCaptureSection" class="lead-panel reveal" style="margin-bottom:32px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px;">
           <div>
             <div class="product-tag" data-i18n="lead_tag">Direct Family Consultation &bull; ARN-334325</div>
@@ -3229,7 +3148,7 @@
       const btn = document.getElementById("toggleReviewsBtn");
       if (!grid || !btn) return;
       const expanded = grid.classList.toggle("show-all");
-      btn.textContent = expanded ? "Show Top 6 Reviews" : "View All 12 Reviews";
+      btn.textContent = expanded ? "Show Top 3 Reviews" : "View All 12 Reviews";
     }
 
     function bookHeroCall() {
@@ -3417,6 +3336,21 @@
 
     applyLanguage(currentLang);
     navigate();
+
+    // Smooth Scroll-Reveal Animations
+    if ("IntersectionObserver" in window) {
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal").forEach(el => revObs.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in-view"));
+    }
   </script>
 </body>
 </html>
