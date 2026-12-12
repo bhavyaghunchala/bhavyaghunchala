@@ -1961,16 +1961,48 @@
       transform: translateY(-2px);
       border-color: var(--ink);
     }
+    .best-for {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -4px 0 12px;
+      line-height: 1.45;
+    }
+    .best-for strong { color: var(--ink-2); }
+    .optional-fields {
+      margin: 10px 0 12px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .optional-fields summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      list-style: none;
+    }
+    .optional-fields summary::-webkit-details-marker { display: none; }
+    .optional-fields[open] summary { margin-bottom: 12px; }
+    .next-steps-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 12px 0 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .next-steps-row span { display: inline-flex; align-items: center; gap: 5px; }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+    }
   </style>
 </head>
 <body>
-
-  <!-- Welcome Animation Overlay -->
-  <div id="welcomeOverlay" title="Click to enter">
-    <div class="welcome-kicker">AMFI REGISTERED MUTUAL FUND DISTRIBUTOR &bull; ARN-334325</div>
-    <div class="welcome-title">BHAVYA JAYESH GHUNCHALA</div>
-    <div class="welcome-bar-wrap"><div class="welcome-bar"></div></div>
-  </div>
 
   <!-- Top Navigation -->
   <header class="navbar">
@@ -2121,11 +2153,12 @@
         <button class="btn btn-outline" data-i18n="prod_cb" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
       </div>
 
-      <div class="services-grid">
+      <div class="services-grid reveal">
         <article class="service-card">
           <div class="service-icon">MF</div>
           <h3 data-i18n="sc_mf_t">Mutual Funds</h3>
-          <p data-i18n="sc_mf_d">Equity, Hybrid &amp; Debt Regular Plans matched to your risk profile, tax bracket, and goals.</p>
+          <p data-i18n="sc_mf_d">Grow wealth for 5+ year goals &amp; save tax under Section 80C (ELSS) across 50+ AMCs.</p>
+          <div class="best-for"><strong>Best for:</strong> Child education, home goal &amp; tax saving</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#mutual-funds" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_inquire" style="flex:1;" onclick="scrollToLead('Mutual Funds')">Inquire</button>
@@ -2134,7 +2167,8 @@
         <article class="service-card">
           <div class="service-icon">SIP</div>
           <h3 data-i18n="sc_sip_t">SIP &amp; SWP</h3>
-          <p data-i18n="sc_sip_d">Automated monthly wealth building from &#8377;500/mo, or steady monthly SWP retirement payouts.</p>
+          <p data-i18n="sc_sip_d">Invest automatically from &#8377;500/month—or draw steady monthly income in retirement.</p>
+          <div class="best-for"><strong>Best for:</strong> Salaried professionals &amp; retirees</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#mutual-funds" class="service-cta" data-i18n="btn_calc" style="text-decoration:none;flex:1;">Calculator</a>
             <button class="service-cta" data-i18n="btn_start_sip" style="flex:1;" onclick="scrollToLead('SIP')">Start SIP</button>
@@ -2143,7 +2177,8 @@
         <article class="service-card">
           <div class="service-icon">IN</div>
           <h3 data-i18n="sc_in_t">Insurance</h3>
-          <p data-i18n="sc_in_d">Term Life, Family Health &amp; Motor/Vehicle protection to safeguard your family and assets.</p>
+          <p data-i18n="sc_in_d">Term Life, Family Health &amp; Motor cover across leading insurers—with personal claim support.</p>
+          <div class="best-for"><strong>Best for:</strong> Families, parents &amp; car/bike owners</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#insurance" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_quote" style="flex:1;" onclick="scrollToLead('Insurance')">Get Quote</button>
@@ -2152,7 +2187,8 @@
         <article class="service-card">
           <div class="service-icon">FD</div>
           <h3 data-i18n="sc_fd_t">Fixed Deposits</h3>
-          <p data-i18n="sc_fd_d">Bank &amp; Corporate Fixed Deposits for predictable returns, laddered liquidity, and safety.</p>
+          <p data-i18n="sc_fd_d">Predictable Bank &amp; Corporate FDs with monthly, quarterly, or maturity interest payouts.</p>
+          <div class="best-for"><strong>Best for:</strong> Emergency buffers &amp; senior citizens</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#fixed-deposits" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_rates" style="flex:1;" onclick="scrollToLead('Fixed Deposits')">Check Rates</button>
@@ -2273,31 +2309,8 @@
             </div>
           </div>
 
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="leadEmail" data-i18n="f_email">Email (Optional)</label>
-              <input type="email" id="leadEmail" placeholder="name@example.com" />
-            </div>
-            <div class="field">
-              <label for="leadBudget" data-i18n="f_budget">Approx. Amount / SIP</label>
-              <input type="text" id="leadBudget" data-i18n-ph="f_budget_ph" placeholder="e.g. ₹10,000/month or ₹2 Lakh" />
-            </div>
-          </div>
-
           <div class="field">
-            <label for="leadFamilyNeed" data-i18n="f_need">Family Financial Consultation Need</label>
-            <select id="leadFamilyNeed">
-              <option data-i18n="opt_1" value="Complete 3-Pillar Family Financial Plan (Wealth + Insurance + FD)">Complete 3-Pillar Family Plan (Wealth + Insurance + FD)</option>
-              <option data-i18n="opt_2" value="First SIP & Long-Term Wealth Creation">First SIP &amp; Long-Term Wealth Creation</option>
-              <option data-i18n="opt_3" value="Child Education / Marriage Goal Planning">Child Education / Marriage Goal Planning</option>
-              <option data-i18n="opt_4" value="Retirement Corpus & Monthly SWP Income">Retirement Corpus &amp; Monthly SWP Income</option>
-              <option data-i18n="opt_5" value="Health, Term Life & Motor Insurance Review">Health, Term Life &amp; Motor Insurance Review</option>
-              <option data-i18n="opt_6" value="Fixed Deposits & Safe Short-Term Income">Fixed Deposits &amp; Safe Short-Term Income</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label data-i18n="f_prods">Products Interested In</label>
+            <label data-i18n="f_prods">What would you like help with?</label>
             <div class="product-pills" id="leadProducts">
               <button type="button" class="prod-pill selected" data-prod="Mutual Funds" data-i18n="pp_mf">Mutual Funds</button>
               <button type="button" class="prod-pill" data-prod="SIP" data-i18n="pp_sip">SIP</button>
@@ -2305,12 +2318,32 @@
               <button type="button" class="prod-pill" data-prod="Insurance" data-i18n="pp_ins">Life &amp; Health Insurance</button>
               <button type="button" class="prod-pill" data-prod="Motor Insurance" data-i18n="pp_motor">Motor Insurance</button>
               <button type="button" class="prod-pill" data-prod="Fixed Deposits" data-i18n="pp_fd">Fixed Deposits</button>
+              <button type="button" class="prod-pill" data-prod="Loan Guidance">Loan Guidance</button>
             </div>
           </div>
 
-          <div class="field">
-            <label for="leadNote" data-i18n="f_note">Goal / Message (Optional)</label>
-            <textarea id="leadNote" rows="2" data-i18n-ph="f_note_ph" placeholder="e.g. Looking for tax-saving ELSS, term insurance, or long-term SIP"></textarea>
+          <details class="optional-fields">
+            <summary>+ Add optional budget, email or goal note</summary>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="leadEmail" data-i18n="f_email">Email (Optional)</label>
+                <input type="email" id="leadEmail" placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <label for="leadBudget" data-i18n="f_budget">Approx. Amount / SIP</label>
+                <input type="text" id="leadBudget" data-i18n-ph="f_budget_ph" placeholder="e.g. ₹10,000/month or ₹2 Lakh" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="leadNote" data-i18n="f_note">Goal / Message (Optional)</label>
+              <textarea id="leadNote" rows="2" data-i18n-ph="f_note_ph" placeholder="e.g. Looking for tax-saving ELSS, term insurance, or long-term SIP"></textarea>
+            </div>
+          </details>
+
+          <div class="next-steps-row">
+            <span><span class="live-dot"></span> Personal reply from Bhavya</span>
+            <span>&#10003; Zero spam, zero obligation</span>
+            <span>&#10003; 100% paperless pan-India</span>
           </div>
 
           <div id="leadError" data-i18n="f_err" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number first.</div>
@@ -2604,7 +2637,7 @@
 
   <!-- Sticky Audit CTA Bar (Visible Across All Tabs) -->
   <div class="sticky-cta-bar" role="region" aria-label="Quick Consultation">
-    <button type="button" class="sticky-cta-btn" data-i18n="sticky_audit" onclick="openAuditModal('Free Portfolio & Insurance Audit')">Free Portfolio &amp; Cover Audit</button>
+    <button type="button" class="sticky-cta-btn" data-i18n="sticky_audit" onclick="openAuditModal('Free Portfolio & Insurance Audit')"><span class="live-dot" style="margin-right:6px;"></span>Free 15-Min Audit</button>
     <a class="sticky-wa-btn" href="https://wa.me/919227103010?text=Hello%20Bhavya%20Jayesh%20Ghunchala%20(ARN-334325)%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20Portfolio%20%26%20Insurance%20Audit." target="_blank" rel="noopener">WhatsApp</a>
   </div>
 
@@ -3028,12 +3061,6 @@
     });
     window.addEventListener("hashchange", navigate);
 
-    // Dismiss welcome overlay smoothly after 1.15s or on click
-    const overlay = document.getElementById("welcomeOverlay");
-    const hideWelcome = () => overlay.classList.add("hide");
-    overlay.addEventListener("click", hideWelcome);
-    setTimeout(hideWelcome, 1150);
-
     // Interactive SIP Calculator
     function fmtINRCompact(num) {
       if (num >= 10000000) return "₹" + (num / 10000000).toFixed(2) + " " + t("cr_unit");
@@ -3113,6 +3140,8 @@
       selectProductPill("SIP");
       document.getElementById("leadBudget").value = `₹${amt}/month for ${yrs} yrs`;
       document.getElementById("leadNote").value = `Interested in starting a ₹${amt}/month SIP for ${yrs} years (Est. value ${total}).`;
+      const optDetails = document.querySelector(".optional-fields");
+      if (optDetails) optDetails.open = true;
       scrollToLead("SIP");
       setTimeout(() => { document.getElementById("leadName").focus(); }, 300);
     }
@@ -3239,7 +3268,8 @@
       const phone = document.getElementById("leadPhone").value.trim();
       const email = document.getElementById("leadEmail").value.trim();
       const budget = document.getElementById("leadBudget").value.trim();
-      const familyNeed = document.getElementById("leadFamilyNeed").value;
+      const familyNeedEl = document.getElementById("leadFamilyNeed");
+      const familyNeed = familyNeedEl ? familyNeedEl.value : "Personalized Family Financial Plan";
       const note = document.getElementById("leadNote").value.trim();
       const errEl = document.getElementById("leadError");
       const okEl = document.getElementById("leadSuccess");
