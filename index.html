@@ -2000,6 +2000,136 @@
       display: inline-block;
       box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
     }
+
+    /* Meet Your Advisor Card */
+    .advisor-card {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    [data-theme="dark"] .advisor-card,
+    [data-theme="dark"] .process-step {
+      background: rgba(22, 22, 27, 0.56);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    [data-theme="light"] .advisor-card,
+    [data-theme="light"] .process-step {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    .advisor-photo-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      aspect-ratio: 4 / 4.4;
+      background: #141418;
+    }
+    .advisor-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+    .advisor-photo-badge {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(10, 10, 14, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .advisor-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .advisor-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+    [data-theme="dark"] .advisor-badge {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e4e4e7;
+    }
+
+    /* What Happens Next 3-Step Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .process-step {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .process-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4ade80;
+      margin-bottom: 6px;
+    }
+    [data-theme="light"] .process-num { color: #15803d; }
+    .process-step h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .process-step p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .advisor-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 18px;
+      }
+      .advisor-photo-wrap {
+        max-width: 260px;
+        margin: 0 auto;
+      }
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2196,6 +2326,33 @@
         </article>
       </div>
 
+      <!-- MEET YOUR ADVISOR -->
+      <div class="advisor-card reveal" aria-label="Meet Your Advisor">
+        <div class="advisor-photo-wrap">
+          <img class="advisor-photo" src="assets/bhavya-advisor.jpg" alt="Bhavya Jayesh Ghunchala — AMFI Registered Mutual Fund Distributor (ARN-334325)" />
+          <div class="advisor-photo-badge">ARN-334325 &bull; Jamnagar &amp; Pan-India</div>
+        </div>
+        <div>
+          <div class="product-tag">Meet Your Advisor</div>
+          <h2 style="margin:6px 0 8px;font-size:24px;letter-spacing:-0.02em;">Bhavya Jayesh Ghunchala</h2>
+          <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--ink-2);">
+            AMFI Registered Mutual Fund Distributor (<strong>ARN-334325</strong>) &amp; Insurance Advisor with <strong>5+ years</strong> of hands-on experience guiding <strong>250+ families and professionals</strong> across India.
+          </p>
+          <p style="margin:0;font-size:13px;line-height:1.6;color:var(--muted);">
+            Whether you are starting your first &#8377;2,000/month SIP, reviewing existing policies for hidden gaps, or planning tax-efficient retirement income (SWP), you speak directly with me—from onboarding to claim-time support.
+          </p>
+          <div class="advisor-badges">
+            <span class="advisor-badge">&#10003; Direct 1-on-1 Guidance</span>
+            <span class="advisor-badge">&#10003; 100% Paperless Pan-India</span>
+            <span class="advisor-badge">&#10003; Claim-Time Assistance</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn" onclick="openAuditModal('Free Portfolio & Insurance Gap Audit')">Book Free 15-Min Call &rarr;</button>
+            <a class="btn btn-outline" href="https://wa.me/919227103010?text=Hello%20Bhavya%20Jayesh%20Ghunchala%20(ARN-334325)%2C%20I%20would%20like%20to%20discuss%20my%20family%20financial%20plan." target="_blank" rel="noopener">Message on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
       <!-- CLIENT TESTIMONIALS -->
       <div class="section-head reveal" style="margin-top:8px;">
         <div>
@@ -2284,6 +2441,31 @@
           <summary>Can you review my existing Mutual Funds or Health/Term policies bought elsewhere?</summary>
           <p>Yes. Share your existing statements or policy PDFs during the audit—we will check for fund overlap, hidden room-rent/co-pay clauses, and coverage gaps honestly.</p>
         </details>
+      </div>
+
+      <!-- WHAT HAPPENS NEXT (3-STEP PROCESS) -->
+      <div class="section-head reveal" style="margin-top:8px;">
+        <div>
+          <h2>What Happens After You Book?</h2>
+          <p>Simple, transparent 3-step process—zero pushy sales calls and zero obligation.</p>
+        </div>
+      </div>
+      <div class="process-grid reveal">
+        <div class="process-step">
+          <span class="process-num">Step 01</span>
+          <h3>15-Min Discovery Call</h3>
+          <p>We listen to your family goals, time horizon, and existing SIPs or policies—on phone or WhatsApp at your chosen time.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">Step 02</span>
+          <h3>Honest Portfolio &amp; Gap Review</h3>
+          <p>We highlight overlapping funds, tax leaks, or missing health/term cover and share a clear, easy-to-read action plan.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-num">Step 03</span>
+          <h3>100% Paperless Setup</h3>
+          <p>Proceed only if you are completely comfortable. We handle KYC, SIP mandates, and stay with you for ongoing reviews &amp; claims.</p>
+        </div>
       </div>
 
       <!-- DIRECT FAMILY CONSULTATION & LEAD CAPTURE -->
