@@ -2037,12 +2037,32 @@
       aspect-ratio: 3 / 4;
       background: #141418;
     }
+    .advisor-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+    .advisor-card.in-view .advisor-photo-wrap::after {
+      animation: advisorSheen 1.2s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
     .advisor-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
+      opacity: 0;
+      transform: translateX(-18px) scale(1.06);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .advisor-card.in-view .advisor-photo {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      animation: advisorBreathe 10s 1s ease-in-out infinite alternate;
     }
     .advisor-photo-badge {
       position: absolute;
@@ -2060,6 +2080,26 @@
       font-weight: 700;
       text-align: center;
       letter-spacing: 0.02em;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s 0.35s ease, transform 0.6s 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .advisor-card.in-view .advisor-photo-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes advisorBreathe {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.03); }
+    }
+    @keyframes advisorSheen {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .advisor-photo, .advisor-photo-badge { opacity: 1; transform: none; animation: none; transition: none; }
+      .advisor-card.in-view .advisor-photo { animation: none; }
+      .advisor-card.in-view .advisor-photo-wrap::after { animation: none; display: none; }
     }
     .advisor-badges {
       display: flex;
