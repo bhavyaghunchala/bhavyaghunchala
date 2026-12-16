@@ -2132,6 +2132,459 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ==========================================================================
+       INSURANCE SECTION — CANOPY (ODAMA-INSPIRED) EDITORIAL ARCHITECTURE
+       ========================================================================== */
+    #page-insurance {
+      --cnp-green: #16a34a;
+      --cnp-green-bright: #22c55e;
+      --cnp-green-soft: rgba(22, 163, 74, 0.12);
+      --cnp-green-border: rgba(34, 197, 94, 0.28);
+      --cnp-warm: #f59e0b;
+    }
+    [data-theme="light"] #page-insurance {
+      --cnp-green: #15803d;
+      --cnp-green-bright: #16a34a;
+      --cnp-green-soft: rgba(21, 128, 61, 0.08);
+      --cnp-green-border: rgba(21, 128, 61, 0.24);
+    }
+
+    .cnp-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding: 34px;
+      margin: 6px 0 26px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(560px circle at 92% 10%, rgba(34, 197, 94, 0.12), transparent 55%),
+        var(--bg-card);
+    }
+    [data-theme="dark"] .cnp-hero {
+      background:
+        radial-gradient(560px circle at 92% 10%, rgba(34, 197, 94, 0.14), transparent 55%),
+        linear-gradient(180deg, rgba(19, 25, 22, 0.85), rgba(14, 17, 16, 0.92));
+      border-color: rgba(255, 255, 255, 0.13);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+    .cnp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cnp-green-bright);
+      background: var(--cnp-green-soft);
+      border: 1px solid var(--cnp-green-border);
+      margin-bottom: 14px;
+    }
+    .cnp-hero-title {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.1vw, 38px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .cnp-hero-sub {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      max-width: 54ch;
+    }
+    .cnp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .cnp-btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--cnp-green);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), background-color 0.2s ease;
+    }
+    .cnp-btn-primary:hover {
+      background: var(--cnp-green-bright);
+      transform: translateY(-1px);
+    }
+
+    /* Right Canopy Confidence Panel */
+    .cnp-summary-card {
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      display: grid;
+      gap: 12px;
+    }
+    [data-theme="dark"] .cnp-summary-card {
+      background: rgba(11, 15, 13, 0.72);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+    .cnp-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cnp-rating {
+      color: var(--cnp-warm);
+      font-weight: 700;
+    }
+    .cnp-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      gap: 12px;
+    }
+    .cnp-stat-row span {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .cnp-stat-row strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Filter Bar + 3-Card Coverage Grid */
+    .cnp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .cnp-bar h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .cnp-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cnp-tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cnp-tab:hover {
+      border-color: var(--cnp-green-border);
+      color: var(--ink);
+    }
+    .cnp-tab.active {
+      background: var(--cnp-green);
+      color: #ffffff;
+      border-color: var(--cnp-green);
+    }
+
+    /* ==========================================================================
+       FORGE-INSPIRED EDITORIAL SPLIT BANNERS (01 / 03 – 03 / 03)
+       ========================================================================== */
+    .frg-banners {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+    .frg-banner {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      min-height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      transition: border-color 0.3s ease, opacity 0.25s ease;
+    }
+    [data-theme="dark"] .frg-banner {
+      background: #0a0c0b;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .frg-banner:hover {
+      border-color: var(--cnp-green-border);
+    }
+    .frg-banner.cnp-dim {
+      opacity: 0.34;
+    }
+    .frg-banner--rev .frg-banner-media {
+      order: -1;
+    }
+    .frg-banner-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 34px;
+      gap: 18px;
+    }
+    .frg-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .frg-index b {
+      color: var(--cnp-green-bright);
+      font-weight: 800;
+    }
+    .frg-title {
+      margin: 8px 0 10px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(32px, 3.6vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .frg-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      max-width: 44ch;
+    }
+    .frg-points {
+      display: grid;
+      border-top: 1px solid var(--line);
+    }
+    .frg-point {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .frg-point strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .frg-point span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .frg-cta {
+      align-self: flex-start;
+      appearance: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-dark);
+      padding: 11px 20px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease);
+    }
+    .frg-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .frg-banner-media {
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      background: #070908;
+    }
+    .frg-banner-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(10, 12, 11, 0.42) 0%, transparent 28%),
+        linear-gradient(180deg, transparent 58%, rgba(6, 8, 7, 0.68) 100%);
+    }
+    .frg-banner--rev .frg-banner-media::after {
+      background:
+        linear-gradient(270deg, rgba(10, 12, 11, 0.42) 0%, transparent 28%),
+        linear-gradient(180deg, transparent 58%, rgba(6, 8, 7, 0.68) 100%);
+    }
+    .frg-banner-media img,
+    .frg-banner-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      clip-path: inset(16% 0 0 0);
+      opacity: 0.15;
+      transform: translateY(var(--frg-py, 0px)) scale(1.1);
+      transition:
+        clip-path 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.75s ease;
+      will-change: transform, clip-path;
+    }
+    .frg-banner.frg-visible .frg-banner-media img,
+    .frg-banner.frg-visible .frg-banner-media video {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+    .frg-media-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 2;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f4f4f5;
+      background: rgba(10, 12, 11, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .frg-banner-copy > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .frg-banner.frg-visible .frg-banner-copy > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 80ms; }
+    .frg-banner.frg-visible .frg-banner-copy > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 160ms; }
+    .frg-banner.frg-visible .frg-banner-copy > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 240ms; }
+
+    @media (max-width: 900px) {
+      .frg-banner {
+        grid-template-columns: 1fr;
+      }
+      .frg-banner--rev .frg-banner-media {
+        order: -1;
+      }
+      .frg-banner-media {
+        order: -1;
+        min-height: 220px;
+      }
+      .frg-banner-copy {
+        padding: 22px 20px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .frg-banner-media img,
+      .frg-banner-media video,
+      .frg-banner-copy > * {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Canopy Asymmetric Audit Section */
+    .cnp-audit-split {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 30px;
+    }
+    .cnp-audit-intro {
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+    }
+    [data-theme="dark"] .cnp-audit-intro {
+      background: rgba(18, 22, 20, 0.65);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .cnp-audit-intro h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .cnp-audit-intro p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    #page-insurance .checklist-grid {
+      margin-bottom: 0;
+    }
+    #page-insurance .checklist-item h4 span {
+      color: var(--cnp-green-bright);
+    }
+
+    /* Canopy Bottom CTA Band */
+    .cnp-cta-band {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 28px;
+      border-radius: 20px;
+      border: 1px solid var(--cnp-green-border);
+      background:
+        radial-gradient(420px circle at 90% 50%, rgba(34, 197, 94, 0.16), transparent 60%),
+        var(--bg-card);
+      margin-bottom: 20px;
+    }
+    .cnp-cta-band h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .cnp-cta-band p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    @media (max-width: 960px) {
+      .cnp-hero,
+      .cnp-cards,
+      .cnp-audit-split {
+        grid-template-columns: 1fr;
+      }
+      .cnp-hero {
+        padding: 22px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2649,73 +3102,164 @@
       </div>
     </section>
 
-    <!-- DEDICATED TAB: INSURANCE -->
+    <!-- DEDICATED TAB: INSURANCE (CANOPY-INSPIRED) -->
     <section id="page-insurance" class="page">
-      <div class="section-head" style="margin-top: 4px;">
+      <div class="cnp-hero">
         <div>
-          <h2 data-i18n="ins_h2">Insurance Protection — Life, Health &amp; Motor</h2>
-          <p data-i18n="ins_sub">Safeguard your family's lifestyle and prevent medical or life emergencies from disrupting your long-term investments.</p>
-        </div>
-        <button class="btn" data-i18n="ins_cta" onclick="scrollToLead('Insurance')">Book Insurance Review &rarr;</button>
-      </div>
-
-      <div class="pillar-grid">
-        <div class="panel">
-          <img class="ins-card-img" src="assets/ins_life.jpg" alt="Life Insurance Family Protection" />
-          <div class="service-icon">LF</div>
-          <h3 data-i18n="ins_1_t" style="margin:0 0 8px;font-size:18px;">Life Insurance</h3>
-          <p data-i18n="ins_1_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Protects your family's financial future if the primary earner is no longer around.</p>
-          <div class="subcat-item"><strong data-i18n="ins_1_a_t">Pure Term Protection</strong><span data-i18n="ins_1_a_d">High sum assured at affordable premiums.</span></div>
-          <div class="subcat-item"><strong data-i18n="ins_1_b_t">Income &amp; Loan Shield</strong><span data-i18n="ins_1_b_d">Covers home/business loans &amp; children's education.</span></div>
-          <button class="btn btn-outline" data-i18n="ins_1_cta" style="width:100%;margin-top:6px;" onclick="scrollToLead('Insurance')">Inquire Life Cover</button>
+          <div class="cnp-pill">250+ Families Protected &bull; Pan-India Desk</div>
+          <h2 class="cnp-hero-title" data-i18n="ins_h2">Insurance Protection — Life, Health &amp; Motor</h2>
+          <p class="cnp-hero-sub" data-i18n="ins_sub">Safeguard your family's lifestyle and prevent medical or life emergencies from disrupting your long-term investments.</p>
+          <div class="cnp-actions">
+            <button class="cnp-btn-primary" data-i18n="ins_cta" onclick="scrollToLead('Insurance')">Book Insurance Review &rarr;</button>
+            <button class="btn btn-outline" onclick="openAuditModal('Free Portfolio & Insurance Gap Audit')">Free Policy Gap Check</button>
+          </div>
         </div>
 
-        <div class="panel">
-          <img class="ins-card-img" src="assets/ins_health.jpg" alt="Health Insurance Wellness Shield" />
-          <div class="service-icon">HL</div>
-          <h3 data-i18n="ins_2_t" style="margin:0 0 8px;font-size:18px;">Health Insurance</h3>
-          <p data-i18n="ins_2_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Shields your savings from rising medical inflation and unexpected hospitalization.</p>
-          <div class="subcat-item"><strong data-i18n="ins_2_a_t">Individual &amp; Family Floater</strong><span data-i18n="ins_2_a_d">Cashless hospitalization across network hospitals.</span></div>
-          <div class="subcat-item"><strong data-i18n="ins_2_b_t">Super Top-Up &amp; Critical Illness</strong><span data-i18n="ins_2_b_d">High-cover upgrades at low incremental cost.</span></div>
-          <button class="btn btn-outline" data-i18n="ins_2_cta" style="width:100%;margin-top:6px;" onclick="scrollToLead('Insurance')">Inquire Health Cover</button>
-        </div>
-
-        <div class="panel">
-          <img class="ins-card-img" src="assets/ins_motor.jpg" alt="Motor &amp; Vehicle Insurance" />
-          <div class="service-icon">MT</div>
-          <h3 data-i18n="ins_3_t" style="margin:0 0 8px;font-size:18px;">Motor / Vehicle Insurance</h3>
-          <p data-i18n="ins_3_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Complete protection for private cars and two-wheelers against accidents and third-party liability.</p>
-          <div class="subcat-item"><strong data-i18n="ins_3_a_t">Comprehensive &amp; Third-Party</strong><span data-i18n="ins_3_a_d">Covers own-damage, theft, and mandatory legal liability.</span></div>
-          <div class="subcat-item"><strong data-i18n="ins_3_b_t">Zero-Dep &amp; Engine Add-ons</strong><span data-i18n="ins_3_b_d">Full part-replacement cover &amp; 24x7 roadside help.</span></div>
-          <button class="btn btn-outline" data-i18n="ins_3_cta" style="width:100%;margin-top:6px;" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
+        <div class="cnp-summary-card">
+          <div class="cnp-summary-top">
+            <span>Canopy-Style Protection Benchmark</span>
+            <span class="cnp-rating">&#9733; Claim-First Advisory</span>
+          </div>
+          <div class="cnp-stat-row">
+            <span>Term Life Sum Assured</span>
+            <strong>10&ndash;15&times; Income</strong>
+          </div>
+          <div class="cnp-stat-row">
+            <span>Health Hospitalization</span>
+            <strong>Zero Co-Pay Focus</strong>
+          </div>
+          <div class="cnp-stat-row">
+            <span>Motor &amp; Vehicle Cover</span>
+            <strong>Zero-Dep + 24&times;7 Help</strong>
+          </div>
         </div>
       </div>
 
-      <!-- 4-POINT POLICY CHECKLIST (DITTO-INSPIRED) -->
-      <div class="section-head" style="margin-top:8px;">
-        <div>
+      <div class="cnp-bar">
+        <h3>Explore Coverage Options</h3>
+        <div class="cnp-tabs" role="group" aria-label="Filter insurance coverage">
+          <button type="button" class="cnp-tab active" onclick="filterCanopyPlans(this, 'all')">All Plans</button>
+          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'life')">Life &amp; Term</button>
+          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'health')">Health &amp; Family</button>
+          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'motor')">Motor &amp; Vehicle</button>
+        </div>
+      </div>
+
+      <div class="frg-banners">
+        <article class="frg-banner" data-cnp-cat="life">
+          <div class="frg-banner-copy">
+            <div>
+              <div class="frg-index"><b>01</b> / 03 &bull; Income &amp; Liability Shield</div>
+              <h3 class="frg-title" data-i18n="ins_1_t">Life Insurance</h3>
+              <p class="frg-desc" data-i18n="ins_1_d">Protects your family's financial future if the primary earner is no longer around.</p>
+            </div>
+            <div class="frg-points">
+              <div class="frg-point"><strong data-i18n="ins_1_a_t">Pure Term Protection</strong><span data-i18n="ins_1_a_d">High sum assured at affordable premiums.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_1_b_t">Income &amp; Loan Shield</strong><span data-i18n="ins_1_b_d">Covers home/business loans &amp; children's education.</span></div>
+            </div>
+            <button class="frg-cta" data-i18n="ins_1_cta" onclick="scrollToLead('Insurance')">Inquire Life Cover</button>
+          </div>
+          <div class="frg-banner-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/ins_life.jpg" aria-label="Life Insurance Family Protection">
+              <source src="assets/ins_life.mp4" type="video/mp4" />
+            </video>
+            <span class="frg-media-badge">10&ndash;15&times; Annual Income Benchmark</span>
+          </div>
+        </article>
+
+        <article class="frg-banner frg-banner--rev" data-cnp-cat="health">
+          <div class="frg-banner-copy">
+            <div>
+              <div class="frg-index"><b>02</b> / 03 &bull; Cashless Medical Care</div>
+              <h3 class="frg-title" data-i18n="ins_2_t">Health Insurance</h3>
+              <p class="frg-desc" data-i18n="ins_2_d">Shields your savings from rising medical inflation and unexpected hospitalization.</p>
+            </div>
+            <div class="frg-points">
+              <div class="frg-point"><strong data-i18n="ins_2_a_t">Individual &amp; Family Floater</strong><span data-i18n="ins_2_a_d">Cashless hospitalization across network hospitals.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_2_b_t">Super Top-Up &amp; Critical Illness</strong><span data-i18n="ins_2_b_d">High-cover upgrades at low incremental cost.</span></div>
+            </div>
+            <button class="frg-cta" data-i18n="ins_2_cta" onclick="scrollToLead('Insurance')">Inquire Health Cover</button>
+          </div>
+          <div class="frg-banner-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/ins_health.jpg" aria-label="Health Insurance Wellness Shield">
+              <source src="assets/ins_health.mp4" type="video/mp4" />
+            </video>
+            <span class="frg-media-badge">Zero Co-Pay &amp; No Room-Rent Cap</span>
+          </div>
+        </article>
+
+        <article class="frg-banner" data-cnp-cat="motor">
+          <div class="frg-banner-copy">
+            <div>
+              <div class="frg-index"><b>03</b> / 03 &bull; Zero-Dep &amp; Roadside Help</div>
+              <h3 class="frg-title" data-i18n="ins_3_t">Motor / Vehicle Insurance</h3>
+              <p class="frg-desc" data-i18n="ins_3_d">Complete protection for private cars and two-wheelers against accidents and third-party liability.</p>
+            </div>
+            <div class="frg-points">
+              <div class="frg-point"><strong data-i18n="ins_3_a_t">Comprehensive &amp; Third-Party</strong><span data-i18n="ins_3_a_d">Covers own-damage, theft, and mandatory legal liability.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_3_b_t">Zero-Dep &amp; Engine Add-ons</strong><span data-i18n="ins_3_b_d">Full part-replacement cover &amp; 24x7 roadside help.</span></div>
+            </div>
+            <button class="frg-cta" data-i18n="ins_3_cta" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
+          </div>
+          <div class="frg-banner-media">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/ins_motor.jpg" aria-label="Motor &amp; Vehicle Insurance">
+              <source src="assets/ins_motor.mp4" type="video/mp4" />
+            </video>
+            <span class="frg-media-badge">Cars &amp; Two-Wheelers &bull; 24&times;7 Assist</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4-POINT POLICY CHECKLIST -->
+      <div class="cnp-audit-split">
+        <div class="cnp-audit-intro">
           <h2>4 Things We Check Before You Buy Any Policy</h2>
           <p>Don't buy insurance on headline price alone—avoid the fine-print traps that hurt at claim time.</p>
+          <button class="cnp-btn-primary" onclick="scrollToLead('Insurance')">Compare Policies With Us &rarr;</button>
+        </div>
+
+        <div class="checklist-grid">
+          <div class="checklist-item">
+            <h4><span>01.</span> Zero Co-Payment Traps</h4>
+            <p>Some policies force a 10%&ndash;30% co-pay on every hospital bill. We help you spot and avoid unnecessary bill-splitting clauses.</p>
+          </div>
+          <div class="checklist-item">
+            <h4><span>02.</span> Room Rent &amp; Proportionate Caps</h4>
+            <p>A strict room-rent limit can trigger proportionate deductions across doctor &amp; surgery charges. We prioritize clean single-room / no-cap options.</p>
+          </div>
+          <div class="checklist-item">
+            <h4><span>03.</span> Waiting Periods &amp; Pre-Existing Cover</h4>
+            <p>Know exact initial, specific-illness, and pre-existing disease (PED) waiting windows upfront so there are zero surprises during emergencies.</p>
+          </div>
+          <div class="checklist-item">
+            <h4><span>04.</span> Right Term Cover &amp; Claim Track Record</h4>
+            <p>Size your Term Life sum assured to 10&ndash;15x annual income plus liabilities, backed by insurers with strong claim settlement records.</p>
+          </div>
         </div>
       </div>
 
-      <div class="checklist-grid">
-        <div class="checklist-item">
-          <h4><span>01.</span> Zero Co-Payment Traps</h4>
-          <p>Some policies force a 10%&ndash;30% co-pay on every hospital bill. We help you spot and avoid unnecessary bill-splitting clauses.</p>
+      <!-- INSURANCE FAQ -->
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is my employer group health insurance enough for my family?</summary>
+          <p>Employer covers are tied to your job and often carry room-rent caps or lower limits. Keeping a personal family floater alongside your corporate cover ensures uninterrupted protection even during job transitions or retirement.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much Term Life cover should a primary earner hold?</summary>
+          <p>A practical benchmark is 10&ndash;15&times; your annual income plus outstanding home or business loans, so your family's lifestyle and children's education goals remain funded.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you assist with policy renewals and claim documentation?</summary>
+          <p>Yes. Beyond policy comparison and paperless issuance, our desk supports renewal tracking, nominee/KYC updates, and documentation guidance during claims.</p>
+        </details>
+      </div>
+
+      <div class="cnp-cta-band">
+        <div>
+          <h3>Ready for a transparent, zero-pressure policy review?</h3>
+          <p>Share your existing cover or family requirements for a 15-minute gap audit.</p>
         </div>
-        <div class="checklist-item">
-          <h4><span>02.</span> Room Rent &amp; Proportionate Caps</h4>
-          <p>A strict room-rent limit can trigger proportionate deductions across doctor &amp; surgery charges. We prioritize clean single-room / no-cap options.</p>
-        </div>
-        <div class="checklist-item">
-          <h4><span>03.</span> Waiting Periods &amp; Pre-Existing Cover</h4>
-          <p>Know exact initial, specific-illness, and pre-existing disease (PED) waiting windows upfront so there are zero surprises during emergencies.</p>
-        </div>
-        <div class="checklist-item">
-          <h4><span>04.</span> Right Term Cover &amp; Claim Track Record</h4>
-          <p>Size your Term Life sum assured to 10&ndash;15x annual income plus liabilities, backed by insurers with strong claim settlement records.</p>
-        </div>
+        <button class="cnp-btn-primary" onclick="scrollToLead('Insurance')">Book 15-Min Policy Audit &rarr;</button>
       </div>
 
       <div class="panel" data-i18n-html="ins_disc" style="font-size:12.5px;color:var(--muted);">
@@ -3226,6 +3770,7 @@
       } else if (hash === "#insurance") {
         document.getElementById("page-insurance").classList.add("active");
         document.querySelectorAll('[data-page="insurance"]').forEach(a => a.classList.add("active"));
+        if (typeof initForgeBanners === "function") initForgeBanners();
       } else if (hash === "#fixed-deposits") {
         document.getElementById("page-fixed-deposits").classList.add("active");
         document.querySelectorAll('[data-page="fixed-deposits"]').forEach(a => a.classList.add("active"));
@@ -3328,6 +3873,71 @@
       if (optDetails) optDetails.open = true;
       scrollToLead("SIP");
       setTimeout(() => { document.getElementById("leadName").focus(); }, 300);
+    }
+
+    function filterCanopyPlans(btn, cat) {
+      document.querySelectorAll(".cnp-tab").forEach(t => t.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".frg-banner[data-cnp-cat]").forEach(card => {
+        const match = cat === "all" || card.dataset.cnpCat === cat;
+        card.classList.toggle("cnp-dim", !match);
+      });
+    }
+
+    let frgObs = null;
+    let frgScrollBound = false;
+    function updateForgeParallax() {
+      const page = document.getElementById("page-insurance");
+      if (!page || !page.classList.contains("active")) return;
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) return;
+      const vh = window.innerHeight || 800;
+      page.querySelectorAll(".frg-banner-media").forEach(media => {
+        const r = media.getBoundingClientRect();
+        const offset = (r.top + r.height / 2 - vh / 2) / vh;
+        const shift = Math.max(-14, Math.min(14, offset * -18));
+        media.style.setProperty("--frg-py", shift.toFixed(1) + "px");
+      });
+    }
+
+    function initForgeBanners() {
+      const banners = document.querySelectorAll(".frg-banner");
+      if (!banners.length) return;
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      banners.forEach(b => b.classList.remove("frg-visible"));
+
+      if (frgObs) frgObs.disconnect();
+      if (!prefersReduced && "IntersectionObserver" in window) {
+        frgObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("frg-visible");
+              frgObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: "0px 0px -24px 0px" });
+        banners.forEach(b => frgObs.observe(b));
+      } else {
+        banners.forEach(b => b.classList.add("frg-visible"));
+      }
+
+      if (!frgScrollBound) {
+        frgScrollBound = true;
+        let raf = false;
+        window.addEventListener("scroll", () => {
+          if (raf) return;
+          raf = true;
+          requestAnimationFrame(() => {
+            updateForgeParallax();
+            raf = false;
+          });
+        }, { passive: true });
+      }
+      requestAnimationFrame(updateForgeParallax);
+    }
+
+    if ((location.hash || "") === "#insurance") {
+      initForgeBanners();
     }
 
     // Lead Capture Config (Web3Forms linked to bhavya_ghunchala@yahoo.in)
