@@ -3160,7 +3160,7 @@
             <button class="frg-cta" data-i18n="ins_1_cta" onclick="scrollToLead('Insurance')">Inquire Life Cover</button>
           </div>
           <div class="frg-banner-media">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/ins_life.jpg" aria-label="Life Insurance Family Protection">
+            <video autoplay muted loop playsinline preload="auto" aria-label="Life Insurance Family Protection">
               <source src="assets/ins_life.mp4" type="video/mp4" />
             </video>
             <span class="frg-media-badge">10&ndash;15&times; Annual Income Benchmark</span>
@@ -3181,7 +3181,7 @@
             <button class="frg-cta" data-i18n="ins_2_cta" onclick="scrollToLead('Insurance')">Inquire Health Cover</button>
           </div>
           <div class="frg-banner-media">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/ins_health.jpg" aria-label="Health Insurance Wellness Shield">
+            <video autoplay muted loop playsinline preload="auto" aria-label="Health Insurance Wellness Shield">
               <source src="assets/ins_health.mp4" type="video/mp4" />
             </video>
             <span class="frg-media-badge">Zero Co-Pay &amp; No Room-Rent Cap</span>
@@ -3202,7 +3202,7 @@
             <button class="frg-cta" data-i18n="ins_3_cta" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
           </div>
           <div class="frg-banner-media">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/ins_motor.jpg" aria-label="Motor &amp; Vehicle Insurance">
+            <video autoplay muted loop playsinline preload="auto" aria-label="Motor &amp; Vehicle Insurance">
               <source src="assets/ins_motor.mp4" type="video/mp4" />
             </video>
             <span class="frg-media-badge">Cars &amp; Two-Wheelers &bull; 24&times;7 Assist</span>
@@ -3904,7 +3904,11 @@
       const banners = document.querySelectorAll(".frg-banner");
       if (!banners.length) return;
       const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      banners.forEach(b => b.classList.remove("frg-visible"));
+      banners.forEach(b => {
+        b.classList.remove("frg-visible");
+        const v = b.querySelector("video");
+        if (v) v.play().catch(() => {});
+      });
 
       if (frgObs) frgObs.disconnect();
       if (!prefersReduced && "IntersectionObserver" in window) {
