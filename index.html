@@ -2585,6 +2585,223 @@
         padding: 22px;
       }
     }
+
+    /* Webild-Inspired 3D Product Depth, Kinetic Word Swap & Specular Sheen */
+    .wb-word-wrap {
+      display: inline-grid;
+      vertical-align: baseline;
+      position: relative;
+    }
+    .wb-word {
+      grid-area: 1 / 1;
+      display: inline-block;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(10px) scale(0.96);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      background: linear-gradient(120deg, #ffffff 10%, #86efac 55%, #60a5fa 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      will-change: opacity, filter, transform;
+    }
+    .wb-word.is-active {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0) scale(1);
+    }
+    .wb-word.is-exit {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .wb-3d-stage {
+      perspective: 1100px;
+    }
+    .wb-3d-card {
+      position: relative;
+      transform-style: preserve-3d;
+      overflow: visible !important;
+      will-change: transform;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wb-3d-card:hover {
+      transition: transform 0.08s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(134, 239, 172, 0.28);
+    }
+    .framework-grid a {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+    }
+    .hero-img-card:hover .framework-grid a {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.42);
+      border-color: rgba(134, 239, 172, 0.35) !important;
+    }
+    .wb-3d-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.16),
+        rgba(74, 222, 128, 0.06) 35%,
+        transparent 70%
+      );
+      transition: opacity 0.25s ease;
+      z-index: 1;
+    }
+    [data-theme="light"] .wb-3d-card::before {
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(15, 23, 42, 0.07),
+        rgba(21, 128, 61, 0.05) 38%,
+        transparent 70%
+      );
+    }
+    .wb-3d-card:hover::before {
+      opacity: 1;
+    }
+    .wb-z1 { transform: none; }
+    .wb-z2 { transform: none; }
+    .wb-z3 { transform: translateZ(24px); }
+
+    /* 3D Mini Product Stage inside Product Offerings cards */
+    .wb-prod-stage {
+      position: relative;
+      height: 112px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(74, 222, 128, 0.16), transparent 55%),
+        radial-gradient(circle at 18% 85%, rgba(96, 165, 250, 0.14), transparent 55%),
+        rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transform-style: preserve-3d;
+      transform: translateZ(18px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    }
+    [data-theme="light"] .wb-prod-stage {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(21, 128, 61, 0.10), transparent 55%),
+        radial-gradient(circle at 18% 85%, rgba(37, 99, 235, 0.09), transparent 55%),
+        #f4f6f8;
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    .service-card:hover .wb-prod-stage {
+      transform: translateZ(30px);
+    }
+    .wb-prod-object {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(-14deg) rotateX(10deg) translateZ(16px);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow:
+        -10px 14px 24px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .service-card:hover .wb-prod-object {
+      transform: rotateY(8deg) rotateX(-6deg) translateZ(28px) scale(1.06);
+    }
+    .wb-obj-mf {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #15803d 140%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+    .wb-obj-sip {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      border: 1px solid rgba(167, 243, 208, 0.4);
+      color: #fff;
+    }
+    .wb-obj-in {
+      background: linear-gradient(135deg, #1e1b4b 0%, #2563eb 115%);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #fff;
+    }
+    .wb-obj-fd {
+      background: linear-gradient(135deg, #27272a 0%, #52525b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+    .wb-prod-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 28px;
+    }
+    .wb-prod-bars span {
+      width: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.9);
+      transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .wb-prod-bars span:nth-child(1) { height: 10px; opacity: 0.65; }
+    .wb-prod-bars span:nth-child(2) { height: 17px; opacity: 0.82; }
+    .wb-prod-bars span:nth-child(3) { height: 26px; }
+    .service-card:hover .wb-prod-bars span:nth-child(1) { height: 14px; }
+    .service-card:hover .wb-prod-bars span:nth-child(2) { height: 22px; }
+    .service-card:hover .wb-prod-bars span:nth-child(3) { height: 30px; }
+
+    .wb-prod-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink);
+      transform: translateZ(14px);
+      white-space: nowrap;
+    }
+    [data-theme="light"] .wb-prod-chip {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    .wb-stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      margin-bottom: 6px;
+    }
+    .wb-stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wb-word { transition: none !important; filter: none !important; transform: none !important; }
+      .wb-3d-card, .wb-prod-stage, .wb-prod-object { transition: none !important; transform: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -2643,7 +2860,7 @@
       <div class="hero">
         <div>
           <p data-i18n="hero_kicker" style="margin:0 0 12px;font-size:13px;font-weight:600;color:#a1a1aa;">Bhavya Jayesh Ghunchala &middot; AMFI Registered MFD (ARN-334325)</p>
-          <h1 data-i18n-html="hero_h1" style="max-width:17ch;">Steady wealth, <span class="serif-accent">protected</span> for every stage of family life.</h1>
+          <h1 data-i18n-html="hero_h1" style="max-width:17ch;">Steady wealth, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">protected</span><span class="serif-accent wb-word">compounded</span><span class="serif-accent wb-word">tax-smart</span><span class="serif-accent wb-word">goal-mapped</span></span> for every stage of family life.</h1>
           <p data-i18n-html="hero_lead" style="max-width:54ch;">One trusted advisory desk in Jamnagar serving clients pan-India for <strong>Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, and <strong>Fixed Deposits</strong>—structured around your family's goals.</p>
           <ul class="hero-promises">
             <li><span class="p-dot">&#10003;</span> Honest guidance, zero spam</li>
@@ -2656,8 +2873,8 @@
           </div>
         </div>
 
-        <div class="hero-visual" style="grid-template-columns:1fr;gap:14px;">
-          <div class="hero-img-card" style="padding:22px;">
+        <div class="hero-visual wb-3d-stage" style="grid-template-columns:1fr;gap:14px;">
+          <div class="hero-img-card wb-3d-card" style="padding:22px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
               <span data-i18n="fw_title" style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Family Wealth Framework</span>
               <span style="font-size:12px;color:#a1a1aa;">ARN-334325</span>
@@ -2706,25 +2923,25 @@
       </div>
 
       <!-- REAL TRUST METRICS STRIP -->
-      <div class="trust-strip reveal" aria-label="Advisory Track Record">
-        <div class="trust-stat">
-          <div class="trust-val">5+ Years</div>
-          <div class="trust-lbl" data-i18n="tr_1_l">Advisory &amp; Distribution Experience</div>
+      <div class="trust-strip reveal wb-3d-stage" aria-label="Advisory Track Record">
+        <div class="trust-stat wb-3d-card">
+          <div class="trust-val wb-z2"><span class="wb-count" data-target="5" data-suffix="+ Years">5+ Years</span></div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_1_l">Advisory &amp; Distribution Experience</div>
           <div class="trust-sub" data-i18n="tr_1_s">Consistent guidance across market cycles</div>
         </div>
-        <div class="trust-stat">
-          <div class="trust-val">250+ Clients</div>
-          <div class="trust-lbl" data-i18n="tr_2_l">Families &amp; Professionals Served</div>
+        <div class="trust-stat wb-3d-card">
+          <div class="trust-val wb-z2"><span class="wb-count" data-target="250" data-suffix="+ Clients">250+ Clients</span></div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_2_l">Families &amp; Professionals Served</div>
           <div class="trust-sub" data-i18n="tr_2_s">Goal-mapped SIPs, Insurance &amp; FDs</div>
         </div>
-        <div class="trust-stat">
-          <div class="trust-val">Pan-India</div>
-          <div class="trust-lbl" data-i18n="tr_3_l">100% Paperless Digital Onboarding</div>
+        <div class="trust-stat wb-3d-card">
+          <div class="trust-val wb-z2">Pan-India</div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_3_l">100% Paperless Digital Onboarding</div>
           <div class="trust-sub" data-i18n="tr_3_s">Jamnagar desk serving clients nationwide</div>
         </div>
-        <div class="trust-stat">
-          <div class="trust-val">50+ Partners</div>
-          <div class="trust-lbl" data-i18n="tr_4_l">AMCs &amp; All Leading Insurers</div>
+        <div class="trust-stat wb-3d-card">
+          <div class="trust-val wb-z2"><span class="wb-count" data-target="50" data-suffix="+ Partners">50+ Partners</span></div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_4_l">AMCs &amp; All Leading Insurers</div>
           <div class="trust-sub" data-i18n="tr_4_s">MF, SIP, Life, Health, Motor &amp; FDs</div>
         </div>
       </div>
@@ -2732,49 +2949,70 @@
       <!-- 4 FINANCIAL PRODUCTS SHOWCASE -->
       <div class="section-head" style="margin-top:8px;">
         <div>
+          <span class="wb-stage-pill"><span class="wb-stage-dot"></span> Interactive 3D Product Showcase</span>
           <h2 data-i18n="prod_head">Product Offerings</h2>
           <p data-i18n="prod_sub">Click any product to explore full details, or start a consultation directly below.</p>
         </div>
         <button class="btn btn-outline" data-i18n="prod_cb" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
       </div>
 
-      <div class="services-grid reveal">
-        <article class="service-card">
-          <div class="service-icon">MF</div>
-          <h3 data-i18n="sc_mf_t">Mutual Funds</h3>
-          <p data-i18n="sc_mf_d">Grow wealth for 5+ year goals &amp; save tax under Section 80C (ELSS) across 50+ AMCs.</p>
-          <div class="best-for"><strong>Best for:</strong> Child education, home goal &amp; tax saving</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div class="services-grid reveal wb-3d-stage">
+        <article class="service-card wb-3d-card">
+          <div class="wb-prod-stage">
+            <div class="wb-prod-object wb-obj-mf">
+              <div class="wb-prod-bars"><span></span><span></span><span></span></div>
+            </div>
+            <span class="wb-prod-chip">50+ AMCs &bull; ELSS</span>
+          </div>
+          <h3 class="wb-z2" data-i18n="sc_mf_t">Mutual Funds</h3>
+          <p class="wb-z1" data-i18n="sc_mf_d">Grow wealth for 5+ year goals &amp; save tax under Section 80C (ELSS) across 50+ AMCs.</p>
+          <div class="best-for wb-z1"><strong>Best for:</strong> Child education, home goal &amp; tax saving</div>
+          <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#mutual-funds" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_inquire" style="flex:1;" onclick="scrollToLead('Mutual Funds')">Inquire</button>
           </div>
         </article>
-        <article class="service-card">
-          <div class="service-icon">SIP</div>
-          <h3 data-i18n="sc_sip_t">SIP &amp; SWP</h3>
-          <p data-i18n="sc_sip_d">Invest automatically from &#8377;500/month—or draw steady monthly income in retirement.</p>
-          <div class="best-for"><strong>Best for:</strong> Salaried professionals &amp; retirees</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <article class="service-card wb-3d-card">
+          <div class="wb-prod-stage">
+            <div class="wb-prod-object wb-obj-sip">
+              <span style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">&#8377;500+</span>
+            </div>
+            <span class="wb-prod-chip">Auto-SIP &bull; SWP</span>
+          </div>
+          <h3 class="wb-z2" data-i18n="sc_sip_t">SIP &amp; SWP</h3>
+          <p class="wb-z1" data-i18n="sc_sip_d">Invest automatically from &#8377;500/month—or draw steady monthly income in retirement.</p>
+          <div class="best-for wb-z1"><strong>Best for:</strong> Salaried professionals &amp; retirees</div>
+          <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#mutual-funds" class="service-cta" data-i18n="btn_calc" style="text-decoration:none;flex:1;">Calculator</a>
             <button class="service-cta" data-i18n="btn_start_sip" style="flex:1;" onclick="scrollToLead('SIP')">Start SIP</button>
           </div>
         </article>
-        <article class="service-card">
-          <div class="service-icon">IN</div>
-          <h3 data-i18n="sc_in_t">Insurance</h3>
-          <p data-i18n="sc_in_d">Term Life, Family Health &amp; Motor cover across leading insurers—with personal claim support.</p>
-          <div class="best-for"><strong>Best for:</strong> Families, parents &amp; car/bike owners</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <article class="service-card wb-3d-card">
+          <div class="wb-prod-stage">
+            <div class="wb-prod-object wb-obj-in">
+              <span style="font-size:17px;font-weight:800;letter-spacing:-0.01em;">SHIELD</span>
+            </div>
+            <span class="wb-prod-chip">Life &bull; Health &bull; Motor</span>
+          </div>
+          <h3 class="wb-z2" data-i18n="sc_in_t">Insurance</h3>
+          <p class="wb-z1" data-i18n="sc_in_d">Term Life, Family Health &amp; Motor cover across leading insurers—with personal claim support.</p>
+          <div class="best-for wb-z1"><strong>Best for:</strong> Families, parents &amp; car/bike owners</div>
+          <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#insurance" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_quote" style="flex:1;" onclick="scrollToLead('Insurance')">Get Quote</button>
           </div>
         </article>
-        <article class="service-card">
-          <div class="service-icon">FD</div>
-          <h3 data-i18n="sc_fd_t">Fixed Deposits</h3>
-          <p data-i18n="sc_fd_d">Predictable Bank &amp; Corporate FDs with monthly, quarterly, or maturity interest payouts.</p>
-          <div class="best-for"><strong>Best for:</strong> Emergency buffers &amp; senior citizens</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <article class="service-card wb-3d-card">
+          <div class="wb-prod-stage">
+            <div class="wb-prod-object wb-obj-fd">
+              <span style="font-size:17px;font-weight:800;letter-spacing:-0.01em;">FD %</span>
+            </div>
+            <span class="wb-prod-chip">Bank &amp; Corp FDs</span>
+          </div>
+          <h3 class="wb-z2" data-i18n="sc_fd_t">Fixed Deposits</h3>
+          <p class="wb-z1" data-i18n="sc_fd_d">Predictable Bank &amp; Corporate FDs with monthly, quarterly, or maturity interest payouts.</p>
+          <div class="best-for wb-z1"><strong>Best for:</strong> Emergency buffers &amp; senior citizens</div>
+          <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#fixed-deposits" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_rates" style="flex:1;" onclick="scrollToLead('Fixed Deposits')">Check Rates</button>
           </div>
@@ -3467,7 +3705,7 @@
         btn_refresh: "↻ Refresh Prices", btn_refreshing: "⟳ Refreshing...", btn_updated: "✓ Updated!",
         theme_to_light: "☀ Light", theme_to_dark: "☾ Liquid Dark",
         hero_kicker: "Bhavya Jayesh Ghunchala · AMFI Registered MFD (ARN-334325)",
-        hero_h1: 'Steady wealth, <span class="serif-accent">protected</span> for every stage of family life.',
+        hero_h1: 'Steady wealth, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">protected</span><span class="serif-accent wb-word">compounded</span><span class="serif-accent wb-word">tax-smart</span><span class="serif-accent wb-word">goal-mapped</span></span> for every stage of family life.',
         hero_lead: "One trusted advisory desk in Jamnagar for <strong>Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, <strong>Fixed Deposits</strong>—structured around your family's goals.",
         hero_cta1: "Book family consultation", hero_cta2: "Explore MF & SIP Calculator",
         fw_title: "3-Pillar Family Wealth Framework", fw_1_k: "1. Grow", fw_1_v: "MF, SIP & SWP", fw_2_k: "2. Protect", fw_2_v: "Life, Health & Motor", fw_3_k: "3. Stabilize", fw_3_v: "FDs & Debt",
@@ -3943,6 +4181,76 @@
     if ((location.hash || "") === "#insurance") {
       initForgeBanners();
     }
+
+    // Webild-Inspired Kinetic Word Swap, 3D Tilt & Rolling Number Flow
+    (function initWebildEffects() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 1. Hero blur-reveal word rotator (re-queries dynamically so i18n switches stay animated)
+      if (!reduced) {
+        let idx = 0;
+        setInterval(() => {
+          const words = document.querySelectorAll(".wb-word");
+          if (words.length < 2) return;
+          const prev = words[idx % words.length];
+          idx = (idx + 1) % words.length;
+          const next = words[idx];
+          prev.classList.remove("is-active");
+          prev.classList.add("is-exit");
+          next.classList.remove("is-exit");
+          next.classList.add("is-active");
+          setTimeout(() => prev.classList.remove("is-exit"), 700);
+        }, 2400);
+      }
+
+      // 2. 3D cursor tilt + specular spotlight on .wb-3d-card
+      if (!reduced) {
+        document.querySelectorAll(".wb-3d-card").forEach(card => {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const px = (x / rect.width) - 0.5;
+            const py = (y / rect.height) - 0.5;
+            const rx = (-py * 9).toFixed(2);
+            const ry = (px * 11).toFixed(2);
+            card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+            card.style.setProperty("--my", `${y.toFixed(1)}px`);
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      // 3. Rolling / counting number flow for trust strip
+      const counters = document.querySelectorAll(".wb-count");
+      if (counters.length && !reduced && "IntersectionObserver" in window) {
+        const countObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.dataset.target || "0", 10);
+            const suffix = el.dataset.suffix || "";
+            el.textContent = "0" + suffix;
+            setTimeout(() => {
+              const start = performance.now();
+              const dur = 1600;
+              function step(now) {
+                const t = Math.min(1, (now - start) / dur);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(target * eased) + suffix;
+                if (t < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            }, 550);
+            countObs.unobserve(el);
+          });
+        }, { threshold: 0.25 });
+        counters.forEach(c => countObs.observe(c));
+      }
+    })();
 
     // Lead Capture Config (Web3Forms linked to bhavya_ghunchala@yahoo.in)
     const LEAD_CONFIG = {
