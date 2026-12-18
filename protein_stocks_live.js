@@ -1,10 +1,10 @@
 window.LIVE_STOCK_PRICES = {
-    "updatedAt": "2026-12-18 15:44:20 +05:30",
+    "updatedAt": "2026-12-18 16:28:08 +05:30",
     "prices": {
         "PARAGMILK": {
-            "cmp": "₹392",
-            "mcap": "₹5,283 Cr",
-            "pe": "40.3",
+            "cmp": "₹393",
+            "mcap": "₹5,289 Cr",
+            "pe": "40.4",
             "highLow": "₹398 / ₹178"
         },
         "ZYDUSWELL": {
