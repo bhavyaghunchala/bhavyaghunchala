@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhavya Jayesh Ghunchala (ARN-334325) — Mutual Funds, SIP, Insurance &amp; Fixed Deposits</title>
-  <meta name="description" content="AMFI Registered Mutual Fund Distributor (ARN-334325) with 5+ years of experience and 250+ clients served pan-India. Mutual Funds (SIP & SWP), Life, Health & Motor Insurance, Fixed Deposits, and Loan Documentation Guidance." />
+  <title>Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor (ARN-334325)</title>
+  <meta name="description" content="Bhavya Jayesh Ghunchala, AMFI-Registered Mutual Fund Distributor (ARN-334325). Regular Plan Mutual Funds (SIP &amp; SWP), Life, Health &amp; Motor Insurance, and Fixed Deposits — pan-India digital execution support." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Bhavya Jayesh Ghunchala (ARN-334325) — Family Wealth, SIP & Insurance Desk" />
-  <meta property="og:description" content="5+ Years Experience · 250+ Clients Served · Pan-India Paperless Desk. Book a free 15-min Portfolio & Insurance Gap Audit." />
+  <meta property="og:title" content="Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor (ARN-334325)" />
+  <meta property="og:description" content="AMFI-Registered Mutual Fund Distributor (ARN-334325). Regular Plans for Mutual Funds (SIP &amp; SWP), Insurance &amp; Fixed Deposits. Mutual Fund investments are subject to market risks." />
   <meta property="og:image" content="https://bhavyaghunchala.github.io/bhavyaghunchala/assets/mf_wealth.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2802,6 +2802,27 @@
       .wb-word { transition: none !important; filter: none !important; transform: none !important; }
       .wb-3d-card, .wb-prod-stage, .wb-prod-object { transition: none !important; transform: none !important; }
     }
+    /* Commission Disclosure Table (Disclosures Tab) */
+    .comm-panel { margin-top: 22px; }
+    .comm-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 14px 0; }
+    .comm-mode-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .comm-tab-btn { border: 1px solid var(--line); background: transparent; color: var(--ink-2); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .15s ease; }
+    .comm-tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .comm-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1; justify-content: flex-end; min-width: 240px; }
+    .comm-input, .comm-select { background: var(--bg-soft); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; font-size: 12.5px; font-family: inherit; outline: none; }
+    .comm-input { min-width: 200px; flex: 1; max-width: 300px; }
+    .comm-select { max-width: 250px; }
+    .comm-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; max-height: 520px; overflow-y: auto; }
+    .comm-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .comm-table thead th { position: sticky; top: 0; background: var(--bg-soft); color: var(--ink); text-align: left; padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--line); z-index: 1; white-space: nowrap; }
+    .comm-table tbody td { padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+    .comm-table tbody tr:last-child td { border-bottom: none; }
+    .comm-table tbody tr.comm-amc-row { cursor: pointer; transition: background .12s ease; }
+    .comm-table tbody tr.comm-amc-row:hover { background: var(--bg-soft); }
+    .comm-rate { text-align: right; font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .comm-meta { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+    .comm-more-btn { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .comm-more-btn:hover { background: var(--bg-soft); }
   </style>
 </head>
 <body>
@@ -2813,7 +2834,7 @@
         <span class="brand-mark">BJG</span>
         <span style="display:flex;flex-direction:column;line-height:1.15;">
           <span class="brand-name-gold">BHAVYA J. GHUNCHALA</span>
-          <span class="brand-sub-gold">AMFI REG. MFD &bull; ARN-334325</span>
+          <span class="brand-sub-gold">AMFI-Registered Mutual Fund Distributor &bull; ARN-334325</span>
         </span>
       </a>
 
@@ -2859,16 +2880,16 @@
     <section id="page-overview" class="page">
       <div class="hero">
         <div>
-          <p data-i18n="hero_kicker" style="margin:0 0 12px;font-size:13px;font-weight:600;color:#a1a1aa;">Bhavya Jayesh Ghunchala &middot; AMFI Registered MFD (ARN-334325)</p>
-          <h1 data-i18n-html="hero_h1" style="max-width:17ch;">Steady wealth, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">protected</span><span class="serif-accent wb-word">compounded</span><span class="serif-accent wb-word">tax-smart</span><span class="serif-accent wb-word">goal-mapped</span></span> for every stage of family life.</h1>
-          <p data-i18n-html="hero_lead" style="max-width:54ch;">One trusted advisory desk in Jamnagar serving clients pan-India for <strong>Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, and <strong>Fixed Deposits</strong>—structured around your family's goals.</p>
+          <p data-i18n="hero_kicker" style="margin:0 0 12px;font-size:13px;font-weight:600;color:#a1a1aa;">Bhavya Jayesh Ghunchala &middot; AMFI-Registered Mutual Fund Distributor (ARN-334325)</p>
+          <h1 data-i18n-html="hero_h1" style="max-width:17ch;">Long-term investing, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">disciplined</span><span class="serif-accent wb-word">systematic</span><span class="serif-accent wb-word">transparent</span><span class="serif-accent wb-word">goal-aligned</span></span> for every stage of family life.</h1>
+          <p data-i18n-html="hero_lead" style="max-width:54ch;"><strong>AMFI-Registered Mutual Fund Distributor (ARN-334325)</strong> in Jamnagar serving clients pan-India with execution support for <strong>Regular Plan Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, and <strong>Fixed Deposits</strong>.</p>
           <ul class="hero-promises">
-            <li><span class="p-dot">&#10003;</span> Honest guidance, zero spam</li>
-            <li><span class="p-dot">&#10003;</span> We handle the paperwork</li>
-            <li><span class="p-dot">&#10003;</span> We step in when you claim</li>
+            <li><span class="p-dot">&#10003;</span> Regular Plans &bull; Transparent trail disclosure</li>
+            <li><span class="p-dot">&#10003;</span> Paperless KYC &amp; mandate assistance</li>
+            <li><span class="p-dot">&#10003;</span> Ongoing servicing &amp; documentation support</li>
           </ul>
           <div class="hero-btns">
-            <button class="btn btn-white" data-i18n="hero_cta1" onclick="scrollToLead('Mutual Funds')">Book a free 15-min call</button>
+            <button class="btn btn-white" data-i18n="hero_cta1" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
             <a href="#mutual-funds" class="btn btn-ghost" data-i18n="hero_cta2">Explore MF &amp; SIP Calculator</a>
           </div>
         </div>
@@ -2876,12 +2897,12 @@
         <div class="hero-visual wb-3d-stage" style="grid-template-columns:1fr;gap:14px;">
           <div class="hero-img-card wb-3d-card" style="padding:22px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <span data-i18n="fw_title" style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Family Wealth Framework</span>
+              <span data-i18n="fw_title" style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Distribution Framework</span>
               <span style="font-size:12px;color:#a1a1aa;">ARN-334325</span>
             </div>
             <div class="framework-grid">
               <a href="#mutual-funds" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div data-i18n="fw_1_k" style="font-size:11px;color:#a1a1aa;">1. Grow</div>
+                <div data-i18n="fw_1_k" style="font-size:11px;color:#a1a1aa;">1. Invest</div>
                 <div data-i18n="fw_1_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">MF, SIP &amp; SWP</div>
               </a>
               <a href="#insurance" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
@@ -2889,22 +2910,22 @@
                 <div data-i18n="fw_2_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">Life, Health &amp; Motor</div>
               </a>
               <a href="#fixed-deposits" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div data-i18n="fw_3_k" style="font-size:11px;color:#a1a1aa;">3. Stabilize</div>
+                <div data-i18n="fw_3_k" style="font-size:11px;color:#a1a1aa;">3. Deposits</div>
                 <div data-i18n="fw_3_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">FDs &amp; Debt</div>
               </a>
             </div>
             <div class="quick-call-box">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:12px;font-weight:700;color:#fff;">Talk 1-on-1 &mdash; Free 15-Min Call</span>
-                <span style="font-size:11px;color:#4ade80;">Zero Cost &bull; Zero Spam</span>
+                <span style="font-size:12px;font-weight:700;color:#fff;">Request a Callback</span>
+                <span style="font-size:11px;color:#4ade80;">Distribution Support &bull; Zero Spam</span>
               </div>
               <div class="quick-call-row">
-                <select id="heroCallTopic" class="quick-call-select" aria-label="Consultation Topic">
-                  <option value="Start Monthly SIP / Wealth Creation">Mutual Funds &amp; SIP</option>
-                  <option value="Term Life & Family Health Cover">Health &amp; Term Insurance</option>
+                <select id="heroCallTopic" class="quick-call-select" aria-label="Enquiry Topic">
+                  <option value="Mutual Funds & SIP (Regular Plans)">Mutual Funds &amp; SIP</option>
+                  <option value="SWP Execution Support">SWP Information</option>
+                  <option value="Term Life & Family Health Insurance">Health &amp; Term Insurance</option>
                   <option value="Motor / Car & Two-Wheeler Insurance">Motor Insurance</option>
                   <option value="Fixed Deposits (Bank / Corporate)">Fixed Deposits</option>
-                  <option value="Free Portfolio & Insurance Gap Audit">Full Portfolio Audit</option>
                 </select>
                 <select id="heroCallSlot" class="quick-call-select" aria-label="Preferred Time Slot">
                   <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
@@ -2912,7 +2933,7 @@
                   <option value="Evening (5 PM - 8 PM)">Evening (5 PM - 8 PM)</option>
                 </select>
               </div>
-              <button type="button" class="btn btn-white" style="width:100%;padding:9px 14px;font-size:13px;" onclick="bookHeroCall()">Book Free Call Now &rarr;</button>
+              <button type="button" class="btn btn-white" style="width:100%;padding:9px 14px;font-size:13px;" onclick="bookHeroCall()">Request Callback &rarr;</button>
             </div>
             <div style="font-size:12px;color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;margin-top:12px;">
               <span>+91 9227 10 30 10</span>
@@ -2922,27 +2943,27 @@
         </div>
       </div>
 
-      <!-- REAL TRUST METRICS STRIP -->
-      <div class="trust-strip reveal wb-3d-stage" aria-label="Advisory Track Record">
+      <!-- COMPLIANCE & SERVICE HIGHLIGHTS STRIP -->
+      <div class="trust-strip reveal wb-3d-stage" aria-label="Registration and Service Highlights">
         <div class="trust-stat wb-3d-card">
-          <div class="trust-val wb-z2"><span class="wb-count" data-target="5" data-suffix="+ Years">5+ Years</span></div>
-          <div class="trust-lbl wb-z1" data-i18n="tr_1_l">Advisory &amp; Distribution Experience</div>
-          <div class="trust-sub" data-i18n="tr_1_s">Consistent guidance across market cycles</div>
+          <div class="trust-val wb-z2">ARN-334325</div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_1_l">AMFI-Registered Distributor</div>
+          <div class="trust-sub" data-i18n="tr_1_s">KYD compliant &amp; NISM certified</div>
         </div>
         <div class="trust-stat wb-3d-card">
-          <div class="trust-val wb-z2"><span class="wb-count" data-target="250" data-suffix="+ Clients">250+ Clients</span></div>
-          <div class="trust-lbl wb-z1" data-i18n="tr_2_l">Families &amp; Professionals Served</div>
-          <div class="trust-sub" data-i18n="tr_2_s">Goal-mapped SIPs, Insurance &amp; FDs</div>
+          <div class="trust-val wb-z2">Regular Plans</div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_2_l">Full Trail Commission Model</div>
+          <div class="trust-sub" data-i18n="tr_2_s">Disclosed in line with AMFI norms</div>
         </div>
         <div class="trust-stat wb-3d-card">
           <div class="trust-val wb-z2">Pan-India</div>
-          <div class="trust-lbl wb-z1" data-i18n="tr_3_l">100% Paperless Digital Onboarding</div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_3_l">Paperless Digital Onboarding</div>
           <div class="trust-sub" data-i18n="tr_3_s">Jamnagar desk serving clients nationwide</div>
         </div>
         <div class="trust-stat wb-3d-card">
-          <div class="trust-val wb-z2"><span class="wb-count" data-target="50" data-suffix="+ Partners">50+ Partners</span></div>
-          <div class="trust-lbl wb-z1" data-i18n="tr_4_l">AMCs &amp; All Leading Insurers</div>
-          <div class="trust-sub" data-i18n="tr_4_s">MF, SIP, Life, Health, Motor &amp; FDs</div>
+          <div class="trust-val wb-z2"><span class="wb-count" data-target="3" data-suffix=" Pillars">3 Pillars</span></div>
+          <div class="trust-lbl wb-z1" data-i18n="tr_4_l">Core Product Categories</div>
+          <div class="trust-sub" data-i18n="tr_4_s">Mutual Funds, Insurance &amp; FDs</div>
         </div>
       </div>
 
@@ -2951,7 +2972,7 @@
         <div>
           <span class="wb-stage-pill"><span class="wb-stage-dot"></span> Interactive 3D Product Showcase</span>
           <h2 data-i18n="prod_head">Product Offerings</h2>
-          <p data-i18n="prod_sub">Click any product to explore full details, or start a consultation directly below.</p>
+          <p data-i18n="prod_sub">Click any product to explore details, or request a callback directly below.</p>
         </div>
         <button class="btn btn-outline" data-i18n="prod_cb" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
       </div>
@@ -2962,11 +2983,11 @@
             <div class="wb-prod-object wb-obj-mf">
               <div class="wb-prod-bars"><span></span><span></span><span></span></div>
             </div>
-            <span class="wb-prod-chip">50+ AMCs &bull; ELSS</span>
+            <span class="wb-prod-chip">Regular Plans &bull; ELSS</span>
           </div>
           <h3 class="wb-z2" data-i18n="sc_mf_t">Mutual Funds</h3>
-          <p class="wb-z1" data-i18n="sc_mf_d">Grow wealth for 5+ year goals &amp; save tax under Section 80C (ELSS) across 50+ AMCs.</p>
-          <div class="best-for wb-z1"><strong>Best for:</strong> Child education, home goal &amp; tax saving</div>
+          <p class="wb-z1" data-i18n="sc_mf_d">Regular Plan Equity, Hybrid &amp; Debt funds across AMCs; ELSS eligible u/s 80C (Old Tax Regime only).</p>
+          <div class="best-for wb-z1"><strong>Common use:</strong> Long-term investing &amp; liquidity needs</div>
           <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#mutual-funds" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_inquire" style="flex:1;" onclick="scrollToLead('Mutual Funds')">Inquire</button>
@@ -2980,8 +3001,8 @@
             <span class="wb-prod-chip">Auto-SIP &bull; SWP</span>
           </div>
           <h3 class="wb-z2" data-i18n="sc_sip_t">SIP &amp; SWP</h3>
-          <p class="wb-z1" data-i18n="sc_sip_d">Invest automatically from &#8377;500/month—or draw steady monthly income in retirement.</p>
-          <div class="best-for wb-z1"><strong>Best for:</strong> Salaried professionals &amp; retirees</div>
+          <p class="wb-z1" data-i18n="sc_sip_d">Set up systematic monthly investments (subject to scheme minimums) or periodic SWP withdrawals.</p>
+          <div class="best-for wb-z1"><strong>Common use:</strong> Disciplined periodic investing &amp; withdrawals</div>
           <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#mutual-funds" class="service-cta" data-i18n="btn_calc" style="text-decoration:none;flex:1;">Calculator</a>
             <button class="service-cta" data-i18n="btn_start_sip" style="flex:1;" onclick="scrollToLead('SIP')">Start SIP</button>
@@ -2995,8 +3016,8 @@
             <span class="wb-prod-chip">Life &bull; Health &bull; Motor</span>
           </div>
           <h3 class="wb-z2" data-i18n="sc_in_t">Insurance</h3>
-          <p class="wb-z1" data-i18n="sc_in_d">Term Life, Family Health &amp; Motor cover across leading insurers—with personal claim support.</p>
-          <div class="best-for wb-z1"><strong>Best for:</strong> Families, parents &amp; car/bike owners</div>
+          <p class="wb-z1" data-i18n="sc_in_d">Term Life, Health &amp; Motor policies, subject to respective insurer underwriting and terms.</p>
+          <div class="best-for wb-z1"><strong>Common use:</strong> Protection cover &amp; renewal support</div>
           <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#insurance" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_quote" style="flex:1;" onclick="scrollToLead('Insurance')">Get Quote</button>
@@ -3010,8 +3031,8 @@
             <span class="wb-prod-chip">Bank &amp; Corp FDs</span>
           </div>
           <h3 class="wb-z2" data-i18n="sc_fd_t">Fixed Deposits</h3>
-          <p class="wb-z1" data-i18n="sc_fd_d">Predictable Bank &amp; Corporate FDs with monthly, quarterly, or maturity interest payouts.</p>
-          <div class="best-for wb-z1"><strong>Best for:</strong> Emergency buffers &amp; senior citizens</div>
+          <p class="wb-z1" data-i18n="sc_fd_d">Bank &amp; Corporate FDs with cumulative or periodic payouts; subject to issuer terms and credit risk.</p>
+          <div class="best-for wb-z1"><strong>Common use:</strong> Fixed-tenure deposits &amp; emergency buffers</div>
           <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#fixed-deposits" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
             <button class="service-cta" data-i18n="btn_rates" style="flex:1;" onclick="scrollToLead('Fixed Deposits')">Check Rates</button>
@@ -3019,155 +3040,92 @@
         </article>
       </div>
 
-      <!-- MEET YOUR ADVISOR -->
-      <div class="advisor-card reveal" aria-label="Meet Your Advisor">
+      <!-- ABOUT THE DISTRIBUTOR -->
+      <div class="advisor-card reveal" aria-label="About the Mutual Fund Distributor">
         <div class="advisor-photo-wrap">
-          <video id="advisorVideo" class="advisor-video" src="assets/bhavya-advisor.mp4" poster="assets/bhavya-advisor.jpg" muted playsinline preload="auto" aria-label="Bhavya Jayesh Ghunchala — AMFI Registered Mutual Fund Distributor (ARN-334325)"></video>
+          <video id="advisorVideo" class="advisor-video" src="assets/bhavya-advisor.mp4" poster="assets/bhavya-advisor.jpg" muted playsinline preload="auto" aria-label="Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor (ARN-334325)"></video>
           <div class="advisor-photo-badge">ARN-334325 &bull; Jamnagar &amp; Pan-India</div>
         </div>
         <div>
-          <div class="product-tag">Meet Your Advisor</div>
+          <div class="product-tag">AMFI-Registered Mutual Fund Distributor</div>
           <h2 style="margin:6px 0 8px;font-size:24px;letter-spacing:-0.02em;">Bhavya Jayesh Ghunchala</h2>
           <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--ink-2);">
-            AMFI Registered Mutual Fund Distributor (<strong>ARN-334325</strong>) &amp; Insurance Advisor with <strong>5+ years</strong> of hands-on experience guiding <strong>250+ families and professionals</strong> across India.
+            <strong>AMFI-Registered Mutual Fund Distributor (ARN-334325)</strong> facilitating Regular Plan Mutual Fund transactions (SIP &amp; SWP), alongside Insurance and Fixed Deposit distribution support across India.
           </p>
           <p style="margin:0;font-size:13px;line-height:1.6;color:var(--muted);">
-            Whether you are starting your first &#8377;2,000/month SIP, reviewing existing policies for hidden gaps, or planning tax-efficient retirement income (SWP), you speak directly with me—from onboarding to claim-time support.
+            Note: We are distributors (not SEBI-Registered Investment Advisers or Research Analysts). Any scheme information shared is strictly incidental to distribution and transaction execution. Direct Plans with lower expense ratios are also offered directly by AMCs without distributor commission.
           </p>
           <div class="advisor-badges">
-            <span class="advisor-badge">&#10003; Direct 1-on-1 Guidance</span>
-            <span class="advisor-badge">&#10003; 100% Paperless Pan-India</span>
-            <span class="advisor-badge">&#10003; Claim-Time Assistance</span>
+            <span class="advisor-badge">&#10003; AMFI-Registered (ARN-334325)</span>
+            <span class="advisor-badge">&#10003; Paperless Digital Execution</span>
+            <span class="advisor-badge">&#10003; Servicing &amp; KYC Support</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <button type="button" class="btn" onclick="openAuditModal('Free Portfolio & Insurance Gap Audit')">Book Free 15-Min Call &rarr;</button>
-            <a class="btn btn-outline" href="https://wa.me/919227103010?text=Hello%20Bhavya%20Jayesh%20Ghunchala%20(ARN-334325)%2C%20I%20would%20like%20to%20discuss%20my%20family%20financial%20plan." target="_blank" rel="noopener">Message on WhatsApp</a>
+            <button type="button" class="btn" onclick="openAuditModal('Mutual Funds & SIP (Regular Plans)')">Request a Callback &rarr;</button>
+            <a class="btn btn-outline" href="https://wa.me/919227103010?text=Hello%20Bhavya%20Jayesh%20Ghunchala%20(ARN-334325)%2C%20I%20have%20an%20enquiry%20regarding%20Mutual%20Funds%20%2F%20Insurance%20%2F%20FD." target="_blank" rel="noopener">Message on WhatsApp</a>
           </div>
         </div>
-      </div>
-
-      <!-- CLIENT TESTIMONIALS -->
-      <div class="section-head reveal" style="margin-top:8px;">
-        <div>
-          <h2>What Clients Say (250+ Served)</h2>
-          <p>Real feedback from families and investors guided across Mutual Funds, SIPs, Insurance, Fixed Deposits &amp; Loans.</p>
-        </div>
-        <button type="button" class="btn btn-outline" id="toggleReviewsBtn" onclick="toggleAllReviews()">View All 12 Reviews</button>
-      </div>
-
-      <div class="testimonial-grid" id="testimonialGrid">
-        <article class="testimonial-card">
-          <p class="testimonial-quote">&ldquo;Bhavya has provided clear and helpful guidance regarding mutual fund investments. He explains different investment options, associated risks and benefits in a simple manner. I appreciate his professional approach.&rdquo;</p>
-          <div class="testimonial-author"><strong>A.P.</strong><span>Jamnagar &bull; Mutual Funds</span></div>
-        </article>
-        <article class="testimonial-card">
-          <p class="testimonial-quote">&ldquo;Bhavya helped me understand the importance of systematic investment planning through SIPs. His guidance has made it easier for me to understand long-term financial planning and disciplined investing.&rdquo;</p>
-          <div class="testimonial-author"><strong>Raj K.</strong><span>Jamnagar &bull; SIP Planning</span></div>
-        </article>
-        <article class="testimonial-card">
-          <p class="testimonial-quote">&ldquo;Bhavya explained different life insurance options and helped me understand the importance of financial protection for my family. I appreciate his patient approach and transparent communication.&rdquo;</p>
-          <div class="testimonial-author"><strong>Manoj S.</strong><span>Jamnagar &bull; Life Insurance</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;I received helpful guidance regarding health insurance coverage, policy features and important terms and conditions. Bhavya made it easier for me to understand the available options.&rdquo;</p>
-          <div class="testimonial-author"><strong>Nirav P.</strong><span>Jamnagar &bull; Health Insurance</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;Bhavya explained fixed deposit options, interest rates, tenure and other important details clearly. His professional approach helped me understand the available savings options.&rdquo;</p>
-          <div class="testimonial-author"><strong>Jaydeep S.</strong><span>Jamnagar &bull; Fixed Deposits</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;As a first-time investor, I had many questions about mutual funds and SIPs. Bhavya explained the basics patiently and helped me understand investment risks before making decisions.&rdquo;</p>
-          <div class="testimonial-author"><strong>Diya K.</strong><span>Jamnagar &bull; First-Time SIP</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;Bhavya takes time to understand financial goals before discussing investment options. His guidance on financial planning and different financial products has been informative and useful.&rdquo;</p>
-          <div class="testimonial-author"><strong>Vishal R.</strong><span>Jamnagar &bull; Financial Planning</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;Bhavya provided useful information about available loan options, eligibility requirements and documentation. His support made the overall process easier to understand.&rdquo;</p>
-          <div class="testimonial-author"><strong>Himanshu P.</strong><span>Jamnagar &bull; Loan Guidance</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;Bhavya provides information about both investment and insurance products. I appreciate that he explains the differences between wealth creation and financial protection in a simple way.&rdquo;</p>
-          <div class="testimonial-author"><strong>Priya M.</strong><span>Jamnagar &bull; Wealth &amp; Protection</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;Good customer service and timely communication. Bhavya is approachable, answers queries patiently and provides helpful information whenever I need assistance.&rdquo;</p>
-          <div class="testimonial-author"><strong>Neha R.</strong><span>Jamnagar &bull; Client Support</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;Bhavya helped me understand how mutual funds, SIPs and insurance can play different roles in financial planning. His guidance has helped me become more aware of my financial goals.&rdquo;</p>
-          <div class="testimonial-author"><strong>Sneha B.</strong><span>Jamnagar &bull; Goal Awareness</span></div>
-        </article>
-        <article class="testimonial-card extra-review">
-          <p class="testimonial-quote">&ldquo;My experience with Bhavya has been professional and informative. Whether discussing mutual funds, SIPs, insurance, fixed deposits or loans, he explains the available options with patience and clarity.&rdquo;</p>
-          <div class="testimonial-author"><strong>Keya P.</strong><span>Jamnagar &bull; All-Round Advisory</span></div>
-        </article>
-      </div>
-      <div style="margin-bottom:32px;font-size:11px;color:var(--muted);">
-        *Client feedback reflects individual advisory and service experiences and does not imply assured or guaranteed investment returns.
       </div>
 
       <!-- OBJECTION-BUSTING FAQ ACCORDION -->
       <div class="section-head" style="margin-top:8px;">
         <div>
-          <h2>Common Questions Answered Honestly</h2>
-          <p>Everything you should know before booking your free 15-minute family consultation.</p>
+          <h2>Frequently Asked Questions</h2>
+          <p>Key disclosures and answers about how our Mutual Fund distribution desk operates.</p>
         </div>
       </div>
 
       <div class="faq-list reveal">
         <details class="faq-item">
-          <summary>Do I have to pay any consultation fee for the 15-minute audit?</summary>
-          <p>No. Your 15-minute portfolio, SIP, and insurance gap review is completely free with zero obligation. For Mutual Funds, we distribute Regular Plans disclosed transparently under AMFI guidelines (trail commissions are paid by the AMC out of the scheme's TER).</p>
+          <summary>Are you a SEBI-Registered Investment Adviser (RIA) or a Mutual Fund Distributor (MFD)?</summary>
+          <p>Bhavya Jayesh Ghunchala is an <strong>AMFI-Registered Mutual Fund Distributor (ARN-334325)</strong>—not a SEBI-Registered Investment Adviser or Research Analyst. We do not charge advisory fees; we distribute <strong>Regular Plans</strong> of mutual funds and provide execution and servicing support.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are you compensated for Mutual Fund distribution?</summary>
+          <p>We earn trail commissions solely from Asset Management Companies (AMCs) out of the scheme's Total Expense Ratio (TER) on Regular Plans, under SEBI's full-trail model. Investors who prefer zero distributor commission may invest in Direct Plans directly through the respective AMC or MF Central.</p>
         </details>
         <details class="faq-item">
           <summary>Will I receive spam calls if I share my mobile number?</summary>
-          <p>Never. We follow a strict zero-spam policy—only Bhavya Jayesh Ghunchala reaches out for your requested callback or WhatsApp slot. Your number is never shared with third-party telemarketers.</p>
+          <p>No. Your details are used solely to respond to your requested callback or WhatsApp enquiry and are never sold or shared with third-party telemarketers.</p>
         </details>
         <details class="faq-item">
-          <summary>I live outside Jamnagar—can I still invest or get insurance through you?</summary>
-          <p>Yes. We serve 250+ clients pan-India with 100% paperless digital KYC, online SIP/SWP mandates, and digital policy issuance via phone, video call, and WhatsApp.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can you review my existing Mutual Funds or Health/Term policies bought elsewhere?</summary>
-          <p>Yes. Share your existing statements or policy PDFs during the audit—we will check for fund overlap, hidden room-rent/co-pay clauses, and coverage gaps honestly.</p>
+          <summary>I live outside Jamnagar—can I complete KYC and transactions digitally?</summary>
+          <p>Yes. Digital KYC, SIP/SWP mandate registration, and transaction execution support are available online across India via phone, video call, and WhatsApp.</p>
         </details>
       </div>
 
       <!-- WHAT HAPPENS NEXT (3-STEP PROCESS) -->
       <div class="section-head reveal" style="margin-top:8px;">
         <div>
-          <h2>What Happens After You Book?</h2>
-          <p>Simple, transparent 3-step process—zero pushy sales calls and zero obligation.</p>
+          <h2>How Onboarding Works</h2>
+          <p>Simple 3-step execution process for Regular Plan Mutual Funds, Insurance &amp; Fixed Deposits.</p>
         </div>
       </div>
       <div class="process-grid reveal">
         <div class="process-step">
           <span class="process-num">Step 01</span>
-          <h3>15-Min Discovery Call</h3>
-          <p>We listen to your family goals, time horizon, and existing SIPs or policies—on phone or WhatsApp at your chosen time.</p>
+          <h3>Enquiry &amp; Risk Profiling</h3>
+          <p>Share your enquiry and time horizon. In line with AMFI Code of Conduct, basic risk profiling and suitability checks precede any transaction.</p>
         </div>
         <div class="process-step">
           <span class="process-num">Step 02</span>
-          <h3>Honest Portfolio &amp; Gap Review</h3>
-          <p>We highlight overlapping funds, tax leaks, or missing health/term cover and share a clear, easy-to-read action plan.</p>
+          <h3>Scheme Information &amp; Disclosures</h3>
+          <p>Review official Scheme Information Documents (SID/KIM), risk-o-meter, Regular vs. Direct Plan expense ratios, and applicable terms.</p>
         </div>
         <div class="process-step">
           <span class="process-num">Step 03</span>
-          <h3>100% Paperless Setup</h3>
-          <p>Proceed only if you are completely comfortable. We handle KYC, SIP mandates, and stay with you for ongoing reviews &amp; claims.</p>
+          <h3>Paperless Execution &amp; Servicing</h3>
+          <p>Proceed only at your own discretion. We assist with digital KYC, mandate setup, nominee updates, and ongoing transaction servicing.</p>
         </div>
       </div>
 
-      <!-- DIRECT FAMILY CONSULTATION & LEAD CAPTURE -->
+      <!-- DIRECT ENQUIRY & LEAD CAPTURE -->
       <div id="leadCaptureSection" class="lead-panel reveal" style="margin-bottom:32px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px;">
           <div>
-            <div class="product-tag" data-i18n="lead_tag">Direct Family Consultation &bull; ARN-334325</div>
-            <h2 data-i18n="lead_h2" style="margin:6px 0 4px;font-size:24px;letter-spacing:-0.02em;">Book Your Financial Consultation</h2>
-            <p data-i18n="lead_sub" style="margin:0;font-size:13px;color:var(--muted);">Tell us your family goal and send directly via WhatsApp or Email for a personalized 1-on-1 plan.</p>
+            <div class="product-tag" data-i18n="lead_tag">Direct Enquiry &bull; ARN-334325</div>
+            <h2 data-i18n="lead_h2" style="margin:6px 0 4px;font-size:24px;letter-spacing:-0.02em;">Request a Distributor Callback</h2>
+            <p data-i18n="lead_sub" style="margin:0;font-size:13px;color:var(--muted);">Share your product interest below to connect directly via WhatsApp or Email for execution support.</p>
           </div>
           <a href="#mutual-funds" class="btn btn-outline" data-i18n="lead_calc_btn">Open SIP Calculator &rarr;</a>
         </div>
@@ -3185,7 +3143,7 @@
           </div>
 
           <div class="field">
-            <label data-i18n="f_prods">What would you like help with?</label>
+            <label data-i18n="f_prods">Product Interest</label>
             <div class="product-pills" id="leadProducts">
               <button type="button" class="prod-pill selected" data-prod="Mutual Funds" data-i18n="pp_mf">Mutual Funds</button>
               <button type="button" class="prod-pill" data-prod="SIP" data-i18n="pp_sip">SIP</button>
@@ -3193,7 +3151,6 @@
               <button type="button" class="prod-pill" data-prod="Insurance" data-i18n="pp_ins">Life &amp; Health Insurance</button>
               <button type="button" class="prod-pill" data-prod="Motor Insurance" data-i18n="pp_motor">Motor Insurance</button>
               <button type="button" class="prod-pill" data-prod="Fixed Deposits" data-i18n="pp_fd">Fixed Deposits</button>
-              <button type="button" class="prod-pill" data-prod="Loan Guidance">Loan Guidance</button>
             </div>
           </div>
 
@@ -3216,9 +3173,13 @@
           </details>
 
           <div class="next-steps-row">
-            <span><span class="live-dot"></span> Personal reply from Bhavya</span>
-            <span>&#10003; Zero spam, zero obligation</span>
-            <span>&#10003; 100% paperless pan-India</span>
+            <span><span class="live-dot"></span> Response from Bhavya Jayesh Ghunchala</span>
+            <span>&#10003; Regular Plans (AMFI trail disclosed)</span>
+            <span>&#10003; Used solely to reply to your enquiry</span>
+          </div>
+
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
+            By submitting, you consent to be contacted by Bhavya Jayesh Ghunchala (AMFI-Registered Mutual Fund Distributor, ARN-334325) regarding your enquiry. Regular Plans carry AMC-paid trail commission; Direct Plans have lower expense ratios with no distributor commission.
           </div>
 
           <div id="leadError" data-i18n="f_err" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number first.</div>
@@ -3247,27 +3208,30 @@
         <img src="assets/mf_wealth.jpg?v=3" alt="Mutual Funds &amp; SIP Wealth Compounding" />
       </div>
 
-      <div class="kpi-grid" style="margin-bottom:26px;">
+      <div class="kpi-grid" style="margin-bottom:10px;">
         <div class="kpi-card">
           <div class="kpi-label" data-i18n="kpi_1_l">Industry Ending AUM</div>
-          <div class="kpi-val" data-i18n="kpi_1_v">&#8377;83.39 Lakh Cr</div>
-          <div class="kpi-sub" data-i18n="kpi_1_s">As of Oct 31, 2026 (AMFI)</div>
+          <div class="kpi-val" id="amfiEndingAum" data-i18n="kpi_1_v">&#8377;88.89 Lakh Cr</div>
+          <div class="kpi-sub" id="amfiEndingAumSub" data-i18n="kpi_1_s">As of November 30, 2026 (AMFI)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label" data-i18n="kpi_2_l">Monthly Average AUM</div>
-          <div class="kpi-val" data-i18n="kpi_2_v">&#8377;85.17 Lakh Cr</div>
-          <div class="kpi-sub" data-i18n="kpi_2_s">October 2026 average asset base</div>
+          <div class="kpi-val" id="amfiAvgAum" data-i18n="kpi_2_v">&#8377;88.83 Lakh Cr</div>
+          <div class="kpi-sub" id="amfiAvgAumSub" data-i18n="kpi_2_s">November 2026 average asset base</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label" data-i18n="kpi_3_l">Monthly SIP Inflow</div>
-          <div class="kpi-val" data-i18n="kpi_3_v">&#8377;32,160 Cr</div>
-          <div class="kpi-sub" data-i18n="kpi_3_s">Oct 2026 (Sep peak: &#8377;32,490 Cr)</div>
+          <div class="kpi-val" id="amfiSipInflow" data-i18n="kpi_3_v">&#8377;31,965 Cr</div>
+          <div class="kpi-sub" id="amfiSipInflowSub" data-i18n="kpi_3_s">Nov-26 (Oct-26: &#8377;32,160 Cr)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label" data-i18n="kpi_4_l">Retail SIP Consistency</div>
-          <div class="kpi-val" data-i18n="kpi_4_v">&#8377;32,000+ Cr/mo</div>
-          <div class="kpi-sub" data-i18n="kpi_4_s">Sustained across Aug&ndash;Oct 2026</div>
+          <div class="kpi-label" data-i18n="kpi_4_l">SIP AUM &amp; Accounts</div>
+          <div class="kpi-val" id="amfiSipAum" data-i18n="kpi_4_v">&#8377;19.47 Lakh Cr</div>
+          <div class="kpi-sub" id="amfiSipAumSub" data-i18n="kpi_4_s">9.99 Cr contributing SIP accounts</div>
         </div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:22px;text-align:right;">
+        Source: Official <a href="https://www.amfiindia.com/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">AMFI</a> monthly data (auto-synced via GitHub Actions).
       </div>
 
       <div class="sip-lead-grid">
@@ -3286,8 +3250,8 @@
               <input type="range" id="sipYears" min="1" max="30" step="1" value="10" />
             </div>
             <div class="range-group">
-              <div class="range-top"><span data-i18n="sip_rate_lbl">Illustrative Annual Return</span><strong id="sipRateLabel">12% p.a.</strong></div>
-              <input type="range" id="sipRate" min="6" max="18" step="0.5" value="12" />
+              <div class="range-top"><span data-i18n="sip_rate_lbl">Assumed Annual Rate (Illustration)</span><strong id="sipRateLabel">10% p.a.</strong></div>
+              <input type="range" id="sipRate" min="6" max="12" step="0.5" value="10" />
             </div>
 
             <div class="sip-result-box">
@@ -3297,78 +3261,78 @@
                   <div class="sip-stat-val" id="sipInvested">&#8377;12.00 L</div>
                 </div>
                 <div>
-                  <div class="sip-stat-label" data-i18n="sip_gain">Est. Gain</div>
-                  <div class="sip-stat-val" id="sipGain">&#8377;11.23 L</div>
+                  <div class="sip-stat-label" data-i18n="sip_gain">Illustrative Gain</div>
+                  <div class="sip-stat-val" id="sipGain">&#8377;8.48 L</div>
                 </div>
                 <div>
-                  <div class="sip-stat-label" data-i18n="sip_tot">Est. Value</div>
-                  <div class="sip-stat-val" id="sipTotal">&#8377;23.23 L</div>
+                  <div class="sip-stat-label" data-i18n="sip_tot">Illustrative Value</div>
+                  <div class="sip-stat-val" id="sipTotal">&#8377;20.48 L</div>
                 </div>
               </div>
               <div class="delay-callout" id="sipDelayCallout">
-                <strong>Cost of Waiting 5 Years:</strong> Delaying this SIP by 5 years could reduce your illustrative corpus by <strong id="sipDelayLoss">&#8377;10.75 L</strong>.
+                <strong>Illustrative Delay Comparison:</strong> For illustration only (not assured or guaranteed), starting this SIP later at the selected rate could illustrate a different final value. Actual returns vary and may be lower or negative.
               </div>
             </div>
           </div>
 
           <div>
             <button type="button" class="btn btn-white" data-i18n="sip_apply" style="width:100%;" onclick="applySipToForm()">Use This SIP in Inquiry Form &rarr;</button>
-            <p data-i18n="sip_disc" style="margin:10px 0 0;font-size:11px;color:#71717a;">*Illustrative only. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
+            <p data-i18n="sip_disc" style="margin:10px 0 0;font-size:11px;color:#71717a;">*For illustration purposes only (capped at 12% p.a. in line with AMFI guidelines). This does not depict or guarantee the future performance of any mutual fund scheme. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</p>
           </div>
         </div>
 
         <div class="panel">
-          <h3 data-i18n="why_mf_h3" style="margin:0 0 6px;font-size:19px;">Why Mutual Funds, SIP &amp; SWP?</h3>
-          <p data-i18n="why_mf_sub" style="margin:0 0 14px;font-size:13px;color:var(--muted);">SEBI-regulated, professionally managed, and built for long-term compounding &amp; liquidity.</p>
+          <h3 data-i18n="why_mf_h3" style="margin:0 0 6px;font-size:19px;">About Mutual Funds, SIP &amp; SWP</h3>
+          <p data-i18n="why_mf_sub" style="margin:0 0 14px;font-size:13px;color:var(--muted);">SEBI-regulated, market-linked investment products distributed under Regular Plans (subject to market risks, exit loads &amp; lock-in periods where applicable).</p>
           <div class="subcat-item">
-            <strong data-i18n="why_1_t">Why SIP (Systematic Investment Plan)?</strong>
-            <span data-i18n="why_1_d">Automates monthly investing from &#8377;500/mo, uses rupee-cost averaging during market dips, and compounds wealth over 10&ndash;25 years without timing the market.</span>
+            <strong data-i18n="why_1_t">SIP (Systematic Investment Plan)</strong>
+            <span data-i18n="why_1_d">Allows periodic investing (subject to scheme minimums), helping build discipline over time without trying to time the market. Returns are market-linked and not assured.</span>
           </div>
           <div class="subcat-item">
-            <strong data-i18n="why_2_t">Why SWP (Systematic Withdrawal Plan)?</strong>
-            <span data-i18n="why_2_d">Delivers a fixed monthly payout from your corpus (ideal for retirement or passive income) while the remaining balance stays invested.</span>
+            <strong data-i18n="why_2_t">SWP (Systematic Withdrawal Plan)</strong>
+            <span data-i18n="why_2_d">Allows withdrawing a chosen periodic amount from your holdings. Withdrawals are not fixed or guaranteed returns and can reduce your capital if market returns are lower than the withdrawal rate.</span>
           </div>
           <div class="subcat-item">
-            <strong data-i18n="why_3_t">Equity Funds (Long-Term Wealth)</strong>
-            <span data-i18n="why_3_d">Large Cap, Flexi Cap, Mid Cap, Small Cap &amp; ELSS (Section 80C tax-saving with 3-year lock-in).</span>
+            <strong data-i18n="why_3_t">Equity Funds</strong>
+            <span data-i18n="why_3_d">Large Cap, Flexi Cap, Mid Cap, Small Cap &amp; ELSS (Section 80C deduction applies under the Old Tax Regime only, with 3-year lock-in, subject to prevailing tax laws).</span>
           </div>
           <div class="subcat-item">
-            <strong data-i18n="why_4_t">Hybrid &amp; Debt Funds (Balance &amp; Liquidity)</strong>
-            <span data-i18n="why_4_d">Balanced Advantage, Multi-Asset Allocation, Liquid Funds &amp; Corporate Bond Funds for short-to-medium goals.</span>
+            <strong data-i18n="why_4_t">Hybrid &amp; Debt Funds</strong>
+            <span data-i18n="why_4_d">Balanced Advantage, Multi-Asset Allocation, Liquid Funds &amp; Corporate Bond Funds — subject to interest rate, credit, and market risks as stated in the SID/KIM.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DEDICATED TAB: INSURANCE (CANOPY-INSPIRED) -->
+    <!-- DEDICATED TAB: INSURANCE -->
     <section id="page-insurance" class="page">
       <div class="cnp-hero">
         <div>
-          <div class="cnp-pill">250+ Families Protected &bull; Pan-India Desk</div>
+          <div class="cnp-pill">Life, Health &amp; Motor &bull; Pan-India Desk</div>
           <h2 class="cnp-hero-title" data-i18n="ins_h2">Insurance Protection — Life, Health &amp; Motor</h2>
-          <p class="cnp-hero-sub" data-i18n="ins_sub">Safeguard your family's lifestyle and prevent medical or life emergencies from disrupting your long-term investments.</p>
+          <p class="cnp-hero-sub" data-i18n="ins_sub">Explore protection policy categories subject to respective insurer underwriting, terms, and waiting periods.</p>
           <div class="cnp-actions">
-            <button class="cnp-btn-primary" data-i18n="ins_cta" onclick="scrollToLead('Insurance')">Book Insurance Review &rarr;</button>
-            <button class="btn btn-outline" onclick="openAuditModal('Free Portfolio & Insurance Gap Audit')">Free Policy Gap Check</button>
+            <button class="cnp-btn-primary" data-i18n="ins_cta" onclick="scrollToLead('Insurance')">Request Insurance Callback &rarr;</button>
+            <button class="btn btn-outline" onclick="openAuditModal('Term Life & Family Health Insurance')">Enquire About Coverage</button>
           </div>
         </div>
 
         <div class="cnp-summary-card">
           <div class="cnp-summary-top">
-            <span>Canopy-Style Protection Benchmark</span>
-            <span class="cnp-rating">&#9733; Claim-First Advisory</span>
+            <span>Coverage Overview</span>
+            <span class="cnp-rating">Subject to Policy Terms</span>
           </div>
           <div class="cnp-stat-row">
-            <span>Term Life Sum Assured</span>
-            <strong>10&ndash;15&times; Income</strong>
+            <span>Term Life Cover</span>
+            <strong>Based on Underwriting</strong>
           </div>
           <div class="cnp-stat-row">
             <span>Health Hospitalization</span>
-            <strong>Zero Co-Pay Focus</strong>
+            <strong>Check Co-Pay &amp; Caps</strong>
           </div>
           <div class="cnp-stat-row">
             <span>Motor &amp; Vehicle Cover</span>
-            <strong>Zero-Dep + 24&times;7 Help</strong>
+            <strong>Plan-Dependent Add-ons</strong>
           </div>
         </div>
       </div>
@@ -3422,7 +3386,7 @@
             <video autoplay muted loop playsinline preload="auto" aria-label="Health Insurance Wellness Shield">
               <source src="assets/ins_health.mp4" type="video/mp4" />
             </video>
-            <span class="frg-media-badge">Zero Co-Pay &amp; No Room-Rent Cap</span>
+            <span class="frg-media-badge">Subject to Plan Terms &amp; Underwriting</span>
           </div>
         </article>
 
@@ -3431,11 +3395,11 @@
             <div>
               <div class="frg-index"><b>03</b> / 03 &bull; Zero-Dep &amp; Roadside Help</div>
               <h3 class="frg-title" data-i18n="ins_3_t">Motor / Vehicle Insurance</h3>
-              <p class="frg-desc" data-i18n="ins_3_d">Complete protection for private cars and two-wheelers against accidents and third-party liability.</p>
+              <p class="frg-desc" data-i18n="ins_3_d">Protection options for private cars and two-wheelers against accidental damage and third-party liability, subject to policy terms.</p>
             </div>
             <div class="frg-points">
-              <div class="frg-point"><strong data-i18n="ins_3_a_t">Comprehensive &amp; Third-Party</strong><span data-i18n="ins_3_a_d">Covers own-damage, theft, and mandatory legal liability.</span></div>
-              <div class="frg-point"><strong data-i18n="ins_3_b_t">Zero-Dep &amp; Engine Add-ons</strong><span data-i18n="ins_3_b_d">Full part-replacement cover &amp; 24x7 roadside help.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_3_a_t">Comprehensive &amp; Third-Party</strong><span data-i18n="ins_3_a_d">Own-damage, theft, and statutory third-party liability options.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_3_b_t">Optional Add-ons</strong><span data-i18n="ins_3_b_d">Zero-depreciation, engine cover &amp; roadside assistance (where offered by insurer).</span></div>
             </div>
             <button class="frg-cta" data-i18n="ins_3_cta" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
           </div>
@@ -3443,7 +3407,7 @@
             <video autoplay muted loop playsinline preload="auto" aria-label="Motor &amp; Vehicle Insurance">
               <source src="assets/ins_motor.mp4" type="video/mp4" />
             </video>
-            <span class="frg-media-badge">Cars &amp; Two-Wheelers &bull; 24&times;7 Assist</span>
+            <span class="frg-media-badge">Cars &amp; Two-Wheelers &bull; Insurer Terms Apply</span>
           </div>
         </article>
       </div>
@@ -3494,14 +3458,14 @@
 
       <div class="cnp-cta-band">
         <div>
-          <h3>Ready for a transparent, zero-pressure policy review?</h3>
-          <p>Share your existing cover or family requirements for a 15-minute gap audit.</p>
+          <h3>Have questions about policy terms, renewals, or waiting periods?</h3>
+          <p>Request a callback to review official insurer brochures and product disclosures.</p>
         </div>
-        <button class="cnp-btn-primary" onclick="scrollToLead('Insurance')">Book 15-Min Policy Audit &rarr;</button>
+        <button class="cnp-btn-primary" onclick="scrollToLead('Insurance')">Request Callback &rarr;</button>
       </div>
 
       <div class="panel" data-i18n-html="ins_disc" style="font-size:12.5px;color:var(--muted);">
-        <strong>Insurance Disclosure:</strong> Insurance products are subject to the respective insurer's policy terms, conditions, underwriting, and waiting periods. No claim settlement or return guarantees are implied.
+        <strong>Insurance Disclosure:</strong> Insurance is the subject matter of solicitation and is governed strictly by the respective insurer's policy terms, conditions, exclusions, underwriting, and waiting periods. Distribution is subject to valid IRDAI licensing/appointment (no rebating permitted under Section 41 of the Insurance Act, 1938). No claim settlement or return guarantees are implied. For insurance grievances, escalate via <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.
       </div>
     </section>
 
@@ -3510,7 +3474,7 @@
       <div class="section-head" style="margin-top: 4px;">
         <div>
           <h2 data-i18n="fd_h2">Fixed Deposits (Bank &amp; Corporate FDs)</h2>
-          <p data-i18n="fd_sub">Anchor your portfolio with predictable, low-volatility capital preservation and flexible interest payouts.</p>
+          <p data-i18n="fd_sub">Explore fixed-tenure Bank and Corporate deposit options with cumulative or periodic interest payout schedules.</p>
         </div>
         <button class="btn" data-i18n="fd_cta" onclick="scrollToLead('Fixed Deposits')">Check Latest FD Options &rarr;</button>
       </div>
@@ -3533,12 +3497,12 @@
         <div class="panel">
           <div class="service-icon">80C</div>
           <h3 data-i18n="fd_3_t" style="margin:0 0 8px;font-size:18px;">Senior Citizen &amp; Tax-Saver FDs</h3>
-          <p data-i18n="fd_3_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Explore senior-citizen rate benefits and 5-year tax-saving FDs eligible under Section 80C (subject to prevailing tax rules).</p>
+          <p data-i18n="fd_3_d" style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">Explore senior-citizen rate benefits and 5-year tax-saving FDs eligible under Section 80C (Old Tax Regime only, subject to prevailing tax rules).</p>
         </div>
       </div>
 
       <div class="panel" data-i18n-html="fd_disc" style="font-size:12.5px;color:var(--muted);">
-        <strong>Fixed Deposit Disclosure:</strong> Interest rates, credit ratings, premature withdrawal penalties, and deposit insurance limits (DICGC for scheduled banks) are governed by the respective bank/corporate issuer's offer terms.
+        <strong>Fixed Deposit Disclosure:</strong> Interest rates, credit ratings, premature withdrawal penalties, and terms are governed by the respective bank or corporate issuer. Scheduled bank deposits are insured by DICGC up to &#8377;5 lakh per depositor per bank (aggregate of principal and interest). <strong>Corporate FDs carry credit/default risk and are not covered by DICGC insurance.</strong> Always check the issuer's current credit rating and offer document before investing.
       </div>
     </section>
 
@@ -3555,7 +3519,7 @@
         <div class="panel">
           <span class="badge badge-dark" data-i18n="comp_badge">AMFI Registered Mutual Fund Distributor</span>
           <h2 style="margin:12px 0 4px;font-size:24px;letter-spacing:-0.02em;">BHAVYA JAYESH GHUNCHALA</h2>
-          <p data-i18n-html="comp_arn" style="margin:0 0 18px;font-size:14px;color:var(--muted);">AMFI Registration Number: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD Compliant</p>
+          <p data-i18n-html="comp_arn" style="margin:0 0 18px;font-size:14px;color:var(--muted);">AMFI Registration Number: <strong style="color:var(--ink);">ARN-334325</strong> &bull; Valid till: <strong style="color:var(--ink);">09 July 2028</strong> &bull; KYD Compliant</p>
 
           <div class="metric-grid-4">
             <div class="metric-box">
@@ -3591,29 +3555,70 @@
           </div>
 
           <ul class="catalyst-list" style="font-size:13px;line-height:1.6;">
-            <li data-i18n-html="disc_1"><strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an AMFI-Registered Mutual Fund Distributor holding <strong>ARN-334325</strong> (not a SEBI-Registered Investment Adviser or Research Analyst).</li>
-            <li data-i18n-html="disc_2"><strong>Commission Disclosure (Regular Plans):</strong> We distribute Regular Plans of Mutual Fund schemes and receive trail commissions from Asset Management Companies (AMCs), paid out of the scheme's Total Expense Ratio (TER). Direct Plans have a lower expense ratio with no distributor commission. Scheme-wise commission slabs are available upon request.</li>
-            <li data-i18n-html="disc_4"><strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns.</li>
-            <li data-i18n-html="disc_5"><strong>Code of Conduct &amp; Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For grievances, contact <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>.</li>
+            <li data-i18n-html="disc_1"><strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an <strong>AMFI-Registered Mutual Fund Distributor</strong> holding <strong>ARN-334325</strong> (valid till <strong>09 July 2028</strong>, KYD compliant). We are <strong>not</strong> a SEBI-Registered Investment Adviser (RIA) or Research Analyst (RA) and do not charge advisory fees or provide comprehensive financial planning.</li>
+            <li data-i18n-html="disc_2"><strong>Commission Disclosure (Regular Plans vs. Direct Plans):</strong> We distribute <strong>Regular Plans</strong> of Mutual Fund schemes and earn monetary trail commissions from Asset Management Companies (AMCs) out of the scheme's Total Expense Ratio (TER), under SEBI's full-trail model (no upfront commissions, gifts, or rebates). <strong>Direct Plans</strong> have a lower expense ratio with no distributor commission and can be purchased directly through AMCs or MF Central. AMC-wise and scheme-wise indicative trail commission disclosures (November 2026) are published below.</li>
+            <li data-i18n-html="disc_4"><strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns. Calculator illustrations are capped at 12% p.a. and are for conceptual illustration only.</li>
+            <li data-i18n-html="disc_5"><strong>Code of Conduct &amp; Grievance Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For Mutual Fund grievances, write to <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>. For insurance grievances, use <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.</li>
+            <li><strong>Non-MF Product Segregation &amp; Privacy:</strong> Insurance products are governed by respective insurer terms and IRDAI regulations (no rebating under Sec. 41 of the Insurance Act, 1938). Corporate Fixed Deposits carry credit risk and are not DICGC-insured. Contact details submitted via forms are used solely to respond to your enquiry and are not sold to third parties.</li>
           </ul>
         </div>
+      </div>
+
+      <!-- AMC-WISE & SCHEME-WISE TRAIL COMMISSION DISCLOSURE -->
+      <div class="panel comm-panel" id="commissionDisclosureSection">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;">
+          <div>
+            <div class="product-tag">AMFI Trail Commission Disclosure &bull; Regular Plans</div>
+            <h3 style="margin:8px 0 4px;font-size:20px;letter-spacing:-0.015em;">Indicative Trail Commission Rates (AMC-Wise &amp; Scheme-Wise)</h3>
+            <p id="commBasisLine" style="margin:0;font-size:12.5px;color:var(--muted);">Loading November 2026 commission schedule...</p>
+          </div>
+          <span class="badge" id="commSummaryBadge">45 AMCs &bull; 1,800 Schemes</span>
+        </div>
+
+        <div class="comm-toolbar">
+          <div class="comm-mode-tabs" role="tablist" aria-label="Commission disclosure view">
+            <button type="button" class="comm-tab-btn active" id="commModeAmc" onclick="setCommMode('amc')">AMC-Wise Range</button>
+            <button type="button" class="comm-tab-btn" id="commModeScheme" onclick="setCommMode('scheme')">Scheme-Wise List</button>
+          </div>
+          <div class="comm-filters">
+            <select id="commAmcFilter" class="comm-select" aria-label="Filter by AMC" onchange="onCommFilterChange()" style="display:none;">
+              <option value="">All AMCs / SIFs</option>
+            </select>
+            <input type="search" id="commSearchInput" class="comm-input" placeholder="Search AMC or scheme name..." oninput="onCommFilterChange()" aria-label="Search AMC or scheme" />
+          </div>
+        </div>
+
+        <div class="comm-table-wrap">
+          <table class="comm-table">
+            <thead id="commTableHead"></thead>
+            <tbody id="commTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="comm-meta">
+          <span id="commStatusLine">Showing indicative annualized trail commission rates (% p.a., excluding GST).</span>
+          <button type="button" class="comm-more-btn" id="commShowMoreBtn" onclick="showMoreCommRows()" style="display:none;">Show All Matching</button>
+        </div>
+        <p id="commNoteLine" style="margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;">
+          *Rates above are indicative, net of receivables, applicable for November 2026 (% p.a., excluding GST), and subject to change without prior intimation based on regulatory or AMC revisions. Direct Plans have zero distributor commission and a lower expense ratio. Please also check Scheme Information Documents (SID/KIM) and exact point-of-sale disclosures before investing.
+        </p>
       </div>
     </section>
   </main>
 
-  <!-- Sticky Audit CTA Bar (Visible Across All Tabs) -->
-  <div class="sticky-cta-bar" role="region" aria-label="Quick Consultation">
-    <button type="button" class="sticky-cta-btn" data-i18n="sticky_audit" onclick="openAuditModal('Free Portfolio & Insurance Audit')"><span class="live-dot" style="margin-right:6px;"></span>Free 15-Min Audit</button>
-    <a class="sticky-wa-btn" href="https://wa.me/919227103010?text=Hello%20Bhavya%20Jayesh%20Ghunchala%20(ARN-334325)%2C%20I%20would%20like%20to%20book%20a%20free%2015-minute%20Portfolio%20%26%20Insurance%20Audit." target="_blank" rel="noopener">WhatsApp</a>
+  <!-- Sticky Callback CTA Bar (Visible Across All Tabs) -->
+  <div class="sticky-cta-bar" role="region" aria-label="Quick Enquiry">
+    <button type="button" class="sticky-cta-btn" data-i18n="sticky_audit" onclick="openAuditModal('Mutual Funds & SIP (Regular Plans)')"><span class="live-dot" style="margin-right:6px;"></span>Request Callback</button>
+    <a class="sticky-wa-btn" href="https://wa.me/919227103010?text=Hello%20Bhavya%20Jayesh%20Ghunchala%20(ARN-334325)%2C%20I%20have%20an%20enquiry%20regarding%20Mutual%20Funds%20%2F%20Insurance%20%2F%20Fixed%20Deposits." target="_blank" rel="noopener">WhatsApp</a>
   </div>
 
-  <!-- Quick Audit Modal (Accessible From Any Tab) -->
+  <!-- Quick Callback Modal (Accessible From Any Tab) -->
   <div class="audit-modal-backdrop" id="auditModalBackdrop" aria-hidden="true">
     <div class="audit-modal" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
       <button type="button" class="audit-close" onclick="closeAuditModal()" aria-label="Close">&times;</button>
-      <div class="product-tag" style="margin-bottom:6px;">5+ Yrs Experience &bull; 250+ Clients &bull; Pan-India</div>
-      <h3 id="auditModalTitle" style="margin:0 0 6px;font-size:21px;letter-spacing:-0.02em;" data-i18n="mod_h3">Free 15-Min Portfolio &amp; Insurance Audit</h3>
-      <p style="margin:0 0 16px;font-size:13px;color:var(--muted);" data-i18n="mod_sub">Share your details for an honest review of your existing SIPs, tax savings, or family insurance cover—zero obligation.</p>
+      <div class="product-tag" style="margin-bottom:6px;">AMFI-Registered Mutual Fund Distributor &bull; ARN-334325</div>
+      <h3 id="auditModalTitle" style="margin:0 0 6px;font-size:21px;letter-spacing:-0.02em;" data-i18n="mod_h3">Request a Distributor Callback</h3>
+      <p style="margin:0 0 16px;font-size:13px;color:var(--muted);" data-i18n="mod_sub">Share your details for execution or servicing assistance across Regular Plan Mutual Funds, Insurance, or Fixed Deposits.</p>
       <form id="quickAuditForm" onsubmit="return false;">
         <div class="field">
           <label for="auditName" data-i18n="f_name">Full Name *</label>
@@ -3630,22 +3635,24 @@
           </div>
         </div>
         <div class="field">
-          <label for="auditGoal">Primary Goal</label>
+          <label for="auditGoal">Enquiry Category</label>
           <select id="auditGoal">
-            <option value="Free Portfolio & Insurance Gap Audit">Free Portfolio &amp; Insurance Gap Audit</option>
-            <option value="Start Monthly SIP / Wealth Creation">Start Monthly SIP / Wealth Creation</option>
-            <option value="Tax Saving (ELSS 80C)">Tax Saving (ELSS 80C)</option>
-            <option value="Term Life & Family Health Cover">Term Life &amp; Family Health Cover</option>
+            <option value="Mutual Funds & SIP (Regular Plans)">Mutual Funds &amp; SIP (Regular Plans)</option>
+            <option value="SWP Execution Support">SWP Execution Support</option>
+            <option value="Tax Saving (ELSS 80C - Old Regime)">ELSS (80C - Old Tax Regime)</option>
+            <option value="Term Life & Family Health Insurance">Term Life &amp; Family Health Insurance</option>
             <option value="Motor / Car & Two-Wheeler Insurance">Motor / Car &amp; Two-Wheeler Insurance</option>
-            <option value="Retirement Corpus & Monthly SWP">Retirement Corpus &amp; Monthly SWP</option>
             <option value="Fixed Deposits (Bank / Corporate)">Fixed Deposits (Bank / Corporate)</option>
-            <option value="Loan Options & Documentation Support">Loan Options &amp; Documentation Support</option>
+            <option value="KYC / Servicing Support">KYC / Servicing Support</option>
           </select>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
+          By submitting, you consent to be contacted by Bhavya Jayesh Ghunchala (ARN-334325) regarding your enquiry. Mutual Fund investments are subject to market risks; Regular Plans carry AMC-paid trail commission.
         </div>
         <div id="auditError" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number.</div>
         <div id="auditSuccess" class="lead-success-box"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
-          <button type="button" class="btn" id="auditSubmitBtn" style="flex:1;" onclick="submitQuickAudit()">Book Free Audit &rarr;</button>
+          <button type="button" class="btn" id="auditSubmitBtn" style="flex:1;" onclick="submitQuickAudit()">Request Callback &rarr;</button>
           <a class="btn btn-outline" href="tel:+919227103010">Call Now</a>
         </div>
       </form>
@@ -3691,269 +3698,204 @@
     </div>
 
     <div class="footer-bottom">
-      <span data-i18n-html="foot_disc"><strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full SEBI/AMFI Disclosures</a></span>
-      <span>ARN-334325 &bull; Pan-India Digital &amp; Personal Desk</span>
+      <span data-i18n-html="foot_disc"><strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Bhavya Jayesh Ghunchala is an AMFI-Registered Mutual Fund Distributor (ARN-334325) dealing in Regular Plans (trail commission paid by AMCs), not a SEBI-Registered Investment Adviser. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full Disclosures</a></span>
+      <span>ARN-334325 (Valid till 09 July 2028) &bull; Pan-India Digital &amp; Personal Desk</span>
     </div>
   </footer>
 
+  <script src="amfi_stats_live.js"></script>
+  <script src="commission_disclosure_data.js"></script>
   <script>
 
     const TRANSLATIONS = {
       en: {
-        nav_home: "Home", nav_mf: "MF & SIP", nav_ins: "Insurance", nav_fd: "Fixed Deposits", nav_stocks: "Stocks", nav_supply: "Supply Chain", nav_comp: "Disclosures",
-        mnav_mf: "Mutual Funds, SIP & SWP", mnav_ins: "Insurance (Life, Health, Motor)", mnav_fd: "Fixed Deposits", mnav_stocks: "NSE Stock Screener", mnav_supply: "Supply Chain & Products", mnav_comp: "Disclosures & Contact",
-        btn_refresh: "↻ Refresh Prices", btn_refreshing: "⟳ Refreshing...", btn_updated: "✓ Updated!",
+        nav_home: "Home", nav_mf: "MF & SIP", nav_ins: "Insurance", nav_fd: "Fixed Deposits", nav_comp: "Disclosures",
+        mnav_mf: "Mutual Funds, SIP & SWP", mnav_ins: "Insurance (Life, Health, Motor)", mnav_fd: "Fixed Deposits", mnav_comp: "Disclosures & Contact",
         theme_to_light: "☀ Light", theme_to_dark: "☾ Liquid Dark",
-        hero_kicker: "Bhavya Jayesh Ghunchala · AMFI Registered MFD (ARN-334325)",
-        hero_h1: 'Steady wealth, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">protected</span><span class="serif-accent wb-word">compounded</span><span class="serif-accent wb-word">tax-smart</span><span class="serif-accent wb-word">goal-mapped</span></span> for every stage of family life.',
-        hero_lead: "One trusted advisory desk in Jamnagar for <strong>Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, <strong>Fixed Deposits</strong>—structured around your family's goals.",
-        hero_cta1: "Book family consultation", hero_cta2: "Explore MF & SIP Calculator",
-        fw_title: "3-Pillar Family Wealth Framework", fw_1_k: "1. Grow", fw_1_v: "MF, SIP & SWP", fw_2_k: "2. Protect", fw_2_v: "Life, Health & Motor", fw_3_k: "3. Stabilize", fw_3_v: "FDs & Debt",
+        hero_kicker: "Bhavya Jayesh Ghunchala · AMFI-Registered Mutual Fund Distributor (ARN-334325)",
+        hero_h1: 'Long-term investing, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">disciplined</span><span class="serif-accent wb-word">systematic</span><span class="serif-accent wb-word">transparent</span><span class="serif-accent wb-word">goal-aligned</span></span> for every stage of family life.',
+        hero_lead: "<strong>AMFI-Registered Mutual Fund Distributor (ARN-334325)</strong> in Jamnagar serving clients pan-India with execution support for <strong>Regular Plan Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, and <strong>Fixed Deposits</strong>.",
+        hero_cta1: "Request a callback", hero_cta2: "Explore MF & SIP Calculator",
+        fw_title: "3-Pillar Distribution Framework", fw_1_k: "1. Invest", fw_1_v: "MF, SIP & SWP", fw_2_k: "2. Protect", fw_2_v: "Life, Health & Motor", fw_3_k: "3. Deposits", fw_3_v: "FDs & Debt",
         office_short: "117, Siddharth Shopping Centre, Jamnagar",
-        pil_head: "Why You Need All 3 Pillars for Wealth & Security", pil_sub: "True financial security requires growth, protection, and liquidity working together—not in isolation.",
-        pil_1_t: "Growth & Cash Flow (MF, SIP & SWP)", pil_1_d: "Equity &amp; hybrid mutual funds help your savings outpace long-term inflation. Build corpus with <strong>SIPs</strong> and draw monthly income via <strong>SWPs</strong>.", pil_1_cta: "Explore MF, SIP & SWP",
-        pil_2_t: "Risk Shield (Life, Health & Motor)", pil_2_d: "One hospital bill, accident, or loss of income can force early withdrawal of investments. <strong>Insurance</strong> protects your family and keeps your SIPs uninterrupted.", pil_2_cta: "Explore Insurance",
-        pil_3_t: "Stability & Liquidity (FDs & Debt)", pil_3_d: "<strong>Fixed Deposits</strong> provide emergency buffers and predictable capital preservation for near-term family goals without equity market swings.", pil_3_cta: "Explore Fixed Deposits",
-        prod_head: "Product Offerings", prod_sub: "Click any product to explore full details, or start a consultation directly below.", prod_cb: "Request a callback",
-        sc_mf_t: "Mutual Funds", sc_mf_d: "Equity, Hybrid & Debt Regular Plans matched to your risk profile, tax bracket, and goals.",
-        sc_sip_t: "SIP & SWP", sc_sip_d: "Automated monthly wealth building from ₹500/mo, or steady monthly SWP retirement payouts.",
-        sc_eq_t: "Stocks & Equity", sc_eq_d: "Track high-growth Indian sectors and listed businesses with our live NSE Stock Screener.",
-        sc_in_t: "Insurance", sc_in_d: "Term Life, Family Health & Motor/Vehicle protection to safeguard your family and assets.",
-        sc_fd_t: "Fixed Deposits", sc_fd_d: "Bank & Corporate Fixed Deposits for predictable returns, laddered liquidity, and safety.",
-        btn_details: "Details", btn_inquire: "Inquire", btn_calc: "Calculator", btn_start_sip: "Start SIP", btn_screener: "Screener", btn_quote: "Get Quote", btn_rates: "Check Rates",
-        lead_tag: "Direct Family Consultation • ARN-334325", lead_h2: "Book Your Financial Consultation", lead_sub: "Tell us your family goal and send directly via WhatsApp or Email for a personalized 1-on-1 plan.", lead_calc_btn: "Open SIP Calculator →",
+        prod_head: "Product Offerings", prod_sub: "Click any product to explore details, or request a callback directly below.", prod_cb: "Request a callback",
+        sc_mf_t: "Mutual Funds", sc_mf_d: "Regular Plan Equity, Hybrid & Debt funds across AMCs; ELSS eligible u/s 80C (Old Tax Regime only).",
+        sc_sip_t: "SIP & SWP", sc_sip_d: "Set up systematic monthly investments (subject to scheme minimums) or periodic SWP withdrawals.",
+        sc_in_t: "Insurance", sc_in_d: "Term Life, Health & Motor policies, subject to respective insurer underwriting and terms.",
+        sc_fd_t: "Fixed Deposits", sc_fd_d: "Bank & Corporate FDs with cumulative or periodic payouts; subject to issuer terms and credit risk.",
+        btn_details: "Details", btn_inquire: "Inquire", btn_calc: "Calculator", btn_start_sip: "Start SIP", btn_quote: "Get Quote", btn_rates: "Check Rates",
+        lead_tag: "Direct Enquiry • ARN-334325", lead_h2: "Request a Distributor Callback", lead_sub: "Share your product interest below to connect directly via WhatsApp or Email for execution support.", lead_calc_btn: "Open SIP Calculator →",
         f_name: "Full Name *", f_name_ph: "e.g. Rajesh Patel", f_phone: "Mobile / WhatsApp *", f_phone_ph: "e.g. +91 98XXXXXX10", f_email: "Email (Optional)", f_budget: "Approx. Amount / SIP", f_budget_ph: "e.g. ₹10,000/month or ₹2 Lakh",
-        f_need: "Family Financial Consultation Need",
-        opt_1: "Complete 3-Pillar Family Plan (Wealth + Insurance + FD)", opt_2: "First SIP & Long-Term Wealth Creation", opt_3: "Child Education / Marriage Goal Planning", opt_4: "Retirement Corpus & Monthly SWP Income", opt_5: "Health, Term Life & Motor Insurance Review", opt_6: "Fixed Deposits & Safe Short-Term Income",
-        f_prods: "Products Interested In", pp_mf: "Mutual Funds", pp_sip: "SIP", pp_swp: "SWP", pp_stocks: "Stocks", pp_ins: "Life & Health Insurance", pp_motor: "Motor Insurance", pp_fd: "Fixed Deposits",
-        f_note: "Goal / Message (Optional)", f_note_ph: "e.g. Looking for tax-saving ELSS, term insurance, or long-term SIP", f_err: "Please enter your Name and Mobile Number first.",
+        f_prods: "Product Interest", pp_mf: "Mutual Funds", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "Life & Health Insurance", pp_motor: "Motor Insurance", pp_fd: "Fixed Deposits",
+        f_note: "Enquiry / Message (Optional)", f_note_ph: "e.g. Enquiring about ELSS, term insurance, or starting an SIP", f_err: "Please enter your Name and Mobile Number first.",
         btn_wa: "Send via WhatsApp →", btn_em: "Send via Email", btn_call: "Call +91 9227 10 30 10",
-        mf_h2: "Mutual Funds, SIP & SWP", mf_sub: "Industry insights, scheme sub-categories, long-term compounding benefits, and interactive SIP estimator.", mf_cta: "Start Investing →",
-        kpi_1_l: "Industry Ending AUM", kpi_1_v: "₹83.39 Lakh Cr", kpi_1_s: "As of Oct 31, 2026 (AMFI)",
-        kpi_2_l: "Monthly Average AUM", kpi_2_v: "₹85.17 Lakh Cr", kpi_2_s: "October 2026 average asset base",
-        kpi_3_l: "Monthly SIP Inflow", kpi_3_v: "₹32,160 Cr", kpi_3_s: "Oct 2026 (Sep peak: ₹32,490 Cr)",
-        kpi_4_l: "Retail SIP Consistency", kpi_4_v: "₹32,000+ Cr/mo", kpi_4_s: "Sustained across Aug–Oct 2026",
-        sip_kicker: "INTERACTIVE WEALTH ESTIMATOR", sip_h2: "Plan Your Monthly SIP", sip_sub: "Slide to estimate potential long-term wealth, then send your plan directly to Bhavya Jayesh Ghunchala.",
-        sip_amt_lbl: "Monthly SIP Amount", sip_yrs_lbl: "Investment Period", sip_rate_lbl: "Illustrative Annual Return", sip_inv: "Invested", sip_gain: "Est. Gain", sip_tot: "Est. Value",
-        sip_apply: "Use This SIP in Inquiry Form →", sip_disc: "*Illustrative only. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.",
-        why_mf_h3: "Why Mutual Funds, SIP & SWP?", why_mf_sub: "SEBI-regulated, professionally managed, and built for long-term compounding & liquidity.",
-        why_1_t: "Why SIP (Systematic Investment Plan)?", why_1_d: "Automates monthly investing from ₹500/mo, uses rupee-cost averaging during market dips, and compounds wealth over 10–25 years without timing the market.",
-        why_2_t: "Why SWP (Systematic Withdrawal Plan)?", why_2_d: "Delivers a fixed monthly payout from your corpus (ideal for retirement or passive income) while the remaining balance stays invested.",
-        why_3_t: "Equity Funds (Long-Term Wealth)", why_3_d: "Large Cap, Flexi Cap, Mid Cap, Small Cap & ELSS (Section 80C tax-saving with 3-year lock-in).",
-        why_4_t: "Hybrid & Debt Funds (Balance & Liquidity)", why_4_d: "Balanced Advantage, Multi-Asset Allocation, Liquid Funds & Corporate Bond Funds for short-to-medium goals.",
-        ins_h2: "Insurance Protection — Life, Health & Motor", ins_sub: "Safeguard your family's lifestyle and prevent medical or life emergencies from disrupting your long-term investments.", ins_cta: "Book Insurance Review →",
-        ins_1_t: "Life Insurance", ins_1_d: "Protects your family's financial future if the primary earner is no longer around.", ins_1_a_t: "Pure Term Protection", ins_1_a_d: "High sum assured at affordable premiums.", ins_1_b_t: "Income & Loan Shield", ins_1_b_d: "Covers home/business loans & children's education.", ins_1_cta: "Inquire Life Cover",
-        ins_2_t: "Health Insurance", ins_2_d: "Shields your savings from rising medical inflation and unexpected hospitalization.", ins_2_a_t: "Individual & Family Floater", ins_2_a_d: "Cashless hospitalization across network hospitals.", ins_2_b_t: "Super Top-Up & Critical Illness", ins_2_b_d: "High-cover upgrades at low incremental cost.", ins_2_cta: "Inquire Health Cover",
-        ins_3_t: "Motor / Vehicle Insurance", ins_3_d: "Complete protection for private cars and two-wheelers against accidents and third-party liability.", ins_3_a_t: "Comprehensive & Third-Party", ins_3_a_d: "Covers own-damage, theft, and mandatory legal liability.", ins_3_b_t: "Zero-Dep & Engine Add-ons", ins_3_b_d: "Full part-replacement cover & 24x7 roadside help.", ins_3_cta: "Inquire Motor Cover",
-        ins_disc: "<strong>Insurance Disclosure:</strong> Insurance products are subject to the respective insurer's policy terms, conditions, underwriting, and waiting periods. No claim settlement or return guarantees are implied.",
-        fd_h2: "Fixed Deposits (Bank & Corporate FDs)", fd_sub: "Anchor your portfolio with predictable, low-volatility capital preservation and flexible interest payouts.", fd_cta: "Check Latest FD Options →",
-        fd_1_t: "Cumulative & Regular Payout FDs", fd_1_d: "Choose compounding at maturity for corpus growth, or monthly/quarterly/annual payouts for regular household income.",
-        fd_2_t: "FD Laddering & Liquidity", fd_2_d: "Split deposits across 1-year, 2-year, and 3–5-year maturities so funds become available periodically without breaking the entire deposit.",
-        fd_3_t: "Senior Citizen & Tax-Saver FDs", fd_3_d: "Explore senior-citizen rate benefits and 5-year tax-saving FDs eligible under Section 80C (subject to prevailing tax rules).",
-        fd_disc: "<strong>Fixed Deposit Disclosure:</strong> Interest rates, credit ratings, premature withdrawal penalties, and deposit insurance limits (DICGC for scheduled banks) are governed by the respective bank/corporate issuer's offer terms.",
-        stk_h2: "NSE Stock Screener & Growth Comparison", stk_sub: "All columns preserved with live NSE prices, company logos, Q2 FY27 performance, and CapEx catalysts. Click any company name for its detail page.",
-        tab_all: "All (9)", tab_dairy: "Dairy & Whey (4)", tab_prot: "Protein Brands (1)", tab_raw: "Whey Raw Materials (4)", stk_search_ph: "Search stock, ticker, or raw material...",
-        th_comp: "Company & Ticker ↕", th_cmp: "Current Price ↕", th_cat: "Category & Whey Link", th_rev: "Q2 FY27 Revenue", th_yoy: "Rev YoY % ↕", th_ebitda: "EBITDA & Margin ↕", th_pat: "PAT (Q2 FY27) ↕", th_cat2: "Future Growth & CapEx Catalysts",
-        back_screener: "← Back to Screener", prof_link: "Profile", prof_cmp: "Current Price", prof_val: "Valuation", prof_rev: "Q2 FY27 Revenue", prof_ebitda: "EBITDA & PAT", prof_cat: "Future Growth & CapEx Catalysts", prof_tv: "Open Live Chart on TradingView ↗", prof_all: "Compare All Stocks", prof_focus: "Product & Supply Chain Focus", prof_switch: "Part of India's growing protein and dairy-nutrition ecosystem. Switch stocks below:",
-        sup_h2: "How Whey Protein Is Manufactured — Listed Value Chain", sup_sub: "From raw milk procurement to instantized, flavoured retail whey tubs and protein snacks.",
-        sup_1_t: "Milk & Cheese Whey", sup_1_d: "Raw milk is processed into cheese & paneer, releasing liquid whey rich in beta-lactoglobulin & alpha-lactalbumin.",
-        sup_2_t: "Instantizing & Carriers", sup_2_d: "Whey powder is spray-dried with oleochemical food emulsifiers (preventing clumping) and maize maltodextrin/dextrose.",
-        sup_3_t: "Flavouring & Coloring", sup_3_d: "Customized chocolate, vanilla, kesar, and fruit flavours plus food-grade colors create palatable consumer blends.",
-        sup_4_t: "Retail Protein Brands", sup_4_d: "Packaged as B2C whey tubs, RTD shakes, protein bars, and crunchy cookies sold across pharmacies and quick-commerce.",
-        pc_1_tag: "Finished Supplement", pc_1_t: "100% Vegetarian Native Whey", pc_1_d: "Parag Milk Foods' Avvatar leverages captive cheese-whey streams in Manchar for end-to-end domestic manufacturing.",
-        pc_2_tag: "Functional Foods", pc_2_t: "Protein Bars, Cookies & Paneer", pc_2_d: "Zydus Wellness (RiteBite Max Protein) and dairy leaders (Parag's 4x paneer CapEx, Heritage Nourish+) target everyday protein intake.",
-        pc_3_tag: "Specialty Inputs", pc_3_t: "Emulsifiers, Maltodextrin & Flavours", pc_3_d: "B2B ingredient leaders (Fine Organic, GAEL, S H Kelkar, Vidhi) supply essential functional additives to every nutrition brand.",
+        mf_h2: "Mutual Funds, SIP & SWP", mf_sub: "Industry insights, scheme categories, Regular Plan disclosures, and an illustrative SIP calculator.", mf_cta: "Start Enquiry →",
+        kpi_1_l: "Industry Ending AUM", kpi_1_v: "₹88.89 Lakh Cr", kpi_1_s: "As of November 30, 2026 (AMFI)",
+        kpi_2_l: "Monthly Average AUM", kpi_2_v: "₹88.83 Lakh Cr", kpi_2_s: "November 2026 average asset base",
+        kpi_3_l: "Monthly SIP Inflow", kpi_3_v: "₹31,965 Cr", kpi_3_s: "Nov-26 (Oct-26: ₹32,160 Cr)",
+        kpi_4_l: "SIP AUM & Accounts", kpi_4_v: "₹19.47 Lakh Cr", kpi_4_s: "9.99 Cr contributing SIP accounts",
+        sip_kicker: "ILLUSTRATIVE SIP CALCULATOR", sip_h2: "Explore Systematic Investing", sip_sub: "Slide to view a mathematical compounding illustration (capped at 12% p.a. per AMFI guidelines).",
+        sip_amt_lbl: "Monthly SIP Amount", sip_yrs_lbl: "Investment Period", sip_rate_lbl: "Assumed Annual Rate (Illustration)", sip_inv: "Invested", sip_gain: "Illustrative Gain", sip_tot: "Illustrative Value",
+        sip_apply: "Use This SIP in Inquiry Form →", sip_disc: "*For illustration purposes only (capped at 12% p.a. in line with AMFI guidelines). This does not depict or guarantee the future performance of any mutual fund scheme. Mutual Fund investments are subject to market risks, read all scheme related documents carefully.",
+        why_mf_h3: "About Mutual Funds, SIP & SWP", why_mf_sub: "SEBI-regulated, market-linked investment products distributed under Regular Plans (subject to market risks, exit loads & lock-in periods where applicable).",
+        why_1_t: "SIP (Systematic Investment Plan)", why_1_d: "Allows periodic investing (subject to scheme minimums), helping build discipline over time without trying to time the market. Returns are market-linked and not assured.",
+        why_2_t: "SWP (Systematic Withdrawal Plan)", why_2_d: "Allows withdrawing a chosen periodic amount from your holdings. Withdrawals are not fixed or guaranteed returns and can reduce your capital if market returns are lower than the withdrawal rate.",
+        why_3_t: "Equity Funds", why_3_d: "Large Cap, Flexi Cap, Mid Cap, Small Cap & ELSS (Section 80C deduction applies under the Old Tax Regime only, with 3-year lock-in, subject to prevailing tax laws).",
+        why_4_t: "Hybrid & Debt Funds", why_4_d: "Balanced Advantage, Multi-Asset Allocation, Liquid Funds & Corporate Bond Funds — subject to interest rate, credit, and market risks as stated in the SID/KIM.",
+        ins_h2: "Insurance Protection — Life, Health & Motor", ins_sub: "Explore protection policy categories subject to respective insurer underwriting, terms, and waiting periods.", ins_cta: "Request Insurance Callback →",
+        ins_1_t: "Life Insurance", ins_1_d: "Term and life cover options to help protect dependents financially, subject to policy terms and underwriting.", ins_1_a_t: "Pure Term Protection", ins_1_a_d: "Protection-focused cover subject to insurer eligibility.", ins_1_b_t: "Income & Loan Shield", ins_1_b_d: "Helps address liabilities and household obligations as per policy terms.", ins_1_cta: "Inquire Life Cover",
+        ins_2_t: "Health Insurance", ins_2_d: "Medical cover options to help manage hospitalization expenses, subject to policy limits and waiting periods.", ins_2_a_t: "Individual & Family Floater", ins_2_a_d: "Cashless hospitalization at insurer network hospitals (subject to T&C).", ins_2_b_t: "Super Top-Up & Critical Illness", ins_2_b_d: "Optional supplemental covers subject to exclusions and waiting periods.", ins_2_cta: "Inquire Health Cover",
+        ins_3_t: "Motor / Vehicle Insurance", ins_3_d: "Protection options for private cars and two-wheelers against accidental damage and third-party liability, subject to policy terms.", ins_3_a_t: "Comprehensive & Third-Party", ins_3_a_d: "Own-damage, theft, and statutory third-party liability options.", ins_3_b_t: "Optional Add-ons", ins_3_b_d: "Zero-depreciation, engine cover & roadside assistance (where offered by insurer).", ins_3_cta: "Inquire Motor Cover",
+        ins_disc: '<strong>Insurance Disclosure:</strong> Insurance is the subject matter of solicitation and is governed strictly by the respective insurer\'s policy terms, conditions, exclusions, underwriting, and waiting periods. Distribution is subject to valid IRDAI licensing/appointment (no rebating permitted under Section 41 of the Insurance Act, 1938). No claim settlement or return guarantees are implied. For insurance grievances, escalate via <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.',
+        fd_h2: "Fixed Deposits (Bank & Corporate FDs)", fd_sub: "Explore fixed-tenure Bank and Corporate deposit options with cumulative or periodic interest payout schedules.", fd_cta: "Check Latest FD Options →",
+        fd_1_t: "Cumulative & Regular Payout FDs", fd_1_d: "Choose compounding at maturity or monthly/quarterly/annual interest payouts as offered by the issuer.",
+        fd_2_t: "FD Laddering & Liquidity", fd_2_d: "Split deposits across 1-year, 2-year, and 3–5-year maturities so funds mature periodically (premature withdrawal rules apply).",
+        fd_3_t: "Senior Citizen & Tax-Saver FDs", fd_3_d: "Explore senior-citizen rate benefits and 5-year tax-saving FDs eligible under Section 80C (Old Tax Regime only, subject to prevailing tax rules).",
+        fd_disc: "<strong>Fixed Deposit Disclosure:</strong> Interest rates, credit ratings, premature withdrawal penalties, and terms are governed by the respective bank or corporate issuer. Scheduled bank deposits are insured by DICGC up to ₹5 lakh per depositor per bank (aggregate of principal and interest). <strong>Corporate FDs carry credit/default risk and are not covered by DICGC insurance.</strong> Always check the issuer's current credit rating and offer document before investing.",
         comp_h2: "Regulatory Disclosures, Compliance & Contact", comp_sub: "Structured in accordance with SEBI & AMFI guidelines for Mutual Fund Distributors.",
-        comp_badge: "AMFI Registered Mutual Fund Distributor", comp_arn: 'AMFI Registration Number: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD Compliant',
+        comp_badge: "AMFI-Registered Mutual Fund Distributor", comp_arn: 'AMFI Registration Number: <strong style="color:var(--ink);">ARN-334325</strong> &bull; Valid till: <strong style="color:var(--ink);">09 July 2028</strong> &bull; KYD Compliant',
         comp_mob_l: "Mobile Number", comp_mob_s: "Call / Investor Support", comp_em_l: "Email Address", comp_em_s: "Official Correspondence", comp_addr_l: "Registered Office Address", comp_addr_v: "117, Siddharth Shopping Centre, Jamnagar, Gujarat - 361005", comp_btn_em: "Email Distributor",
         comp_stat_tag: "Statutory SEBI & AMFI Disclosures", comp_stat_h3: "Mandatory Investor Information", comp_quote: "“Mutual Fund investments are subject to market risks, read all scheme related documents carefully.”",
-        disc_1: "<strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an AMFI-Registered Mutual Fund Distributor holding <strong>ARN-334325</strong> (not a SEBI-Registered Investment Adviser or Research Analyst).",
-        disc_2: "<strong>Commission Disclosure (Regular Plans):</strong> We distribute Regular Plans of Mutual Fund schemes and receive trail commissions from Asset Management Companies (AMCs), paid out of the scheme's Total Expense Ratio (TER). Direct Plans have a lower expense ratio with no distributor commission. Scheme-wise commission slabs are available upon request.",
-        disc_3: "<strong>Educational Equity Data Disclaimer:</strong> All listed company/sector data (dairy, protein, and raw-material stocks) on this portal is strictly for informational and educational awareness only. It does <strong>not</strong> constitute investment advice, stock tips, or a buy/sell recommendation.",
-        disc_4: "<strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns.",
-        disc_5: '<strong>Code of Conduct &amp; Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For grievances, contact <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>.',
-        foot_sub: "AMFI Registered Mutual Fund Distributor • ARN-334325",
-        foot_disc: '<strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full SEBI/AMFI Disclosures</a>',
-        foot_auto: "Auto-reloads <code>protein_stocks_live.js</code> every 60s.",
+        disc_1: "<strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an <strong>AMFI-Registered Mutual Fund Distributor</strong> holding <strong>ARN-334325</strong> (valid till <strong>09 July 2028</strong>, KYD compliant). We are <strong>not</strong> a SEBI-Registered Investment Adviser (RIA) or Research Analyst (RA) and do not charge advisory fees or provide comprehensive financial planning.",
+        disc_2: "<strong>Commission Disclosure (Regular Plans vs. Direct Plans):</strong> We distribute <strong>Regular Plans</strong> of Mutual Fund schemes and earn monetary trail commissions from Asset Management Companies (AMCs) out of the scheme's Total Expense Ratio (TER), under SEBI's full-trail model (no upfront commissions, gifts, or rebates). <strong>Direct Plans</strong> have a lower expense ratio with no distributor commission and can be purchased directly through AMCs or MF Central. AMC-wise and scheme-wise indicative trail commission disclosures (November 2026) are published below.",
+        disc_4: "<strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns. Calculator illustrations are capped at 12% p.a. and are for conceptual illustration only.",
+        disc_5: '<strong>Code of Conduct &amp; Grievance Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For Mutual Fund grievances, write to <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>. For insurance grievances, use <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.',
+        foot_sub: "AMFI-Registered Mutual Fund Distributor • ARN-334325",
+        foot_disc: '<strong>Statutory Disclaimer:</strong> Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Bhavya Jayesh Ghunchala is an AMFI-Registered Mutual Fund Distributor (ARN-334325) dealing in Regular Plans (trail commission paid by AMCs), not a SEBI-Registered Investment Adviser. <a href="#compliance" style="color:var(--ink);font-weight:600;">View Full Disclosures</a>',
         yr_1: "Year", yr_n: "Years", pa_suf: "% p.a.", cr_unit: "Cr", l_unit: "L",
-        tr_1_l: "Advisory & Distribution Experience", tr_1_s: "Consistent guidance across market cycles",
-        tr_2_l: "Families & Professionals Served", tr_2_s: "Goal-mapped SIPs, Insurance & FDs",
-        tr_3_l: "100% Paperless Digital Onboarding", tr_3_s: "Jamnagar desk serving clients nationwide",
-        tr_4_l: "AMFI Registered & KYD Compliant", tr_4_s: "Free 15-min Portfolio & Cover Audit",
-        cmp_head: "Why Families Choose Personal Advisory Over DIY Apps",
-        cmp_sub: 'Apps let you click "Buy." A dedicated distributor helps you stay invested, protect your family, and avoid costly gaps.',
-        cmp_cta: "Book Free 15-Min Audit →",
-        cmp_diy_tag: "Self-Service DIY Apps",
-        cmp_diy_h: "Isolated Transactions, Zero Context",
-        cmp_diy_1: "Random fund picking based on last year's top-return charts",
-        cmp_diy_2: "Panic redemptions during market dips with nobody to call",
-        cmp_diy_3: "No check on whether your Term Life or Health cover has hidden gaps",
-        cmp_diy_4: "Automated support tickets when your family needs claim assistance",
-        cmp_adv_tag: "Bhavya J. Ghunchala Desk • 5+ Yrs • 250+ Clients",
-        cmp_adv_h: "One Coordinated Family Wealth & Protection Plan",
-        cmp_adv_1: "<strong>Goal-Based Allocation:</strong> SIPs, SWPs, Insurance &amp; FDs aligned to your exact timeline",
-        cmp_adv_2: "<strong>Market-Cycle Handholding:</strong> Direct phone &amp; WhatsApp access to keep compounding intact",
-        cmp_adv_3: "<strong>Claim &amp; Policy Support:</strong> Personal guidance on nominees, cashless hospitals &amp; renewals",
-        cmp_adv_4: "<strong>Pan-India Paperless Execution:</strong> 100% digital KYC, tracking &amp; annual portfolio review",
-        sticky_audit: "Free Portfolio & Cover Audit",
-        mod_h3: "Free 15-Min Portfolio & Insurance Audit",
-        mod_sub: "Share your details for an honest review of your existing SIPs, tax savings, or family insurance cover—zero obligation."
+        tr_1_l: "AMFI-Registered Distributor", tr_1_s: "KYD compliant & NISM certified",
+        tr_2_l: "Full Trail Commission Model", tr_2_s: "Disclosed in line with AMFI norms",
+        tr_3_l: "Paperless Digital Onboarding", tr_3_s: "Jamnagar desk serving clients nationwide",
+        tr_4_l: "Core Product Categories", tr_4_s: "Mutual Funds, Insurance & FDs",
+        sticky_audit: "Request Callback",
+        mod_h3: "Request a Distributor Callback",
+        mod_sub: "Share your details for execution or servicing assistance across Regular Plan Mutual Funds, Insurance, or Fixed Deposits."
       },
       hi: {
-        nav_home: "होम", nav_mf: "MF व SIP", nav_ins: "बीमा", nav_fd: "फिक्स्ड डिपॉजिट", nav_stocks: "शेयर", nav_supply: "सप्लाई चेन", nav_comp: "डिस्क्लोजर",
-        mnav_mf: "म्यूचुअल फंड, SIP और SWP", mnav_ins: "बीमा (जीवन, स्वास्थ्य, मोटर)", mnav_fd: "फिक्स्ड डिपॉजिट (FD)", mnav_stocks: "NSE स्टॉक स्क्रीनर", mnav_supply: "सप्लाई चेन और उत्पाद", mnav_comp: "डिस्क्लोजर और संपर्क",
-        btn_refresh: "↻ भाव रीफ्रेश करें", btn_refreshing: "⟳ अपडेट हो रहा है...", btn_updated: "✓ अपडेट हो गया!",
+        nav_home: "होम", nav_mf: "MF व SIP", nav_ins: "बीमा", nav_fd: "फिक्स्ड डिपॉजिट", nav_comp: "डिस्क्लोजर",
+        mnav_mf: "म्यूचुअल फंड, SIP और SWP", mnav_ins: "बीमा (जीवन, स्वास्थ्य, मोटर)", mnav_fd: "फिक्स्ड डिपॉजिट (FD)", mnav_comp: "डिस्क्लोजर और संपर्क",
         theme_to_light: "☀ लाइट", theme_to_dark: "☾ डार्क",
-        hero_kicker: "भव्य जयेश घुंचाला · AMFI पंजीकृत MFD (ARN-334325)",
-        hero_h1: 'स्थिर संपत्ति, परिवार के हर पड़ाव पर <span class="serif-accent">सुरक्षित</span>।',
-        hero_lead: "जामनगर में <strong>म्यूचुअल फंड (SIP और SWP)</strong>, <strong>जीवन, स्वास्थ्य और मोटर बीमा</strong>, <strong>फिक्स्ड डिपॉजिट</strong> के लिए एक विश्वसनीय सलाहकार डेस्क—आपके परिवार के लक्ष्यों के अनुरूप।",
-        hero_cta1: "पारिवारिक परामर्श बुक करें", hero_cta2: "MF और SIP कैलकुलेटर देखें",
-        fw_title: "3-स्तंभ पारिवारिक संपत्ति ढांचा", fw_1_k: "1. बढ़ाएं", fw_1_v: "MF, SIP और SWP", fw_2_k: "2. सुरक्षित करें", fw_2_v: "जीवन, स्वास्थ्य, मोटर", fw_3_k: "3. स्थिरता", fw_3_v: "FD और डेट फंड",
+        hero_kicker: "भव्य जयेश घुंचाला · AMFI-पंजीकृत म्यूचुअल फंड वितरक (ARN-334325)",
+        hero_h1: 'दीर्घकालिक निवेश, परिवार के हर पड़ाव पर <span class="serif-accent">अनुशासित</span>।',
+        hero_lead: "जामनगर में <strong>AMFI-पंजीकृत म्यूचुअल फंड वितरक (ARN-334325)</strong> — <strong>रेगुलर प्लान म्यूचुअल फंड (SIP और SWP)</strong>, <strong>जीवन, स्वास्थ्य और मोटर बीमा</strong> तथा <strong>फिक्स्ड डिपॉजिट</strong> के लिए पैन-इंडिया डिजिटल निष्पादन सहायता।",
+        hero_cta1: "कॉलबैक अनुरोध करें", hero_cta2: "MF और SIP कैलकुलेटर देखें",
+        fw_title: "3-स्तंभ वितरण ढांचा", fw_1_k: "1. निवेश", fw_1_v: "MF, SIP और SWP", fw_2_k: "2. सुरक्षा", fw_2_v: "जीवन, स्वास्थ्य, मोटर", fw_3_k: "3. जमा", fw_3_v: "FD और डेट फंड",
         office_short: "117, सिद्धार्थ शॉपिंग सेंटर, जामनगर",
-        pil_head: "संपत्ति और सुरक्षा के लिए तीनों स्तंभ क्यों ज़रूरी हैं", pil_sub: "सच्ची वित्तीय सुरक्षा के लिए ग्रोथ, सुरक्षा (बीमा) और तरलता (FD) का एक साथ काम करना ज़रूरी है।",
-        pil_1_t: "ग्रोथ और कैश फ्लो (MF, SIP और SWP)", pil_1_d: "इक्विटी और हाइब्रिड म्यूचुअल फंड आपकी बचत को महंगाई से आगे रखते हैं। <strong>SIP</strong> से फंड बनाएं और <strong>SWP</strong> से मासिक आय पाएं।", pil_1_cta: "MF, SIP और SWP देखें",
-        pil_2_t: "जोखिम सुरक्षा कवच (जीवन, स्वास्थ्य, मोटर)", pil_2_d: "अचानक अस्पताल खर्च या दुर्घटना आपकी जमा पूंजी को तोड़ सकती है। <strong>बीमा</strong> आपके परिवार की रक्षा करता है और आपकी SIP को बिना रुके चलने देता है।", pil_2_cta: "बीमा विकल्प देखें",
-        pil_3_t: "स्थिरता और तरलता (FD और डेट)", pil_3_d: "<strong>फिक्स्ड डिपॉजिट</strong> बिना शेयर बाजार के उतार-चढ़ाव के आपातकालीन फंड और नजदीकी लक्ष्यों के लिए सुरक्षित पूंजी प्रदान करते हैं।", pil_3_cta: "फिक्स्ड डिपॉजिट देखें",
-        prod_head: "वित्तीय उत्पाद सेवाएं", prod_sub: "पूरी जानकारी देखने के लिए किसी भी उत्पाद पर क्लिक करें, या नीचे सीधे परामर्श शुरू करें।", prod_cb: "कॉलबैक अनुरोध करें",
-        sc_mf_t: "म्यूचुअल फंड", sc_mf_d: "आपके जोखिम स्तर, टैक्स और लक्ष्यों के अनुसार इक्विटी, हाइब्रिड और डेट रेगुलर प्लान।",
-        sc_sip_t: "SIP और SWP", sc_sip_d: "₹500/माह से ऑटोमेटेड मासिक निवेश, या रिटायरमेंट के लिए नियमित SWP मासिक आय।",
-        sc_eq_t: "स्टॉक्स और इक्विटी", sc_eq_d: "हमारे लाइव NSE स्टॉक स्क्रीनर के साथ भारतीय सेक्टरों और सूचीबद्ध कंपनियों को ट्रैक करें।",
-        sc_in_t: "बीमा (इंश्योरेंस)", sc_in_d: "आपके परिवार और संपत्ति की सुरक्षा के लिए टर्म लाइफ, फैमिली हेल्थ और मोटर बीमा।",
-        sc_fd_t: "फिक्स्ड डिपॉजिट", sc_fd_d: "निश्चित रिटर्न, लैडरिंग लिक्विडिटी और सुरक्षा के लिए बैंक व कॉर्पोरेट FD।",
-        btn_details: "विवरण", btn_inquire: "पूछताछ", btn_calc: "कैलकुलेटर", btn_start_sip: "SIP शुरू करें", btn_screener: "स्क्रीनर", btn_quote: "कोट प्राप्त करें", btn_rates: "ब्याज दर देखें",
-        lead_tag: "सीधा पारिवारिक परामर्श • ARN-334325", lead_h2: "अपना वित्तीय परामर्श बुक करें", lead_sub: "अपने परिवार का लक्ष्य बताएं और व्यक्तिगत योजना के लिए सीधे WhatsApp या ईमेल भेजें।", lead_calc_btn: "SIP कैलकुलेटर खोलें →",
+        prod_head: "उत्पाद श्रेणियां", prod_sub: "विवरण देखने के लिए किसी भी उत्पाद पर क्लिक करें, या नीचे कॉलबैक अनुरोध करें।", prod_cb: "कॉलबैक अनुरोध करें",
+        sc_mf_t: "म्यूचुअल फंड", sc_mf_d: "रेगुलर प्लान इक्विटी, हाइब्रिड और डेट फंड; ELSS धारा 80C लाभ केवल पुरानी कर व्यवस्था में।",
+        sc_sip_t: "SIP और SWP", sc_sip_d: "योजना की न्यूनतम राशि के अनुसार नियमित मासिक निवेश (SIP) या समयबद्ध निकासी (SWP)।",
+        sc_in_t: "बीमा (इंश्योरेंस)", sc_in_d: "संबंधित बीमा कंपनी की शर्तों और अंडरराइटिंग के अधीन टर्म लाइफ, हेल्थ और मोटर बीमा।",
+        sc_fd_t: "फिक्स्ड डिपॉजिट", sc_fd_d: "बैंक व कॉर्पोरेट FD; कॉर्पोरेट FD में क्रेडिट/डिफ़ॉल्ट जोखिम लागू होता है।",
+        btn_details: "विवरण", btn_inquire: "पूछताछ", btn_calc: "कैलकुलेटर", btn_start_sip: "SIP शुरू करें", btn_quote: "कोट प्राप्त करें", btn_rates: "ब्याज दर देखें",
+        lead_tag: "सीधी पूछताछ • ARN-334325", lead_h2: "वितरक कॉलबैक अनुरोध करें", lead_sub: "निष्पादन सहायता हेतु WhatsApp या ईमेल के माध्यम से जुड़ने के लिए अपनी जानकारी साझा करें।", lead_calc_btn: "SIP कैलकुलेटर खोलें →",
         f_name: "पूरा नाम *", f_name_ph: "उदा. राजेश पटेल", f_phone: "मोबाइल / WhatsApp *", f_phone_ph: "उदा. +91 98XXXXXX10", f_email: "ईमेल (वैकल्पिक)", f_budget: "अनुमानित राशि / SIP", f_budget_ph: "उदा. ₹10,000/माह या ₹2 लाख",
-        f_need: "पारिवारिक वित्तीय परामर्श आवश्यकता",
-        opt_1: "संपूर्ण 3-स्तंभ पारिवारिक योजना (संपत्ति + बीमा + FD)", opt_2: "पहली SIP और दीर्घकालिक संपत्ति निर्माण", opt_3: "बच्चों की शिक्षा / विवाह लक्ष्य योजना", opt_4: "रिटायरमेंट फंड और मासिक SWP आय", opt_5: "स्वास्थ्य, टर्म लाइफ और मोटर बीमा समीक्षा", opt_6: "फिक्स्ड डिपॉजिट और सुरक्षित अल्पकालिक आय",
-        f_prods: "इच्छुक उत्पाद चुनें", pp_mf: "म्यूचुअल फंड", pp_sip: "SIP", pp_swp: "SWP", pp_stocks: "स्टॉक्स", pp_ins: "जीवन व स्वास्थ्य बीमा", pp_motor: "मोटर बीमा", pp_fd: "फिक्स्ड डिपॉजिट",
-        f_note: "लक्ष्य / संदेश (वैकल्पिक)", f_note_ph: "उदा. टैक्स सेविंग ELSS, टर्म बीमा या लंबी अवधि की SIP", f_err: "कृपया पहले अपना नाम और मोबाइल नंबर दर्ज करें।",
+        f_prods: "इच्छुक उत्पाद चुनें", pp_mf: "म्यूचुअल फंड", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "जीवन व स्वास्थ्य बीमा", pp_motor: "मोटर बीमा", pp_fd: "फिक्स्ड डिपॉजिट",
+        f_note: "संदेश (वैकल्पिक)", f_note_ph: "उदा. ELSS, टर्म बीमा या SIP की जानकारी", f_err: "कृपया पहले अपना नाम और मोबाइल नंबर दर्ज करें।",
         btn_wa: "WhatsApp पर भेजें →", btn_em: "ईमेल द्वारा भेजें", btn_call: "कॉल +91 9227 10 30 10",
-        mf_h2: "म्यूचुअल फंड, SIP और SWP", mf_sub: "उद्योग की जानकारी, स्कीम श्रेणियां, कंपाउंडिंग लाभ और इंटरैक्टिव SIP कैलकुलेटर।", mf_cta: "निवेश शुरू करें →",
-        kpi_1_l: "उद्योग की कुल AUM", kpi_1_v: "₹83.39 लाख करोड़", kpi_1_s: "31 अक्टूबर 2026 तक (AMFI)",
-        kpi_2_l: "मासिक औसत AUM", kpi_2_v: "₹85.17 लाख करोड़", kpi_2_s: "अक्टूबर 2026 औसत संपत्ति आधार",
-        kpi_3_l: "मासिक SIP निवेश", kpi_3_v: "₹32,160 करोड़", kpi_3_s: "अक्टूबर 2026 (सितंबर: ₹32,490 Cr)",
-        kpi_4_l: "रिटेल SIP निरंतरता", kpi_4_v: "₹32,000+ करोड़/माह", kpi_4_s: "अगस्त–अक्टूबर 2026 में लगातार",
-        sip_kicker: "इंटरैक्टिव वेल्थ एस्टिमेटर", sip_h2: "अपनी मासिक SIP की योजना बनाएं", sip_sub: "संभावित संपत्ति का अनुमान लगाने के लिए स्लाइड करें और सीधे भव्य जयेश घुंचाला को भेजें।",
-        sip_amt_lbl: "मासिक SIP राशि", sip_yrs_lbl: "निवेश अवधि", sip_rate_lbl: "अनुमानित वार्षिक रिटर्न", sip_inv: "कुल निवेश", sip_gain: "अनुमानित लाभ", sip_tot: "कुल मूल्य",
-        sip_apply: "इस SIP को पूछताछ फॉर्म में भरें →", sip_disc: "*केवल उदाहरण हेतु। म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, योजना से जुड़े सभी दस्तावेज ध्यान से पढ़ें।",
-        why_mf_h3: "म्यूचुअल फंड, SIP और SWP क्यों?", why_mf_sub: "SEBI द्वारा विनियमित, पेशेवर प्रबंधन और दीर्घकालिक कंपाउंडिंग व तरलता के लिए उपयुक्त।",
-        why_1_t: "SIP (व्यवस्थित निवेश योजना) क्यों?", why_1_d: "₹500/माह से ऑटोमेटेड निवेश, बाजार की गिरावट में रुपया-लागत औसत का लाभ और बिना मार्केट टाइमिंग के 10–25 वर्षों में संपत्ति निर्माण।",
-        why_2_t: "SWP (व्यवस्थित निकासी योजना) क्यों?", why_2_d: "रिटायरमेंट या नियमित आय के लिए आपके फंड से तय मासिक भुगतान, जबकि शेष राशि निवेशित रहती है।",
-        why_3_t: "इक्विटी फंड (दीर्घकालिक संपत्ति)", why_3_d: "लार्ज कैप, फ्लेक्सी कैप, मिड कैप, स्मॉल कैप और ELSS (धारा 80C के तहत टैक्स बचत, 3 वर्ष लॉक-इन)।",
-        why_4_t: "हाइब्रिड और डेट फंड (संतुलन व तरलता)", why_4_d: "बैलेंस्ड एडवांटेज, मल्टी-एसेट एलोकेशन, लिक्विड फंड और कॉर्पोरेट बॉन्ड फंड।",
-        ins_h2: "बीमा सुरक्षा — जीवन, स्वास्थ्य और मोटर", ins_sub: "अपने परिवार की जीवनशैली सुरक्षित रखें और मेडिकल या जीवन आपात स्थितियों में अपने निवेश को टूटने से बचाएं।", ins_cta: "बीमा समीक्षा बुक करें →",
-        ins_1_t: "जीवन बीमा (Life Insurance)", ins_1_d: "कमाने वाले सदस्य के न रहने पर परिवार के वित्तीय भविष्य की सुरक्षा करता है।", ins_1_a_t: "प्योर टर्म प्रोटेक्शन", ins_1_a_d: "किफायती प्रीमियम पर बड़ा बीमा कवर।", ins_1_b_t: "आय और ऋण सुरक्षा", ins_1_b_d: "होम/बिजनेस लोन और बच्चों की शिक्षा की सुरक्षा।", ins_1_cta: "लाइफ कवर पूछताछ",
-        ins_2_t: "स्वास्थ्य बीमा (Health Insurance)", ins_2_d: "बढ़ती मेडिकल महंगाई और अस्पताल खर्च से आपकी बचत को बचाता है।", ins_2_a_t: "इंडिविजुअल और फैमिली फ्लोटर", ins_2_a_d: "नेटवर्क अस्पतालों में कैशलेस इलाज।", ins_2_b_t: "सुपर टॉप-अप और क्रिटिकल इलनेस", ins_2_b_d: "कम खर्च में उच्च बीमा कवर।", ins_2_cta: "हेल्थ कवर पूछताछ",
-        ins_3_t: "मोटर / वाहन बीमा", ins_3_d: "दुर्घटनाओं और थर्ड-पार्टी दायित्व के खिलाफ कार और दोपहिया वाहनों की पूर्ण सुरक्षा।", ins_3_a_t: "कॉम्प्रिहेंसिव और थर्ड-पार्टी", ins_3_a_d: "वाहन क्षति, चोरी और कानूनी दायित्व कवर।", ins_3_b_t: "जीरो-डेप और इंजन ऐड-ऑन", ins_3_b_d: "पूरा पार्ट-रिप्लेसमेंट और 24x7 रोडसाइड सहायता।", ins_3_cta: "मोटर कवर पूछताछ",
-        ins_disc: "<strong>बीमा डिस्क्लोजर:</strong> बीमा उत्पाद संबंधित बीमा कंपनी की पॉलिसी शर्तों, अंडरराइटिंग और प्रतीक्षा अवधि के अधीन हैं। किसी क्लेम या रिटर्न की गारंटी नहीं दी जाती।",
-        fd_h2: "फिक्स्ड डिपॉजिट (बैंक और कॉर्पोरेट FD)", fd_sub: "निश्चित, कम अस्थिरता वाली पूंजी सुरक्षा और लचीले ब्याज भुगतान के साथ अपने पोर्टफोलियो को मजबूत करें।", fd_cta: "नवीनतम FD विकल्प देखें →",
-        fd_1_t: "संचयी और नियमित भुगतान FD", fd_1_d: "मैच्योरिटी पर कंपाउंडिंग चुनें या घर की नियमित आय के लिए मासिक/तिमाही/वार्षिक ब्याज भुगतान पाएं।",
-        fd_2_t: "FD लैडरिंग और तरलता", fd_2_d: "जमा को 1, 2 और 3–5 वर्ष की अवधि में विभाजित करें ताकि पूरी FD तोड़े बिना समय-समय पर पैसा मिलता रहे।",
-        fd_3_t: "वरिष्ठ नागरिक और टैक्स-सेवर FD", fd_3_d: "वरिष्ठ नागरिकों के लिए अतिरिक्त ब्याज लाभ और धारा 80C के तहत 5-वर्षीय टैक्स-सेविंग FD (कर नियमों के अधीन)।",
-        fd_disc: "<strong>FD डिस्क्लोजर:</strong> ब्याज दरें, क्रेडिट रेटिंग, समय-पूर्व निकासी शुल्क और जमा बीमा सीमा (DICGC) संबंधित बैंक/कंपनी की शर्तों के अधीन हैं।",
-        stk_h2: "NSE स्टॉक स्क्रीनर और ग्रोथ तुलना", stk_sub: "लाइव NSE भाव, कंपनी लोगो, Q2 FY27 परिणाम और कैपेक्स विवरण। किसी भी कंपनी के नाम पर क्लिक करें।",
-        tab_all: "सभी (9)", tab_dairy: "डेयरी और व्हे (4)", tab_prot: "प्रोटीन ब्रांड (1)", tab_raw: "व्हे कच्चा माल (4)", stk_search_ph: "स्टॉक, टिकर या कच्चा माल खोजें...",
-        th_comp: "कंपनी और टिकर ↕", th_cmp: "वर्तमान भाव ↕", th_cat: "श्रेणी और व्हे लिंक", th_rev: "Q2 FY27 आय", th_yoy: "आय YoY % ↕", th_ebitda: "EBITDA और मार्जिन ↕", th_pat: "शुद्ध लाभ (PAT) ↕", th_cat2: "भविष्य की ग्रोथ और कैपेक्स",
-        back_screener: "← स्क्रीनर पर वापस जाएं", prof_link: "प्रोफ़ाइल", prof_cmp: "वर्तमान भाव", prof_val: "मूल्यांकन", prof_rev: "Q2 FY27 आय", prof_ebitda: "EBITDA और PAT", prof_cat: "भविष्य की ग्रोथ और कैपेक्स", prof_tv: "TradingView पर लाइव चार्ट खोलें ↗", prof_all: "सभी स्टॉक्स की तुलना करें", prof_focus: "उत्पाद और सप्लाई चेन फोकस", prof_switch: "भारत के बढ़ते प्रोटीन और डेयरी इकोसिस्टम का हिस्सा। नीचे स्टॉक बदलें:",
-        sup_h2: "व्हे प्रोटीन कैसे बनता है — सूचीबद्ध वैल्यू चेन", sup_sub: "कच्चे दूध से लेकर इंस्टैंटाइज्ड, फ्लेवर्ड रिटेल व्हे टब और प्रोटीन स्नैक्स तक।",
-        sup_1_t: "दूध और चीज़ व्हे", sup_1_d: "कच्चे दूध से चीज़ व पनीर बनता है, जिससे बीटा-लैक्टोग्लोबुलिन युक्त लिक्विड व्हे निकलता है।",
-        sup_2_t: "इंस्टैंटाइजिंग और कैरियर", sup_2_d: "व्हे पाउडर को फूड इमल्सीफायर्स और मेज़ माल्टोडेक्सट्रिन/डेक्सट्रोज़ के साथ स्प्रे-ड्राई किया जाता है।",
-        sup_3_t: "फ्लेवरिंग और कलरिंग", sup_3_d: "चॉकलेट, वनीला, केसर, फ्रूट फ्लेवर और फूड-ग्रेड रंगों से स्वादिष्ट ब्लेंड तैयार होते हैं।",
-        sup_4_t: "रिटेल प्रोटीन ब्रांड", sup_4_d: "B2C व्हे टब, RTD शेक, प्रोटीन बार और कुकीज़ के रूप में फार्मेसी व क्विक-कॉमर्स पर बिक्री।",
-        pc_1_tag: "तैयार सप्लीमेंट", pc_1_t: "100% शाकाहारी नेटिव व्हे", pc_1_d: "पराग मिल्क फूड्स का Avvatar मंचर में घरेलू चीज़-व्हे से एंड-टू-एंड निर्माण करता है।",
-        pc_2_tag: "फंक्शनल फूड्स", pc_2_t: "प्रोटीन बार, कुकीज़ और पनीर", pc_2_d: "Zydus Wellness (Max Protein) और डेयरी कंपनियां दैनिक प्रोटीन सेवन को लक्ष्य बनाती हैं।",
-        pc_3_tag: "विशेष सामग्री", pc_3_t: "इमल्सीफायर्स, माल्टोडेक्सट्रिन और फ्लेवर", pc_3_d: "Fine Organic, GAEL, S H Kelkar और Vidhi हर न्यूट्रिशन ब्रांड को आवश्यक सामग्री सप्लाई करते हैं।",
+        mf_h2: "म्यूचुअल फंड, SIP और SWP", mf_sub: "उद्योग की जानकारी, स्कीम श्रेणियां, रेगुलर प्लान डिस्क्लोजर और उदाहरणार्थ SIP कैलकुलेटर।", mf_cta: "पूछताछ शुरू करें →",
+        kpi_1_l: "उद्योग की कुल AUM", kpi_1_v: "₹88.89 लाख करोड़", kpi_1_s: "30 नवंबर 2026 तक (AMFI)",
+        kpi_2_l: "मासिक औसत AUM", kpi_2_v: "₹88.83 लाख करोड़", kpi_2_s: "नवंबर 2026 औसत संपत्ति आधार",
+        kpi_3_l: "मासिक SIP निवेश", kpi_3_v: "₹31,965 करोड़", kpi_3_s: "नवंबर-26 (अक्टूबर-26: ₹32,160 Cr)",
+        kpi_4_l: "SIP AUM और खाते", kpi_4_v: "₹19.47 लाख करोड़", kpi_4_s: "9.99 Cr सक्रिय SIP खाते",
+        sip_kicker: "उदाहरणार्थ SIP कैलकुलेटर", sip_h2: "व्यवस्थित निवेश का उदाहरण देखें", sip_sub: "AMFI दिशानिर्देशों के अनुरूप अधिकतम 12% वार्षिक दर तक गणितीय कंपाउंडिंग उदाहरण।",
+        sip_amt_lbl: "मासिक SIP राशि", sip_yrs_lbl: "निवेश अवधि", sip_rate_lbl: "मानित वार्षिक दर (उदाहरण हेतु)", sip_inv: "कुल निवेश", sip_gain: "उदाहरणार्थ अंतर", sip_tot: "उदाहरणार्थ मूल्य",
+        sip_apply: "इस SIP को पूछताछ फॉर्म में भरें →", sip_disc: "*केवल उदाहरण हेतु (AMFI दिशानिर्देशों के अनुसार अधिकतम 12% वार्षिक तक)। यह किसी म्यूचुअल फंड योजना के भावी प्रदर्शन की गारंटी नहीं है। म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, योजना से जुड़े सभी दस्तावेज ध्यान से पढ़ें।",
+        why_mf_h3: "म्यूचुअल फंड, SIP और SWP के बारे में", why_mf_sub: "SEBI द्वारा विनियमित, बाजार से जुड़े निवेश उत्पाद जो रेगुलर प्लान के तहत वितरित किए जाते हैं।",
+        why_1_t: "SIP (व्यवस्थित निवेश योजना)", why_1_d: "योजना की न्यूनतम शर्तों के अनुसार नियमित निवेश। रिटर्न बाजार से जुड़े होते हैं और निश्चित नहीं हैं।",
+        why_2_t: "SWP (व्यवस्थित निकासी योजना)", why_2_d: "तय राशि की समयबद्ध निकासी की सुविधा। यह निश्चित या गारंटीड रिटर्न नहीं है; कम रिटर्न होने पर मूलधन घट सकता है।",
+        why_3_t: "इक्विटी फंड", why_3_d: "लार्ज कैप, फ्लेक्सी कैप, मिड कैप, स्मॉल कैप और ELSS (धारा 80C लाभ केवल पुरानी कर व्यवस्था में, 3 वर्ष लॉक-इन)।",
+        why_4_t: "हाइब्रिड और डेट फंड", why_4_d: "बैलेंस्ड एडवांटेज, मल्टी-एसेट एलोकेशन, लिक्विड फंड और कॉर्पोरेट बॉन्ड फंड — SID/KIM के अनुसार बाजार व क्रेडिट जोखिमों के अधीन।",
+        ins_h2: "बीमा सुरक्षा — जीवन, स्वास्थ्य और मोटर", ins_sub: "संबंधित बीमा कंपनी की अंडरराइटिंग, शर्तों और प्रतीक्षा अवधि के अधीन सुरक्षा विकल्प देखें।", ins_cta: "बीमा कॉलबैक अनुरोध →",
+        ins_1_t: "जीवन बीमा (Life Insurance)", ins_1_d: "पॉलिसी शर्तों और अंडरराइटिंग के अधीन परिवार की वित्तीय सुरक्षा के विकल्प।", ins_1_a_t: "प्योर टर्म प्रोटेक्शन", ins_1_a_d: "बीमा कंपनी की पात्रता के अनुसार सुरक्षा कवर।", ins_1_b_t: "आय और ऋण सुरक्षा", ins_1_b_d: "पॉलिसी शर्तों के अनुसार देनदारियों को कवर करने में सहायक।", ins_1_cta: "लाइफ कवर पूछताछ",
+        ins_2_t: "स्वास्थ्य बीमा (Health Insurance)", ins_2_d: "पॉलिसी सीमा और प्रतीक्षा अवधि के अधीन अस्पताल खर्च के प्रबंधन हेतु कवर।", ins_2_a_t: "इंडिविजुअल और फैमिली फ्लोटर", ins_2_a_d: "शर्तों के अधीन नेटवर्क अस्पतालों में कैशलेस इलाज।", ins_2_b_t: "सुपर टॉप-अप और क्रिटिकल इलनेस", ins_2_b_d: "अतिरिक्त सुरक्षा विकल्प (अपवाद व प्रतीक्षा अवधि लागू)।", ins_2_cta: "हेल्थ कवर पूछताछ",
+        ins_3_t: "मोटर / वाहन बीमा", ins_3_d: "पॉलिसी शर्तों के अधीन दुर्घटना और थर्ड-पार्टी दायित्व के लिए वाहन सुरक्षा।", ins_3_a_t: "कॉम्प्रिहेंसिव और थर्ड-पार्टी", ins_3_a_d: "वाहन क्षति, चोरी और कानूनी दायित्व कवर।", ins_3_b_t: "वैकल्पिक ऐड-ऑन", ins_3_b_d: "जीरो-डेप, इंजन कवर और रोडसाइड सहायता (जहाँ उपलब्ध हो)।", ins_3_cta: "मोटर कवर पूछताछ",
+        ins_disc: '<strong>बीमा डिस्क्लोजर:</strong> बीमा आग्रह का विषय है और संबंधित बीमा कंपनी की पॉलिसी शर्तों, अपवादों, अंडरराइटिंग और प्रतीक्षा अवधि के अधीन है। किसी क्लेम या रिटर्न की गारंटी नहीं है। शिकायत हेतु <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI बीमा भरोसा</a> पर जाएं।',
+        fd_h2: "फिक्स्ड डिपॉजिट (बैंक और कॉर्पोरेट FD)", fd_sub: "संचयी या नियमित ब्याज भुगतान वाले बैंक और कॉर्पोरेट FD विकल्प देखें।", fd_cta: "FD विकल्प देखें →",
+        fd_1_t: "संचयी और नियमित भुगतान FD", fd_1_d: "जारीकर्ता द्वारा प्रदत्त मैच्योरिटी कंपाउंडिंग या मासिक/तिमाही/वार्षिक ब्याज भुगतान विकल्प।",
+        fd_2_t: "FD लैडरिंग और तरलता", fd_2_d: "जमा को 1, 2 और 3–5 वर्ष की अवधि में विभाजित करें (समय-पूर्व निकासी नियम लागू)।",
+        fd_3_t: "वरिष्ठ नागरिक और टैक्स-सेवर FD", fd_3_d: "वरिष्ठ नागरिक ब्याज लाभ और धारा 80C के तहत 5-वर्षीय टैक्स-सेविंग FD (केवल पुरानी कर व्यवस्था में)।",
+        fd_disc: "<strong>FD डिस्क्लोजर:</strong> ब्याज दरें, क्रेडिट रेटिंग और समय-पूर्व निकासी शुल्क संबंधित बैंक/कंपनी के अधीन हैं। अनुसूचित बैंक जमा DICGC द्वारा ₹5 लाख प्रति जमाकर्ता प्रति बैंक तक बीमित हैं। <strong>कॉर्पोरेट FD में क्रेडिट/डिफ़ॉल्ट जोखिम होता है और ये DICGC से बीमित नहीं हैं।</strong>",
         comp_h2: "नियामक डिस्क्लोजर, अनुपालन और संपर्क", comp_sub: "म्यूचुअल फंड वितरकों के लिए SEBI और AMFI दिशानिर्देशों के अनुरूप।",
-        comp_badge: "AMFI पंजीकृत म्यूचुअल फंड वितरक", comp_arn: 'AMFI पंजीकरण संख्या: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD अनुपालित',
+        comp_badge: "AMFI-पंजीकृत म्यूचुअल फंड वितरक", comp_arn: 'AMFI पंजीकरण संख्या: <strong style="color:var(--ink);">ARN-334325</strong> &bull; वैधता: <strong style="color:var(--ink);">09 जुलाई 2028</strong> &bull; KYD अनुपालित',
         comp_mob_l: "मोबाइल नंबर", comp_mob_s: "कॉल / निवेशक सहायता", comp_em_l: "ईमेल पता", comp_em_s: "आधिकारिक पत्राचार", comp_addr_l: "पंजीकृत कार्यालय पता", comp_addr_v: "117, सिद्धार्थ शॉपिंग सेंटर, जामनगर, गुजरात - 361005", comp_btn_em: "ईमेल भेजें",
         comp_stat_tag: "वैधानिक SEBI और AMFI डिस्क्लोजर", comp_stat_h3: "अनिवार्य निवेशक जानकारी", comp_quote: "“म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, योजना से संबंधित सभी दस्तावेजों को ध्यान से पढ़ें।”",
-        disc_1: "<strong>पंजीकरण स्थिति:</strong> भव्य जयेश घुंचाला एक AMFI-पंजीकृत म्यूचुअल फंड वितरक हैं (<strong>ARN-334325</strong>), वे SEBI-पंजीकृत निवेश सलाहकार या रिसर्च एनालिस्ट नहीं हैं।",
-        disc_2: "<strong>कमीशन डिस्क्लोजर (रेगुलर प्लान):</strong> हम म्यूचुअल फंड के रेगुलर प्लान वितरित करते हैं और AMC से ट्रेल कमीशन प्राप्त करते हैं, जो स्कीम के कुल व्यय अनुपात (TER) से दिया जाता है। डायरेक्ट प्लान में कम खर्च अनुपात होता है।",
-        disc_3: "<strong>शैक्षिक इक्विटी डेटा अस्वीकरण:</strong> इस पोर्टल पर सूचीबद्ध कंपनियों/सेक्टरों का डेटा केवल जानकारी और शैक्षिक जागरूकता के लिए है। यह निवेश सलाह या खरीद/बिक्री की सिफारिश <strong>नहीं</strong> है।",
+        disc_1: "<strong>पंजीकरण स्थिति:</strong> भव्य जयेश घुंचाला एक <strong>AMFI-पंजीकृत म्यूचुअल फंड वितरक</strong> हैं (<strong>ARN-334325</strong>, वैधता: <strong>09 जुलाई 2028</strong>), वे SEBI-पंजीकृत निवेश सलाहकार या रिसर्च एनालिस्ट नहीं हैं।",
+        disc_2: "<strong>कमीशन डिस्क्लोजर (रेगुलर बनाम डायरेक्ट प्लान):</strong> हम रेगुलर प्लान वितरित करते हैं और AMC से ट्रेल कमीशन प्राप्त करते हैं (TER से)। डायरेक्ट प्लान में कम खर्च अनुपात होता है। नवंबर 2026 की AMC-वार और स्कीम-वार सांकेतिक ट्रेल कमीशन सूची नीचे प्रकाशित है।",
         disc_4: "<strong>कोई निश्चित रिटर्न नहीं:</strong> पिछला प्रदर्शन भविष्य के परिणामों की गारंटी नहीं है। कोई भी वितरक या AMC रिटर्न का आश्वासन नहीं देता।",
-        disc_5: '<strong>आचार संहिता व शिकायत निवारण:</strong> कार्य AMFI आचार संहिता के अनुरूप है। शिकायत के लिए <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> पर संपर्क करें या <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> पर जाएं।',
-        foot_sub: "AMFI पंजीकृत म्यूचुअल फंड वितरक • ARN-334325",
-        foot_disc: '<strong>वैधानिक अस्वीकरण:</strong> म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, सभी योजना दस्तावेज ध्यान से पढ़ें। इक्विटी डेटा केवल शैक्षिक जागरूकता हेतु है। <a href="#compliance" style="color:var(--ink);font-weight:600;">पूर्ण SEBI/AMFI डिस्क्लोजर देखें</a>',
-        foot_auto: "हर 60 सेकंड में <code>protein_stocks_live.js</code> ऑटो-रीलोड होता है।",
-        yr_1: "वर्ष", yr_n: "वर्ष", pa_suf: "% वार्षिक", cr_unit: "Cr", l_unit: "L"
+        disc_5: '<strong>आचार संहिता व शिकायत निवारण:</strong> शिकायत के लिए <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> पर लिखें या <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> / <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI बीमा भरोसा</a> पर जाएं।',
+        foot_sub: "AMFI-पंजीकृत म्यूचुअल फंड वितरक • ARN-334325",
+        foot_disc: '<strong>वैधानिक अस्वीकरण:</strong> म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, सभी योजना दस्तावेज ध्यान से पढ़ें। भव्य जयेश घुंचाला एक AMFI-पंजीकृत म्यूचुअल फंड वितरक (ARN-334325) हैं, SEBI-पंजीकृत निवेश सलाहकार नहीं। <a href="#compliance" style="color:var(--ink);font-weight:600;">पूर्ण डिस्क्लोजर देखें</a>',
+        yr_1: "वर्ष", yr_n: "वर्ष", pa_suf: "% वार्षिक", cr_unit: "Cr", l_unit: "L",
+        tr_1_l: "AMFI-पंजीकृत वितरक", tr_1_s: "KYD अनुपालित व NISM प्रमाणित",
+        tr_2_l: "पूर्ण ट्रेल कमीशन मॉडल", tr_2_s: "AMFI मानदंडों के अनुरूप घोषित",
+        tr_3_l: "पेपरलेस डिजिटल ऑनबोर्डिंग", tr_3_s: "देशभर में ऑनलाइन सेवाएं",
+        tr_4_l: "मुख्य उत्पाद श्रेणियां", tr_4_s: "म्यूचुअल फंड, बीमा और FD",
+        sticky_audit: "कॉलबैक अनुरोध",
+        mod_h3: "वितरक कॉलबैक अनुरोध करें",
+        mod_sub: "रेगुलर प्लान म्यूचुअल फंड, बीमा या फिक्स्ड डिपॉजिट निष्पादन सहायता के लिए अपनी जानकारी साझा करें।"
       },
       gu: {
-        nav_home: "હોમ", nav_mf: "MF અને SIP", nav_ins: "વીમો", nav_fd: "ફિક્સ્ડ ડિપોઝિટ", nav_stocks: "શેર", nav_supply: "સપ્લાય ચેઇન", nav_comp: "ડિસ્ક્લોઝર",
-        mnav_mf: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mnav_ins: "વીમો (જીવન, આરોગ્ય, મોટર)", mnav_fd: "ફિક્સ્ડ ડિપોઝિટ (FD)", mnav_stocks: "NSE સ્ટોક સ્ક્રીનર", mnav_supply: "સપ્લાય ચેઇન અને ઉત્પાદનો", mnav_comp: "ડિસ્ક્લોઝર અને સંપર્ક",
-        btn_refresh: "↻ ભાવ રિફ્રેશ કરો", btn_refreshing: "⟳ અપડેટ થઈ રહ્યું છે...", btn_updated: "✓ અપડેટ થયું!",
+        nav_home: "હોમ", nav_mf: "MF અને SIP", nav_ins: "વીમો", nav_fd: "ફિક્સ્ડ ડિપોઝિટ", nav_comp: "ડિસ્ક્લોઝર",
+        mnav_mf: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mnav_ins: "વીમો (જીવન, આરોગ્ય, મોટર)", mnav_fd: "ફિક્સ્ડ ડિપોઝિટ (FD)", mnav_comp: "ડિસ્ક્લોઝર અને સંપર્ક",
         theme_to_light: "☀ લાઇટ", theme_to_dark: "☾ ડાર્ક",
-        hero_kicker: "ભવ્ય જયેશ ઘુંચાલા · AMFI રજિસ્ટર્ડ MFD (ARN-334325)",
-        hero_h1: 'સ્થિર સંપત્તિ, પરિવારના દરેક તબક્કે <span class="serif-accent">સુરક્ષિત</span>.',
-        hero_lead: "જામનગરમાં <strong>મ્યુચ્યુઅલ ફંડ (SIP અને SWP)</strong>, <strong>જીવન, આરોગ્ય અને મોટર વીમો</strong>, <strong>ફિક્સ્ડ ડિપોઝિટ</strong> અને <strong>ઇક્વિટી માહિતી</strong> માટે એક વિશ્વસનીય સલાહકાર ડેસ્ક—તમારા પરિવારના લક્ષ્યો મુજબ.",
-        hero_cta1: "પારિવારિક પરામર્શ બુક કરો", hero_cta2: "MF અને SIP કેલ્ક્યુલેટર જુઓ",
-        fw_title: "૩-સ્તંભ પારિવારિક સંપત્તિ માળખું", fw_1_k: "૧. વૃદ્ધિ", fw_1_v: "MF, SIP અને SWP", fw_2_k: "૨. સુરક્ષા", fw_2_v: "જીવન, આરોગ્ય, મોટર", fw_3_k: "૩. સ્થિરતા", fw_3_v: "FD અને ડેટ ફંડ",
+        hero_kicker: "ભવ્ય જયેશ ઘુંચાલા · AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક (ARN-334325)",
+        hero_h1: 'લાંબા ગાળાનું રોકાણ, પરિવારના દરેક તબક્કે <span class="serif-accent">શિસ્તબદ્ધ</span>.',
+        hero_lead: "જામનગરમાં <strong>AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક (ARN-334325)</strong> — <strong>રેગ્યુલર પ્લાન મ્યુચ્યુઅલ ફંડ (SIP અને SWP)</strong>, <strong>જીવન, આરોગ્ય અને મોટર વીમો</strong> અને <strong>ફિક્સ્ડ ડિપોઝિટ</strong> માટે પાન-ઇન્ડિયા ડિજિટલ સહાય.",
+        hero_cta1: "કોલબેક વિનંતી કરો", hero_cta2: "MF અને SIP કેલ્ક્યુલેટર જુઓ",
+        fw_title: "૩-સ્તંભ વિતરણ માળખું", fw_1_k: "૧. રોકાણ", fw_1_v: "MF, SIP અને SWP", fw_2_k: "૨. સુરક્ષા", fw_2_v: "જીવન, આરોગ્ય, મોટર", fw_3_k: "૩. ડિપોઝિટ", fw_3_v: "FD અને ડેટ ફંડ",
         office_short: "૧૧૭, સિદ્ધાર્થ શોપિંગ સેન્ટર, જામનગર",
-        pil_head: "સંપત્તિ અને સુરક્ષા માટે ત્રણેય સ્તંભ કેમ જરૂરી છે", pil_sub: "સાચી નાણાકીય સુરક્ષા માટે વૃદ્ધિ, સુરક્ષા (વીમો) અને તરલતા (FD) સાથે મળીને કામ કરે તે જરૂરી છે.",
-        pil_1_t: "વૃદ્ધિ અને રોકડ પ્રવાહ (MF, SIP અને SWP)", pil_1_d: "ઇક્વિટી અને હાઇબ્રિડ મ્યુચ્યુઅલ ફંડ તમારી બચતને મોંઘવારીથી આગળ રાખે છે. <strong>SIP</strong> થી ફંડ બનાવો અને <strong>SWP</strong> થી માસિક આવક મેળવો.", pil_1_cta: "MF, SIP અને SWP જુઓ",
-        pil_2_t: "જોખમ સુરક્ષા કવચ (જીવન, આરોગ્ય, મોટર)", pil_2_d: "હોસ્પિટલનું મોટું બિલ કે અકસ્માત તમારી બચત તોડી શકે છે. <strong>વીમો</strong> પરિવારની રક્ષા કરે છે અને તમારી SIP અટક્યા વિના ચાલુ રાખે છે.", pil_2_cta: "વીમા વિકલ્પો જુઓ",
-        pil_3_t: "સ્થિરતા અને તરલતા (FD અને ડેટ)", pil_3_d: "<strong>ફિક્સ્ડ ડિપોઝિટ</strong> શેરબજારની વધઘટ વિના ઇમરજન્સી ફંડ અને નજીકના લક્ષ્યો માટે સુરક્ષિત મૂડી આપે છે.", pil_3_cta: "ફિક્સ્ડ ડિપોઝિટ જુઓ",
-        prod_head: "નાણાકીય ઉત્પાદનો", prod_sub: "સંપૂર્ણ માહિતી જોવા માટે કોઈપણ ઉત્પાદન પર ક્લિક કરો, અથવા નીચે સીધો પરામર્શ શરૂ કરો.", prod_cb: "કોલબેક વિનંતી કરો",
-        sc_mf_t: "મ્યુચ્યુઅલ ફંડ", sc_mf_d: "તમારી જોખમ ક્ષમતા, ટેક્સ અને લક્ષ્યો મુજબ ઇક્વિટી, હાઇબ્રિડ અને ડેટ રેગ્યુલર પ્લાન.",
-        sc_sip_t: "SIP અને SWP", sc_sip_d: "₹૫૦૦/માસ થી ઓટોમેટેડ માસિક રોકાણ, અથવા નિવૃત્તિ માટે નિયમિત SWP માસિક આવક.",
-        sc_eq_t: "સ્ટોક્સ અને ઇક્વિટી", sc_eq_d: "અમારા લાઇવ NSE સ્ટોક સ્ક્રીનર સાથે ભારતીય ક્ષેત્રો અને લિસ્ટેડ કંપનીઓને ટ્રેક કરો.",
-        sc_in_t: "વીમો (ઇન્શ્યોરન્સ)", sc_in_d: "તમારા પરિવાર અને સંપત્તિની સુરક્ષા માટે ટર્મ લાઇફ, ફેમિલી હેલ્થ અને મોટર વીમો.",
-        sc_fd_t: "ફિક્સ્ડ ડિપોઝિટ", sc_fd_d: "નિશ્ચિત વળતર, લેડરિંગ લિક્વિડિટી અને સુરક્ષા માટે બેંક અને કોર્પોરેટ FD.",
-        btn_details: "વિગતો", btn_inquire: "પૂછપરછ", btn_calc: "કેલ્ક્યુલેટર", btn_start_sip: "SIP શરૂ કરો", btn_screener: "સ્ક્રીનર", btn_quote: "ક્વોટ મેળવો", btn_rates: "વ્યાજ દર જુઓ",
-        lead_tag: "સીધો પારિવારિક પરામર્શ • ARN-334325", lead_h2: "તમારો નાણાકીય પરામર્શ બુક કરો", lead_sub: "તમારા પરિવારનો લક્ષ્ય જણાવો અને વ્યક્તિગત પ્લાન માટે સીધા WhatsApp અથવા ઇમેઇલ મોકલો.", lead_calc_btn: "SIP કેલ્ક્યુલેટર ખોલો →",
+        prod_head: "ઉત્પાદન શ્રેણીઓ", prod_sub: "વિગતો જોવા માટે કોઈપણ ઉત્પાદન પર ક્લિક કરો, અથવા નીચે કોલબેક વિનંતી કરો.", prod_cb: "કોલબેક વિનંતી કરો",
+        sc_mf_t: "મ્યુચ્યુઅલ ફંડ", sc_mf_d: "રેગ્યુલર પ્લાન ઇક્વિટી, હાઇબ્રિડ અને ડેટ ફંડ; ELSS કલમ 80C લાભ માત્ર જૂની કર વ્યવસ્થામાં.",
+        sc_sip_t: "SIP અને SWP", sc_sip_d: "સ્કીમની ન્યૂનતમ રકમ મુજબ નિયમિત માસિક રોકાણ (SIP) અથવા સમયસર ઉપાડ (SWP).",
+        sc_in_t: "વીમો (ઇન્શ્યોરન્સ)", sc_in_d: "સંબંધિત વીમા કંપનીની શરતો અને અંડરરાઇટિંગને આધીન ટર્મ લાઇફ, હેલ્થ અને મોટર વીમો.",
+        sc_fd_t: "ફિક્સ્ડ ડિપોઝિટ", sc_fd_d: "બેંક અને કોર્પોરેટ FD; કોર્પોરેટ FD માં ક્રેડિટ/ડિફોલ્ટ જોખમ રહેલું છે.",
+        btn_details: "વિગતો", btn_inquire: "પૂછપરછ", btn_calc: "કેલ્ક્યુલેટર", btn_start_sip: "SIP શરૂ કરો", btn_quote: "ક્વોટ મેળવો", btn_rates: "વ્યાજ દર જુઓ",
+        lead_tag: "સીધી પૂછપરછ • ARN-334325", lead_h2: "વિતરક કોલબેક વિનંતી કરો", lead_sub: "સહાય માટે WhatsApp અથવા ઇમેઇલ દ્વારા જોડાવા તમારી વિગતો શેર કરો.", lead_calc_btn: "SIP કેલ્ક્યુલેટર ખોલો →",
         f_name: "પૂરું નામ *", f_name_ph: "દા.ત. રાજેશ પટેલ", f_phone: "મોબાઇલ / WhatsApp *", f_phone_ph: "દા.ત. +91 98XXXXXX10", f_email: "ઇમેઇલ (વૈકલ્પિક)", f_budget: "અંદાજિત રકમ / SIP", f_budget_ph: "દા.ત. ₹૧૦,૦૦૦/માસ અથવા ₹૨ લાખ",
-        f_need: "પારિવારિક નાણાકીય પરામર્શની જરૂરિયાત",
-        opt_1: "સંપૂર્ણ ૩-સ્તંભ પારિવારિક પ્લાન (સંપત્તિ + વીમો + FD)", opt_2: "પ્રથમ SIP અને લાંબા ગાળાની સંપત્તિ નિર્માણ", opt_3: "બાળકોના શિક્ષણ / લગ્ન લક્ષ્ય આયોજન", opt_4: "નિવૃત્તિ ફંડ અને માસિક SWP આવક", opt_5: "આરોગ્ય, ટર્મ લાઇફ અને મોટર વીમા સમીક્ષા", opt_6: "ફિક્સ્ડ ડિપોઝિટ અને સુરક્ષિત ટૂંકા ગાળાની આવક",
-        f_prods: "રસ ધરાવતા ઉત્પાદનો", pp_mf: "મ્યુચ્યુઅલ ફંડ", pp_sip: "SIP", pp_swp: "SWP", pp_stocks: "સ્ટોક્સ", pp_ins: "જીવન અને આરોગ્ય વીમો", pp_motor: "મોટર વીમો", pp_fd: "ફિક્સ્ડ ડિપોઝિટ",
-        f_note: "લક્ષ્ય / સંદેશ (વૈકલ્પિક)", f_note_ph: "દા.ત. ટેક્સ બચત ELSS, ટર્મ વીમો અથવા લાંબા ગાળાની SIP", f_err: "કૃપા કરીને પહેલા તમારું નામ અને મોબાઇલ નંબર દાખલ કરો.",
+        f_prods: "રસ ધરાવતા ઉત્પાદનો", pp_mf: "મ્યુચ્યુઅલ ફંડ", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "જીવન અને આરોગ્ય વીમો", pp_motor: "મોટર વીમો", pp_fd: "ફિક્સ્ડ ડિપોઝિટ",
+        f_note: "સંદેશ (વૈકલ્પિક)", f_note_ph: "દા.ત. ELSS, ટર્મ વીમો અથવા SIP વિશે પૂછપરછ", f_err: "કૃપા કરીને પહેલા તમારું નામ અને મોબાઇલ નંબર દાખલ કરો.",
         btn_wa: "WhatsApp દ્વારા મોકલો →", btn_em: "ઇમેઇલ દ્વારા મોકલો", btn_call: "કોલ +91 9227 10 30 10",
-        mf_h2: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mf_sub: "ઉદ્યોગની માહિતી, સ્કીમ પ્રકારો, કમ્પાઉન્ડિંગના ફાયદા અને ઇન્ટરેક્ટિવ SIP કેલ્ક્યુલેટર.", mf_cta: "રોકાણ શરૂ કરો →",
-        kpi_1_l: "ઉદ્યોગની કુલ AUM", kpi_1_v: "₹83.39 લાખ કરોડ", kpi_1_s: "૩૧ ઓક્ટોબર ૨૦૨૬ સુધી (AMFI)",
-        kpi_2_l: "માસિક સરેરાશ AUM", kpi_2_v: "₹85.17 લાખ કરોડ", kpi_2_s: "ઓક્ટોબર ૨૦૨૬ સરેરાશ એસેટ બેઝ",
-        kpi_3_l: "માસિક SIP પ્રવાહ", kpi_3_v: "₹32,160 કરોડ", kpi_3_s: "ઓક્ટો ૨૦૨૬ (સપ્ટે: ₹32,490 Cr)",
-        kpi_4_l: "રિટેલ SIP સાતત્ય", kpi_4_v: "₹32,000+ કરોડ/માસ", kpi_4_s: "ઓગસ્ટ–ઓક્ટોબર ૨૦૨૬ દરમિયાન",
-        sip_kicker: "ઇન્ટરેક્ટિવ વેલ્થ એસ્ટિમેટર", sip_h2: "તમારી માસિક SIP નું આયોજન કરો", sip_sub: "સંભવિત સંપત્તિનો અંદાજ જોવા સ્લાઇડ કરો અને સીધો ભવ્ય જયેશ ઘુંચાલાને મોકલો.",
-        sip_amt_lbl: "માસિક SIP રકમ", sip_yrs_lbl: "રોકાણ સમયગાળો", sip_rate_lbl: "અંદાજિત વાર્ષિક વળતર", sip_inv: "કુલ રોકાણ", sip_gain: "અંદાજિત નફો", sip_tot: "કુલ મૂલ્ય",
-        sip_apply: "આ SIP પૂછપરછ ફોર્મમાં વાપરો →", sip_disc: "*માત્ર ઉદાહરણ માટે. મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, યોજના સંબંધિત તમામ દસ્તાવેજો ધ્યાનથી વાંચો.",
-        why_mf_h3: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP શા માટે?", why_mf_sub: "SEBI નિયંત્રિત, વ્યાવસાયિક સંચાલિત અને લાંબા ગાળાના કમ્પાઉન્ડિંગ તથા તરલતા માટે ઉત્તમ.",
-        why_1_t: "SIP (સિસ્ટમેટિક ઇન્વેસ્ટમેન્ટ પ્લાન) શા માટે?", why_1_d: "₹૫૦૦/માસ થી ઓટોમેટેડ રોકાણ, બજારના ઘટાડામાં રૂપી-કોસ્ટ એવરેજિંગનો લાભ અને ૧૦–૨૫ વર્ષમાં સંપત્તિ નિર્માણ.",
-        why_2_t: "SWP (સિસ્ટમેટિક વિથડ્રોઅલ પ્લાન) શા માટે?", why_2_d: "નિવૃત્તિ કે નિયમિત આવક માટે તમારા ફંડમાંથી નિશ્ચિત માસિક ચૂકવણી, જ્યારે બાકીની રકમ રોકાયેલી રહે છે.",
-        why_3_t: "ઇક્વિટી ફંડ (લાંબા ગાળાની સંપત્તિ)", why_3_d: "લાર્જ કેપ, ફ્લેક્સી કેપ, મિડ કેપ, સ્મોલ કેપ અને ELSS (કલમ 80C હેઠળ ટેક્સ બચત, ૩ વર્ષ લોક-ઇન).",
-        why_4_t: "હાઇબ્રિડ અને ડેટ ફંડ (સંતુલન અને તરલતા)", why_4_d: "બેલેન્સ્ડ એડવાન્ટેજ, મલ્ટી-એસેટ એલોકેશન, લિક્વિડ ફંડ અને કોર્પોરેટ બોન્ડ ફંડ.",
-        ins_h2: "વીમા સુરક્ષા — જીવન, આરોગ્ય અને મોટર", ins_sub: "તમારા પરિવારની જીવનશૈલી સુરક્ષિત રાખો અને મેડિકલ કે જીવન કટોકટીમાં તમારા રોકાણને તૂટતા બચાવો.", ins_cta: "વીમા સમીક્ષા બુક કરો →",
-        ins_1_t: "જીવન વીમો (Life Insurance)", ins_1_d: "કમાનાર વ્યક્તિની ગેરહાજરીમાં પરિવારના નાણાકીય ભવિષ્યની રક્ષા કરે છે.", ins_1_a_t: "પ્યોર ટર્મ પ્રોટેક્શન", ins_1_a_d: "ઓછા પ્રીમિયમમાં મોટું વીમા કવચ.", ins_1_b_t: "આવક અને લોન સુરક્ષા", ins_1_b_d: "હોમ/બિઝનેસ લોન અને બાળકોના શિક્ષણની સુરક્ષા.", ins_1_cta: "લાઇફ કવર પૂછપરછ",
-        ins_2_t: "આરોગ્ય વીમો (Health Insurance)", ins_2_d: "વધતી તબીબી મોંઘવારી અને હોસ્પિટલના ખર્ચથી તમારી બચતને બચાવે છે.", ins_2_a_t: "ઇન્ડિવિઝ્યુઅલ અને ફેમિલી ફ્લોટર", ins_2_a_d: "નેટવર્ક હોસ્પિટલોમાં કેશલેસ સારવાર.", ins_2_b_t: "સુપર ટોપ-અપ અને ક્રિટિકલ ઇલનેસ", ins_2_b_d: "ઓછા ખર્ચમાં વધુ વીમા કવચ.", ins_2_cta: "હેલ્થ કવર પૂછપરછ",
-        ins_3_t: "મોટર / વાહન વીમો", ins_3_d: "અકસ્માત અને થર્ડ-પાર્ટી જવાબદારી સામે કાર અને ટુ-વ્હીલર માટે સંપૂર્ણ સુરક્ષા.", ins_3_a_t: "કોમ્પ્રિહેન્સિવ અને થર્ડ-પાર્ટી", ins_3_a_d: "વાહન નુકસાન, ચોરી અને કાયદેસર જવાબદારી કવર.", ins_3_b_t: "ઝીરો-ડેપ અને એન્જિન એડ-ઓન", ins_3_b_d: "સંપૂર્ણ પાર્ટ-રિપ્લેસમેન્ટ અને 24x7 રોડસાઇડ સહાય.", ins_3_cta: "મોટર કવર પૂછપરછ",
-        ins_disc: "<strong>વીમા ડિસ્ક્લોઝર:</strong> વીમા ઉત્પાદનો સંબંધિત વીમા કંપનીની પોલિસી શરતો, અંડરરાઇટિંગ અને વેઇટિંગ પીરિયડને આધીન છે. કોઈ ક્લેમ કે વળતરની ગેરંટી નથી.",
-        fd_h2: "ફિક્સ્ડ ડિપોઝિટ (બેંક અને કોર્પોરેટ FD)", fd_sub: "નિશ્ચિત, ઓછા જોખમવાળી મૂડી સુરક્ષા અને લવચીક વ્યાજ ચૂકવણી સાથે તમારા પોર્ટફોલિયોને મજબૂત બનાવો.", fd_cta: "તાજા FD વિકલ્પો જુઓ →",
-        fd_1_t: "ક્યુમ્યુલેટિવ અને નિયમિત વ્યાજ FD", fd_1_d: "મેચ્યોરિટી પર કમ્પાઉન્ડિંગ પસંદ કરો અથવા ઘરની નિયમિત આવક માટે માસિક/ત્રિમાસિક/વાર્ષિક વ્યાજ મેળવો.",
-        fd_2_t: "FD લેડરિંગ અને તરલતા", fd_2_d: "જમા રકમને ૧, ૨ અને ૩–૫ વર્ષમાં વહેંચો જેથી આખી FD તોડ્યા વિના સમયાંતરે નાણાં ઉપલબ્ધ રહે.",
-        fd_3_t: "વરિષ્ઠ નાગરિક અને ટેક્સ-સેવર FD", fd_3_d: "વરિષ્ઠ નાગરિકો માટે વધારાના વ્યાજ લાભ અને કલમ 80C હેઠળ ૫-વર્ષની ટેક્સ-સેવિંગ FD (કર નિયમોને આધીન).",
-        fd_disc: "<strong>FD ડિસ્ક્લોઝર:</strong> વ્યાજ દરો, ક્રેડિટ રેટિંગ, સમય પહેલા ઉપાડના નિયમો અને ડિપોઝિટ વીમા મર્યાદા (DICGC) સંબંધિત બેંક/કંપનીની શરતોને આધીન છે.",
-        stk_h2: "NSE સ્ટોક સ્ક્રીનર અને ગ્રોથ તુલના", stk_sub: "લાઇવ NSE ભાવ, કંપની લોગો, Q2 FY27 પરિણામો અને કેપેક્સ વિગતો. વિગતવાર પેજ માટે કંપનીના નામ પર ક્લિક કરો.",
-        tab_all: "બધા (9)", tab_dairy: "ડેરી અને વ્હે (4)", tab_prot: "પ્રોટીન બ્રાન્ડ્સ (1)", tab_raw: "વ્હે કાચો માલ (4)", stk_search_ph: "સ્ટોક, ટિકર અથવા કાચો માલ શોધો...",
-        th_comp: "કંપની અને ટિકર ↕", th_cmp: "વર્તમાન ભાવ ↕", th_cat: "કેટેગરી અને વ્હે લિંક", th_rev: "Q2 FY27 આવક", th_yoy: "આવક YoY % ↕", th_ebitda: "EBITDA અને માર્જિન ↕", th_pat: "ચોખ્ખો નફો (PAT) ↕", th_cat2: "ભવિષ્યની વૃદ્ધિ અને કેપેક્સ",
-        back_screener: "← સ્ક્રીનર પર પાછા જાઓ", prof_link: "પ્રોફાઇલ", prof_cmp: "વર્તમાન ભાવ", prof_val: "મૂલ્યાંકન", prof_rev: "Q2 FY27 આવક", prof_ebitda: "EBITDA અને PAT", prof_cat: "ભવિષ્યની વૃદ્ધિ અને કેપેક્સ", prof_tv: "TradingView પર લાઇવ ચાર્ટ ખોલો ↗", prof_all: "બધા સ્ટોક્સની તુલના કરો", prof_focus: "ઉત્પાદન અને સપ્લાય ચેઇન ફોકસ", prof_switch: "ભારતના વધતા પ્રોટીન અને ડેરી ઇકોસિસ્ટમનો ભાગ. નીચે સ્ટોક બદલો:",
-        sup_h2: "વ્હે પ્રોટીન કેવી રીતે બને છે — લિસ્ટેડ વેલ્યુ ચેઇન", sup_sub: "કાચા દૂધથી લઈને ઇન્સ્ટન્ટાઇઝ્ડ, ફ્લેવર્ડ રિટેલ વ્હે ટબ અને પ્રોટીન સ્નેક્સ સુધી.",
-        sup_1_t: "દૂધ અને ચીઝ વ્હે", sup_1_d: "કાચા દૂધમાંથી ચીઝ અને પનીર બને છે, જેમાંથી બીટા-લેક્ટોગ્લોબ્યુલિન ધરાવતું લિક્વિડ વ્હે નીકળે છે.",
-        sup_2_t: "ઇન્સ્ટન્ટાઇઝિંગ અને કેરિયર્સ", sup_2_d: "વ્હે પાવડરને ફૂડ ઇમલ્સિફાયર્સ અને મકાઈના માલ્ટોડેક્સ્ટ્રિન/ડેક્સ્ટ્રોઝ સાથે સ્પ્રે-ડ્રાય કરવામાં આવે છે.",
-        sup_3_t: "ફ્લેવરિંગ અને કલરિંગ", sup_3_d: "ચોકલેટ, વેનીલા, કેસર, ફ્રૂટ ફ્લેવર અને ફૂડ-ગ્રેડ રંગોથી સ્વાદિષ્ટ બ્લેન્ડ તૈયાર થાય છે.",
-        sup_4_t: "રિટેલ પ્રોટીન બ્રાન્ડ્સ", sup_4_d: "B2C વ્હે ટબ, RTD શેક, પ્રોટીન બાર અને કૂકીઝ સ્વરૂપે ફાર્મસી અને ક્વિક-કોમર્સ પર વેચાણ.",
-        pc_1_tag: "તૈયાર સપ્લિમેન્ટ", pc_1_t: "૧૦૦% શાકાહારી નેટિવ વ્હે", pc_1_d: "પરાગ મિલ્ક ફૂડ્સનું Avvatar મંચરમાં સ્થાનિક ચીઝ-વ્હેમાંથી એન્ડ-ટુ-એન્ડ ઉત્પાદન કરે છે.",
-        pc_2_tag: "ફંક્શનલ ફૂડ્સ", pc_2_t: "પ્રોટીન બાર, કૂકીઝ અને પનીર", pc_2_d: "Zydus Wellness (Max Protein) અને ડેરી કંપનીઓ દૈનિક પ્રોટીન જરૂરિયાતને લક્ષ્ય બનાવે છે.",
-        pc_3_tag: "ખાસ ઘટકો", pc_3_t: "ઇમલ્સિફાયર્સ, માલ્ટોડેક્સ્ટ્રિન અને ફ્લેવર્સ", pc_3_d: "Fine Organic, GAEL, S H Kelkar અને Vidhi દરેક ન્યુટ્રિશન બ્રાન્ડને જરૂરી ઘટકો સપ્લાય કરે છે.",
+        mf_h2: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mf_sub: "ઉદ્યોગની માહિતી, સ્કીમ પ્રકારો, રેગ્યુલર પ્લાન ડિસ્ક્લોઝર અને ઉદાહરણરૂપ SIP કેલ્ક્યુલેટર.", mf_cta: "પૂછપરછ શરૂ કરો →",
+        kpi_1_l: "ઉદ્યોગની કુલ AUM", kpi_1_v: "₹88.89 લાખ કરોડ", kpi_1_s: "૩૦ નવેમ્બર ૨૦૨૬ સુધી (AMFI)",
+        kpi_2_l: "માસિક સરેરાશ AUM", kpi_2_v: "₹88.83 લાખ કરોડ", kpi_2_s: "નવેમ્બર ૨૦૨૬ સરેરાશ એસેટ બેઝ",
+        kpi_3_l: "માસિક SIP પ્રવાહ", kpi_3_v: "₹31,965 કરોડ", kpi_3_s: "નવે-26 (ઓક્ટો-26: ₹32,160 Cr)",
+        kpi_4_l: "SIP AUM અને ખાતા", kpi_4_v: "₹19.47 લાખ કરોડ", kpi_4_s: "9.99 Cr સક્રિય SIP ખાતા",
+        sip_kicker: "ઉદાહરણરૂપ SIP કેલ્ક્યુલેટર", sip_h2: "સિસ્ટમેટિક રોકાણનું ઉદાહરણ જુઓ", sip_sub: "AMFI માર્ગદર્શિકા મુજબ મહત્તમ 12% વાર્ષિક દર સુધી ગાણિતિક કમ્પાઉન્ડિંગ ઉદાહરણ.",
+        sip_amt_lbl: "માસિક SIP રકમ", sip_yrs_lbl: "રોકાણ સમયગાળો", sip_rate_lbl: "ધારેલો વાર્ષિક દર (ઉદાહરણ માટે)", sip_inv: "કુલ રોકાણ", sip_gain: "ઉદાહરણરૂપ તફાવત", sip_tot: "ઉદાહરણરૂપ મૂલ્ય",
+        sip_apply: "આ SIP પૂછપરછ ફોર્મમાં વાપરો →", sip_disc: "*માત્ર ઉદાહરણ માટે (AMFI માર્ગદર્શિકા મુજબ મહત્તમ 12% વાર્ષિક સુધી). આ કોઈ મ્યુચ્યુઅલ ફંડ સ્કીમના ભાવિ વળતરની બાંયધરી નથી. મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, યોજના સંબંધિત તમામ દસ્તાવેજો ધ્યાનથી વાંચો.",
+        why_mf_h3: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP વિશે", why_mf_sub: "SEBI નિયંત્રિત, બજાર આધારિત રોકાણ ઉત્પાદનો જે રેગ્યુલર પ્લાન હેઠળ વિતરિત થાય છે.",
+        why_1_t: "SIP (સિસ્ટમેટિક ઇન્વેસ્ટમેન્ટ પ્લાન)", why_1_d: "સ્કીમની શરતો મુજબ નિયમિત રોકાણ. વળતર બજાર આધારિત છે અને નિશ્ચિત નથી.",
+        why_2_t: "SWP (સિસ્ટમેટિક વિથડ્રોઅલ પ્લાન)", why_2_d: "નક્કી કરેલી રકમનો સમયસર ઉપાડ. આ નિશ્ચિત કે ગેરંટીડ વળતર નથી; ઓછા વળતરના સંજોગોમાં મૂળ રકમ ઘટી શકે છે.",
+        why_3_t: "ઇક્વિટી ફંડ", why_3_d: "લાર્જ કેપ, ફ્લેક્સી કેપ, મિડ કેપ, સ્મોલ કેપ અને ELSS (કલમ 80C લાભ માત્ર જૂની કર વ્યવસ્થામાં, ૩ વર્ષ લોક-ઇન).",
+        why_4_t: "હાઇબ્રિડ અને ડેટ ફંડ", why_4_d: "બેલેન્સ્ડ એડવાન્ટેજ, મલ્ટી-એસેટ એલોકેશન, લિક્વિડ ફંડ અને કોર્પોરેટ બોન્ડ ફંડ — SID/KIM મુજબ જોખમોને આધીન.",
+        ins_h2: "વીમા સુરક્ષા — જીવન, આરોગ્ય અને મોટર", ins_sub: "સંબંધિત વીમા કંપનીની અંડરરાઇટિંગ, શરતો અને વેઇટિંગ પીરિયડને આધીન સુરક્ષા વિકલ્પો જુઓ.", ins_cta: "વીમા કોલબેક વિનંતી →",
+        ins_1_t: "જીવન વીમો (Life Insurance)", ins_1_d: "પોલિસી શરતો અને અંડરરાઇટિંગને આધીન પરિવારની નાણાકીય સુરક્ષાના વિકલ્પો.", ins_1_a_t: "પ્યોર ટર્મ પ્રોટેક્શન", ins_1_a_d: "વીમા કંપનીની પાત્રતા મુજબ સુરક્ષા કવચ.", ins_1_b_t: "આવક અને લોન સુરક્ષા", ins_1_b_d: "પોલિસી શરતો મુજબ જવાબદારીઓ કવર કરવામાં સહાયક.", ins_1_cta: "લાઇફ કવર પૂછપરછ",
+        ins_2_t: "આરોગ્ય વીમો (Health Insurance)", ins_2_d: "પોલિસી મર્યાદા અને વેઇટિંગ પીરિયડને આધીન હોસ્પિટલ ખર્ચ માટે કવર.", ins_2_a_t: "ઇન્ડિવિઝ્યુઅલ અને ફેમિલી ફ્લોટર", ins_2_a_d: "શરતોને આધીન નેટવર્ક હોસ્પિટલોમાં કેશલેસ સારવાર.", ins_2_b_t: "સુપર ટોપ-અપ અને ક્રિટિકલ ઇલનેસ", ins_2_b_d: "વધારાના સુરક્ષા વિકલ્પો (બાકાત અને વેઇટિંગ પીરિયડ લાગુ).", ins_2_cta: "હેલ્થ કવર પૂછપરછ",
+        ins_3_t: "મોટર / વાહન વીમો", ins_3_d: "પોલિસી શરતોને આધીન અકસ્માત અને થર્ડ-પાર્ટી જવાબદારી સામે વાહન સુરક્ષા.", ins_3_a_t: "કોમ્પ્રિહેન્સિવ અને થર્ડ-પાર્ટી", ins_3_a_d: "વાહન નુકસાન, ચોરી અને કાયદેસર જવાબદારી કવર.", ins_3_b_t: "વૈકલ્પિક એડ-ઓન", ins_3_b_d: "ઝીરો-ડેપ, એન્જિન કવર અને રોડસાઇડ સહાય (જ્યાં ઉપલબ્ધ હોય).", ins_3_cta: "મોટર કવર પૂછપરછ",
+        ins_disc: '<strong>વીમા ડિસ્ક્લોઝર:</strong> વીમો વિનંતીનો વિષય છે અને સંબંધિત વીમા કંપનીની પોલિસી શરતો, અંડરરાઇટિંગ અને વેઇટિંગ પીરિયડને આધીન છે. કોઈ ક્લેમ કે વળતરની ગેરંટી નથી. ફરિયાદ માટે <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI વીમા ભરોસા</a> પર જાઓ.',
+        fd_h2: "ફિક્સ્ડ ડિપોઝિટ (બેંક અને કોર્પોરેટ FD)", fd_sub: "ક્યુમ્યુલેટિવ અથવા નિયમિત વ્યાજ ચૂકવણીવાળા બેંક અને કોર્પોરેટ FD વિકલ્પો જુઓ.", fd_cta: "FD વિકલ્પો જુઓ →",
+        fd_1_t: "ક્યુમ્યુલેટિવ અને નિયમિત વ્યાજ FD", fd_1_d: "મેચ્યોરિટી પર કમ્પાઉન્ડિંગ અથવા માસિક/ત્રિમાસિક/વાર્ષિક વ્યાજ ચૂકવણી વિકલ્પો.",
+        fd_2_t: "FD લેડરિંગ અને તરલતા", fd_2_d: "જમા રકમને ૧, ૨ અને ૩–૫ વર્ષમાં વહેંચો (સમય પહેલા ઉપાડના નિયમો લાગુ).",
+        fd_3_t: "વરિષ્ઠ નાગરિક અને ટેક્સ-સેવર FD", fd_3_d: "વરિષ્ઠ નાગરિક વ્યાજ લાભ અને કલમ 80C હેઠળ ૫-વર્ષની ટેક્સ-સેવિંગ FD (માત્ર જૂની કર વ્યવસ્થામાં).",
+        fd_disc: "<strong>FD ડિસ્ક્લોઝર:</strong> વ્યાજ દરો, ક્રેડિટ રેટિંગ અને સમય પહેલા ઉપાડના નિયમો સંબંધિત બેંક/કંપનીને આધીન છે. બેંક થાપણો DICGC દ્વારા ₹5 લાખ સુધી વીમિત છે. <strong>કોર્પોરેટ FD માં ક્રેડિટ/ડિફોલ્ટ જોખમ છે અને તે DICGC હેઠળ આવરી લેવાતી નથી.</strong>",
         comp_h2: "નિયમનકારી ડિસ્ક્લોઝર, અનુપાલન અને સંપર્ક", comp_sub: "મ્યુચ્યુઅલ ફંડ વિતરકો માટે SEBI અને AMFI માર્ગદર્શિકા મુજબ.",
-        comp_badge: "AMFI રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક", comp_arn: 'AMFI રજિસ્ટ્રેશન નંબર: <strong style="color:var(--ink);">ARN-334325</strong> &bull; KYD અનુપાલિત',
+        comp_badge: "AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક", comp_arn: 'AMFI રજિસ્ટ્રેશન નંબર: <strong style="color:var(--ink);">ARN-334325</strong> &bull; માન્યતા: <strong style="color:var(--ink);">09 જુલાઈ 2028</strong> &bull; KYD અનુપાલિત',
         comp_mob_l: "મોબાઇલ નંબર", comp_mob_s: "કોલ / રોકાણકાર સહાય", comp_em_l: "ઇમેઇલ સરનામું", comp_em_s: "સત્તાવાર પત્રવ્યવહાર", comp_addr_l: "રજિસ્ટર્ડ ઓફિસ સરનામું", comp_addr_v: "૧૧૭, સિદ્ધાર્થ શોપિંગ સેન્ટર, જામનગર, ગુજરાત - ૩૬૧૦૦૫", comp_btn_em: "ઇમેઇલ મોકલો",
         comp_stat_tag: "વૈધાનિક SEBI અને AMFI ડિસ્ક્લોઝર", comp_stat_h3: "ફરજિયાત રોકાણકાર માહિતી", comp_quote: "“મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, યોજના સંબંધિત તમામ દસ્તાવેજો ધ્યાનથી વાંચો.”",
-        disc_1: "<strong>રજિસ્ટ્રેશન સ્થિતિ:</strong> ભવ્ય જયેશ ઘુંચાલા AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક છે (<strong>ARN-334325</strong>), તેઓ SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર કે રિસર્ચ એનાલિસ્ટ નથી.",
-        disc_2: "<strong>કમિશન ડિસ્ક્લોઝર (રેગ્યુલર પ્લાન):</strong> અમે મ્યુચ્યુઅલ ફંડના રેગ્યુલર પ્લાનનું વિતરણ કરીએ છીએ અને AMC પાસેથી ટ્રેઇલ કમિશન મેળવીએ છીએ, જે સ્કીમના ટોટલ એક્સપેન્સ રેશિયો (TER) માંથી ચૂકવાય છે. ડાયરેક્ટ પ્લાનમાં ઓછો ખર્ચ રેશિયો હોય છે.",
-        disc_3: "<strong>શૈક્ષણિક ઇક્વિટી ડેટા અસ્વીકરણ:</strong> આ પોર્ટલ પર લિસ્ટેડ કંપનીઓ/સેક્ટરનો ડેટા માત્ર માહિતી અને શૈક્ષણિક જાગૃતિ માટે છે. તે રોકાણ સલાહ કે ખરીદ/વેચાણની ભલામણ <strong>નથી</strong>.",
+        disc_1: "<strong>રજિસ્ટ્રેશન સ્થિતિ:</strong> ભવ્ય જયેશ ઘુંચાલા <strong>AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક</strong> છે (<strong>ARN-334325</strong>, માન્યતા: <strong>09 જુલાઈ 2028</strong>), તેઓ SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર કે રિસર્ચ એનાલિસ્ટ નથી.",
+        disc_2: "<strong>કમિશન ડિસ્ક્લોઝર (રેગ્યુલર વિરુદ્ધ ડાયરેક્ટ પ્લાન):</strong> અમે રેગ્યુલર પ્લાનનું વિતરણ કરીએ છીએ અને AMC પાસેથી ટ્રેઇલ કમિશન મેળવીએ છીએ (TER માંથી). ડાયરેક્ટ પ્લાનમાં ઓછો ખર્ચ રેશિયો હોય છે. નવેમ્બર 2026 ની AMC-વાર અને સ્કીમ-વાર સાંકેતિક ટ્રેઇલ કમિશન યાદી નીચે પ્રકાશિત છે.",
         disc_4: "<strong>કોઈ નિશ્ચિત વળતર નહીં:</strong> ભૂતકાળનું પ્રદર્શન ભવિષ્યના પરિણામોની ખાતરી નથી. કોઈપણ વિતરક કે AMC વળતરની બાંયધરી આપતું નથી.",
-        disc_5: '<strong>આચારસંહિતા અને ફરિયાદ નિવારણ:</strong> કામગીરી AMFI આચારસંહિતા મુજબ છે. ફરિયાદ માટે <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> પર સંપર્ક કરો અથવા <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> પર જાઓ.',
-        foot_sub: "AMFI રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક • ARN-334325",
-        foot_disc: '<strong>વૈધાનિક અસ્વીકરણ:</strong> મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, તમામ દસ્તાવેજો ધ્યાનથી વાંચો. ઇક્વિટી ડેટા માત્ર શૈક્ષણિક જાગૃતિ માટે છે. <a href="#compliance" style="color:var(--ink);font-weight:600;">સંપૂર્ણ SEBI/AMFI ડિસ્ક્લોઝર જુઓ</a>',
-        foot_auto: "દર ૬૦ સેકન્ડે <code>protein_stocks_live.js</code> ઓટો-રિલોડ થાય છે.",
-        yr_1: "વર્ષ", yr_n: "વર્ષ", pa_suf: "% વાર્ષિક", cr_unit: "Cr", l_unit: "L"
+        disc_5: '<strong>આચારસંહિતા અને ફરિયાદ નિવારણ:</strong> ફરિયાદ માટે <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> પર લખો અથવા <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> / <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI વીમા ભરોસા</a> પર જાઓ.',
+        foot_sub: "AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક • ARN-334325",
+        foot_disc: '<strong>વૈધાનિક અસ્વીકરણ:</strong> મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, તમામ દસ્તાવેજો ધ્યાનથી વાંચો. ભવ્ય જયેશ ઘુંચાલા AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક (ARN-334325) છે, SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર નથી. <a href="#compliance" style="color:var(--ink);font-weight:600;">સંપૂર્ણ ડિસ્ક્લોઝર જુઓ</a>',
+        yr_1: "વર્ષ", yr_n: "વર્ષ", pa_suf: "% વાર્ષિક", cr_unit: "Cr", l_unit: "L",
+        tr_1_l: "AMFI-રજિસ્ટર્ડ વિતરક", tr_1_s: "KYD અનુપાલિત અને NISM પ્રમાણિત",
+        tr_2_l: "પૂર્ણ ટ્રેઇલ કમિશન મોડેલ", tr_2_s: "AMFI નિયમો મુજબ જાહેર",
+        tr_3_l: "પેપરલેસ ડિજિટલ ઓનબોર્ડિંગ", tr_3_s: "દેશભરમાં ઓનલાઇન સેવાઓ",
+        tr_4_l: "મુખ્ય ઉત્પાદન શ્રેણીઓ", tr_4_s: "મ્યુચ્યુઅલ ફંડ, વીમો અને FD",
+        sticky_audit: "કોલબેક વિનંતી",
+        mod_h3: "વિતરક કોલબેક વિનંતી કરો",
+        mod_sub: "રેગ્યુલર પ્લાન મ્યુચ્યુઅલ ફંડ, વીમો અથવા ફિક્સ્ડ ડિપોઝિટ સહાય માટે તમારી વિગતો શેર કરો."
       }
     };
 
@@ -3991,9 +3933,24 @@
         applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
       }
       if (typeof updateSipCalc === "function") updateSipCalc();
-      if (typeof renderScreener === "function") renderScreener();
-      if (location.hash.startsWith("#company/") && typeof renderCompanyProfile === "function") {
-        renderCompanyProfile(location.hash.split("/")[1]);
+      if (typeof renderAmfiStats === "function") renderAmfiStats();
+    }
+
+    function renderAmfiStats() {
+      const s = window.AMFI_LIVE_STATS;
+      if (!s) return;
+      const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      if (s.endingAumDisplay) set("amfiEndingAum", s.endingAumDisplay);
+      if (s.aumAsOn) set("amfiEndingAumSub", currentLang === "hi" ? `${s.aumAsOn} तक (AMFI)` : currentLang === "gu" ? `${s.aumAsOn} સુધી (AMFI)` : `As of ${s.aumAsOn} (AMFI)`);
+      if (s.avgAumDisplay) set("amfiAvgAum", s.avgAumDisplay);
+      if (s.aumMonth) set("amfiAvgAumSub", currentLang === "hi" ? `${s.aumMonth} औसत संपत्ति आधार` : currentLang === "gu" ? `${s.aumMonth} સરેરાશ એસેટ બેઝ` : `${s.aumMonth} average asset base`);
+      if (s.sipContributionDisplay) set("amfiSipInflow", s.sipContributionDisplay);
+      if (s.sipShortMonth && s.prevSipShortMonth && s.prevSipContributionDisplay) {
+        set("amfiSipInflowSub", `${s.sipShortMonth} (${s.prevSipShortMonth}: ${s.prevSipContributionDisplay})`);
+      }
+      if (s.sipAumDisplay) set("amfiSipAum", s.sipAumDisplay);
+      if (s.contributingSipAccountsDisplay) {
+        set("amfiSipAumSub", currentLang === "hi" ? `${s.contributingSipAccountsDisplay} सक्रिय SIP खाते` : currentLang === "gu" ? `${s.contributingSipAccountsDisplay} સક્રિય SIP ખાતા` : `${s.contributingSipAccountsDisplay} contributing SIP accounts`);
       }
     }
 
@@ -4059,7 +4016,7 @@
         const nDelayed = (yrs - delayYrs) * 12;
         const fvDelayed = r > 0 ? P * ((Math.pow(1 + r, nDelayed) - 1) / r) * (1 + r) : P * nDelayed;
         const loss = Math.max(0, fv - fvDelayed);
-        delayWrap.innerHTML = `<strong>Cost of Waiting ${delayYrs} Year${delayYrs > 1 ? "s" : ""}:</strong> Delaying this SIP by ${delayYrs} year${delayYrs > 1 ? "s" : ""} reduces your illustrative corpus by <strong>${fmtINRCompact(loss)}</strong>.`;
+        delayWrap.innerHTML = `<strong>Illustrative Delay Comparison (${delayYrs} Year${delayYrs > 1 ? "s" : ""} Later):</strong> At an assumed ${ann}% p.a. (for illustration only, not assured), starting ${delayYrs} year${delayYrs > 1 ? "s" : ""} later illustrates a difference of <strong>${fmtINRCompact(loss)}</strong>. Actual returns vary and may be lower or negative.`;
         delayWrap.style.display = "block";
       } else if (delayWrap) {
         delayWrap.style.display = "none";
@@ -4103,10 +4060,10 @@
     function applySipToForm() {
       const amt = parseFloat(document.getElementById("sipAmt").value).toLocaleString("en-IN");
       const yrs = document.getElementById("sipYears").value;
-      const total = document.getElementById("sipTotal").textContent;
+      const ann = document.getElementById("sipRate").value;
       selectProductPill("SIP");
       document.getElementById("leadBudget").value = `₹${amt}/month for ${yrs} yrs`;
-      document.getElementById("leadNote").value = `Interested in starting a ₹${amt}/month SIP for ${yrs} years (Est. value ${total}).`;
+      document.getElementById("leadNote").value = `Enquiring about a ₹${amt}/month SIP for ${yrs} years (illustrative calculation at ${ann}% p.a. = ${total}; not assured or guaranteed).`;
       const optDetails = document.querySelector(".optional-fields");
       if (optDetails) optDetails.open = true;
       scrollToLead("SIP");
@@ -4267,7 +4224,7 @@
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             access_key: LEAD_CONFIG.web3formsKey,
-            subject: payload.subject || "New Financial Consultation Lead — ARN-334325",
+            subject: payload.subject || "New Distribution Enquiry — ARN-334325",
             from_name: "Bhavya J. Ghunchala Website",
             ...payload
           })
@@ -4278,18 +4235,10 @@
       }
     }
 
-    function toggleAllReviews() {
-      const grid = document.getElementById("testimonialGrid");
-      const btn = document.getElementById("toggleReviewsBtn");
-      if (!grid || !btn) return;
-      const expanded = grid.classList.toggle("show-all");
-      btn.textContent = expanded ? "Show Top 3 Reviews" : "View All 12 Reviews";
-    }
-
     function bookHeroCall() {
       const topicEl = document.getElementById("heroCallTopic");
       const slotEl = document.getElementById("heroCallSlot");
-      const topic = topicEl ? topicEl.value : "Free Portfolio & Insurance Gap Audit";
+      const topic = topicEl ? topicEl.value : "Mutual Funds & SIP (Regular Plans)";
       const slot = slotEl ? slotEl.value : "";
       openAuditModal(topic, slot);
     }
@@ -4346,15 +4295,15 @@
 
       const msg = [
         "Hello Bhavya Jayesh Ghunchala (ARN-334325),",
-        "I would like to book my Free 15-Min Portfolio & Insurance Audit:",
+        "I would like to request a callback regarding:",
         `• Name: ${name}`,
         `• Mobile: ${phone}`,
         city ? `• City: ${city}` : null,
-        `• Primary Goal: ${goal}`
+        `• Category: ${goal}`
       ].filter(Boolean).join("\n");
 
       await sendToWeb3Forms({
-        subject: `Free Audit Request: ${name} (${goal})`,
+        subject: `Callback Request: ${name} (${goal})`,
         name,
         phone,
         city: city || "Not specified",
@@ -4362,10 +4311,10 @@
       });
 
       const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      okEl.innerHTML = `<strong>Request Received!</strong> Thank you, ${name}. Opening WhatsApp to confirm your 15-min slot—or <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">click here if it didn't open</a>.`;
+      okEl.innerHTML = `<strong>Request Received!</strong> Thank you, ${name}. Opening WhatsApp to confirm your callback—or <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">click here if it didn't open</a>.`;
       okEl.style.display = "block";
       btn.disabled = false;
-      btn.textContent = "Book Free Audit →";
+      btn.textContent = "Request Callback →";
       window.open(waUrl, "_blank", "noopener");
     }
 
@@ -4375,7 +4324,7 @@
       const email = document.getElementById("leadEmail").value.trim();
       const budget = document.getElementById("leadBudget").value.trim();
       const familyNeedEl = document.getElementById("leadFamilyNeed");
-      const familyNeed = familyNeedEl ? familyNeedEl.value : "Personalized Family Financial Plan";
+      const familyNeed = familyNeedEl ? familyNeedEl.value : "Distribution Enquiry";
       const note = document.getElementById("leadNote").value.trim();
       const errEl = document.getElementById("leadError");
       const okEl = document.getElementById("leadSuccess");
@@ -4388,18 +4337,18 @@
       errEl.style.display = "none";
 
       const prods = Array.from(document.querySelectorAll(".prod-pill.selected")).map(p => p.dataset.prod);
-      const prodText = prods.length ? prods.join(", ") : "General Financial Planning";
+      const prodText = prods.length ? prods.join(", ") : "Mutual Funds (Regular Plans)";
 
       const msg = [
         "Hello Bhavya Jayesh Ghunchala (ARN-334325),",
-        "I would like to book a family financial consultation:",
+        "I have an enquiry regarding:",
         `• Name: ${name}`,
         `• Mobile: ${phone}`,
         email ? `• Email: ${email}` : null,
-        `• Family Need: ${familyNeed}`,
-        `• Interested In: ${prodText}`,
+        `• Enquiry Type: ${familyNeed}`,
+        `• Product Interest: ${prodText}`,
         budget ? `• Amount / SIP: ${budget}` : null,
-        note ? `• Goal / Note: ${note}` : null
+        note ? `• Note: ${note}` : null
       ].filter(Boolean).join("\n");
 
       const waBtn = document.getElementById("leadSubmitWaBtn");
@@ -4408,7 +4357,7 @@
       if (emBtn) emBtn.disabled = true;
 
       await sendToWeb3Forms({
-        subject: `New Consultation Lead: ${name} (${prodText})`,
+        subject: `New Enquiry: ${name} (${prodText})`,
         name,
         phone,
         email: email || "Not provided",
@@ -4423,14 +4372,14 @@
 
       const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       if (okEl) {
-        okEl.innerHTML = `<strong>Thank you, ${name}!</strong> Your consultation details are ready. <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">Continue on WhatsApp</a> or call +91 9227 10 30 10.`;
+        okEl.innerHTML = `<strong>Thank you, ${name}!</strong> Your enquiry details are ready. <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">Continue on WhatsApp</a> or call +91 9227 10 30 10.`;
         okEl.style.display = "block";
       }
 
       if (channel === "whatsapp") {
         window.open(waUrl, "_blank", "noopener");
       } else {
-        const subject = `New Financial Inquiry from ${name} (${prodText})`;
+        const subject = `New Product Enquiry from ${name} (${prodText})`;
         window.location.href = `mailto:${LEAD_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
       }
     }
@@ -4470,6 +4419,96 @@
       });
     }
 
+    // AMC-wise & Scheme-wise Commission Disclosure Table
+    let commMode = "amc";
+    let commLimit = 60;
+
+    function escHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function setCommMode(mode, preselectAmc) {
+      commMode = mode === "scheme" ? "scheme" : "amc";
+      commLimit = 60;
+      const btnAmc = document.getElementById("commModeAmc");
+      const btnSch = document.getElementById("commModeScheme");
+      const sel = document.getElementById("commAmcFilter");
+      if (btnAmc) btnAmc.classList.toggle("active", commMode === "amc");
+      if (btnSch) btnSch.classList.toggle("active", commMode === "scheme");
+      if (sel) {
+        sel.style.display = commMode === "scheme" ? "" : "none";
+        if (typeof preselectAmc === "string") sel.value = preselectAmc;
+      }
+      renderCommissionDisclosure();
+    }
+
+    function onCommFilterChange() {
+      commLimit = 60;
+      renderCommissionDisclosure();
+    }
+
+    function showMoreCommRows() {
+      commLimit = 5000;
+      renderCommissionDisclosure();
+    }
+
+    function renderCommissionDisclosure() {
+      const data = window.COMMISSION_DISCLOSURE;
+      const head = document.getElementById("commTableHead");
+      const body = document.getElementById("commTableBody");
+      const status = document.getElementById("commStatusLine");
+      const moreBtn = document.getElementById("commShowMoreBtn");
+      const q = (document.getElementById("commSearchInput")?.value || "").trim().toLowerCase();
+      const amcFilter = document.getElementById("commAmcFilter")?.value || "";
+      if (!data || !head || !body) return;
+
+      if (commMode === "amc") {
+        head.innerHTML = '<tr><th>AMC / Fund House</th><th style="text-align:right;">Schemes</th><th style="text-align:right;">Indicative Trail Range (% p.a., excl. GST)</th></tr>';
+        const filtered = data.amcSummary.filter(row => !q || row.amc.toLowerCase().includes(q));
+        body.innerHTML = filtered.length
+          ? filtered.map(row => `<tr class="comm-amc-row" onclick="setCommMode('scheme', ${JSON.stringify(row.amc).replace(/"/g, '&quot;')})" title="Click to view scheme-wise rates"><td><strong>${escHtml(row.amc)}</strong></td><td class="comm-rate">${row.count}</td><td class="comm-rate">${row.min}% &ndash; ${row.max}%</td></tr>`).join("")
+          : '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">No matching AMCs found.</td></tr>';
+        if (status) status.textContent = `Showing ${filtered.length} of ${data.totalAmcs} AMCs / SIFs (${data.period}). Click any AMC row to inspect scheme-wise rates.`;
+        if (moreBtn) moreBtn.style.display = "none";
+      } else {
+        head.innerHTML = '<tr><th>AMC</th><th>Scheme Name</th><th style="text-align:right;">Trail (% p.a., excl. GST)</th></tr>';
+        const filtered = data.schemes.filter(row => {
+          if (amcFilter && row.a !== amcFilter) return false;
+          if (q && !row.s.toLowerCase().includes(q) && !row.a.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        const shown = filtered.slice(0, commLimit);
+        body.innerHTML = shown.length
+          ? shown.map(row => `<tr><td style="white-space:nowrap;">${escHtml(row.a)}</td><td>${escHtml(row.s)}</td><td class="comm-rate">${row.r === "—" ? "—" : escHtml(row.r) + "%"}</td></tr>`).join("")
+          : '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:18px;">No matching schemes found.</td></tr>';
+        if (status) status.textContent = `Showing ${shown.length} of ${filtered.length} matching schemes (${data.period}).`;
+        if (moreBtn) {
+          moreBtn.style.display = filtered.length > shown.length ? "" : "none";
+          moreBtn.textContent = `Show All ${filtered.length} Matching`;
+        }
+      }
+    }
+
+    function initCommissionDisclosure() {
+      const data = window.COMMISSION_DISCLOSURE;
+      if (!data) return;
+      const basis = document.getElementById("commBasisLine");
+      const badge = document.getElementById("commSummaryBadge");
+      const sel = document.getElementById("commAmcFilter");
+      if (basis) basis.textContent = `Period: ${data.period} • ${data.basis}`;
+      if (badge) badge.textContent = `${data.totalAmcs} AMCs • ${data.totalSchemes.toLocaleString("en-IN")} Schemes`;
+      if (sel && sel.options.length <= 1) {
+        data.amcSummary.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.amc;
+          opt.textContent = `${item.amc} (${item.count})`;
+          sel.appendChild(opt);
+        });
+      }
+      renderCommissionDisclosure();
+    }
+
+    initCommissionDisclosure();
     applyLanguage(currentLang);
     navigate();
 
@@ -4488,7 +4527,7 @@
       document.querySelectorAll(".reveal").forEach(el => el.classList.add("in-view"));
     }
 
-    // Play Advisor Intro Video once on scroll into view (tap to replay)
+    // Play Distributor Intro Video once on scroll into view (tap to replay)
     const advisorVideoEl = document.getElementById("advisorVideo");
     if (advisorVideoEl) {
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
