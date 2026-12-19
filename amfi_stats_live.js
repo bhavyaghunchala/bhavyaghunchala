@@ -1,0 +1,22 @@
+window.AMFI_LIVE_STATS = {
+    "updatedAt": "2026-12-19 19:08:00 +05:30",
+    "source": "https://www.amfiindia.com/",
+    "aumAsOn": "November 30, 2026",
+    "aumMonth": "November 2026",
+    "endingAumCr": 8888835,
+    "endingAumDisplay": "₹88.89 Lakh Cr",
+    "avgAumCr": 8882514,
+    "avgAumDisplay": "₹88.83 Lakh Cr",
+    "sipMonth": "November 2026",
+    "sipShortMonth": "Nov-26",
+    "sipContributionCr": 31965,
+    "sipContributionDisplay": "₹31,965 Cr",
+    "prevSipShortMonth": "Oct-26",
+    "prevSipContributionDisplay": "₹32,160 Cr",
+    "sipAumCr": 1947452,
+    "sipAumDisplay": "₹19.47 Lakh Cr",
+    "contributingSipAccountsLakh": 998.92,
+    "contributingSipAccountsDisplay": "9.99 Cr",
+    "recentSipRange": "Sep–Nov 2026",
+    "recentSipPeakDisplay": "₹32,490 Cr"
+};
