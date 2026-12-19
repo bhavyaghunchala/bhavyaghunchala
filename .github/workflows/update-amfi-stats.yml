@@ -1,0 +1,172 @@
+name: Update AMFI Industry Stats Automatically
+
+on:
+  schedule:
+    # Runs twice daily (04:00 UTC = 09:30 IST, 14:00 UTC = 19:30 IST) so new monthly AMFI releases sync automatically
+    - cron: '0 4,14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-amfi-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest official AMFI figures
+        run: |
+          python3 - << 'EOF'
+          import html as htmllib
+          import json
+          import re
+          import sys
+          import urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent": UA})
+              with urllib.request.urlopen(req, timeout=25) as resp:
+                  return resp.read().decode("utf-8", errors="ignore")
+
+          def strip_tags(s):
+              return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", htmllib.unescape(s)))
+
+          def fmt_inr(n):
+              s = str(int(round(n)))
+              if len(s) <= 3:
+                  return s
+              last3 = s[-3:]
+              rest = s[:-3]
+              parts = []
+              while len(rest) > 2:
+                  parts.append(rest[-2:])
+                  rest = rest[:-2]
+              if rest:
+                  parts.append(rest)
+              return ",".join(reversed(parts)) + "," + last3
+
+          def fmt_lakh_cr(cr):
+              return f"₹{cr / 100000:.2f} Lakh Cr"
+
+          # Load existing file so we preserve last good values if AMFI temporarily times out
+          existing = {}
+          try:
+              with open("amfi_stats_live.js", "r", encoding="utf-8") as f:
+                  m = re.search(r"window\.AMFI_LIVE_STATS\s*=\s*(\{.*\})\s*;", f.read(), re.S)
+                  if m:
+                      existing = json.loads(m.group(1))
+          except Exception:
+              pass
+
+          stats = dict(existing)
+          changed = False
+
+          # 1. Fetch official Industry AUM & AAUM
+          try:
+              raw_aum = fetch("https://www.amfiindia.com/articles/indian-mutual")
+              txt_aum = strip_tags(raw_aum)
+              m_aaum = re.search(
+                  r"Average Assets Under Management \(AAUM\) of Indian Mutual Fund Industry for the month of ([A-Za-z]+ \d{4}) stood at ₹\s*([\d,]+)\s*crore",
+                  txt_aum,
+              )
+              m_aum = re.search(
+                  r"Assets Under Management \(AUM\) of Indian Mutual Fund Industry as on ([A-Za-z]+ \d{1,2}, \d{4}) stood at ₹\s*([\d,]+)\s*crore",
+                  txt_aum,
+              )
+              if m_aaum:
+                  val = int(m_aaum.group(2).replace(",", ""))
+                  stats["aumMonth"] = m_aaum.group(1).strip()
+                  stats["avgAumCr"] = val
+                  stats["avgAumDisplay"] = fmt_lakh_cr(val)
+                  changed = True
+              if m_aum:
+                  val = int(m_aum.group(2).replace(",", ""))
+                  stats["aumAsOn"] = m_aum.group(1).strip()
+                  stats["endingAumCr"] = val
+                  stats["endingAumDisplay"] = fmt_lakh_cr(val)
+                  changed = True
+          except Exception as e:
+              print("Warning: AUM fetch failed:", e, file=sys.stderr)
+
+          # 2. Fetch official SIP Contribution, SIP AUM & Contributing Accounts
+          try:
+              raw_mf = fetch("https://www.amfiindia.com/mutual-fund")
+              txt_mf = strip_tags(raw_mf)
+              m_sip = re.search(
+                  r"SIP during ([A-Za-z]+ \d{4}) was ₹\s*([\d,]+)\s*crore",
+                  txt_mf,
+              )
+              if m_sip:
+                  val = int(m_sip.group(2).replace(",", ""))
+                  stats["sipMonth"] = m_sip.group(1).strip()
+                  stats["sipContributionCr"] = val
+                  stats["sipContributionDisplay"] = f"₹{fmt_inr(val)} Cr"
+                  changed = True
+
+              m_json = re.search(r'newSipsData\\":\[(.*?)\]', raw_mf)
+              if m_json:
+                  arr = "[" + m_json.group(1).replace('\\"', '"') + "]"
+                  rows = json.loads(arr)
+                  monthly = [r for r in rows if re.match(r"^[A-Za-z]{3}-\d{2}$", str(r.get("month", "")))]
+                  if monthly:
+                      cur = monthly[0]
+                      stats["sipShortMonth"] = cur["month"]
+                      if cur.get("sip_contribution"):
+                          sc = int(round(float(cur["sip_contribution"])))
+                          stats["sipContributionCr"] = sc
+                          stats["sipContributionDisplay"] = f"₹{fmt_inr(sc)} Cr"
+                      if cur.get("sip_aum"):
+                          sa = int(round(float(cur["sip_aum"])))
+                          stats["sipAumCr"] = sa
+                          stats["sipAumDisplay"] = fmt_lakh_cr(sa)
+                      if cur.get("no_of_contributing_sip_accounts"):
+                          acc_lakh = float(cur["no_of_contributing_sip_accounts"])
+                          stats["contributingSipAccountsLakh"] = round(acc_lakh, 2)
+                          stats["contributingSipAccountsDisplay"] = f"{acc_lakh / 100:.2f} Cr"
+                      if len(monthly) >= 2:
+                          prev = monthly[1]
+                          stats["prevSipShortMonth"] = prev["month"]
+                          ps = int(round(float(prev["sip_contribution"])))
+                          stats["prevSipContributionDisplay"] = f"₹{fmt_inr(ps)} Cr"
+                      if len(monthly) >= 3:
+                          top3 = monthly[:3]
+                          peak = max(int(round(float(r["sip_contribution"]))) for r in top3 if r.get("sip_contribution"))
+                          stats["recentSipPeakDisplay"] = f"₹{fmt_inr(peak)} Cr"
+                          stats["recentSipRange"] = f"{top3[2]['month'].split('-')[0]}–{top3[0]['month'].split('-')[0]} 20{top3[0]['month'].split('-')[1]}"
+                      changed = True
+          except Exception as e:
+              print("Warning: SIP fetch failed:", e, file=sys.stderr)
+
+          if not changed:
+              print("No AMFI updates extracted; keeping existing file.")
+              sys.exit(0)
+
+          # Only rewrite updatedAt if actual data fields changed
+          def strip_ts(d):
+              return {k: v for k, v in d.items() if k != "updatedAt"}
+
+          if strip_ts(stats) == strip_ts(existing):
+              print("AMFI figures unchanged — skipping commit.")
+              sys.exit(0)
+
+          ist = timezone(timedelta(hours=5, minutes=30))
+          stats["updatedAt"] = datetime.now(ist).strftime("%Y-%m-%d %H:%M:%S +05:30")
+          stats["source"] = "https://www.amfiindia.com/"
+
+          with open("amfi_stats_live.js", "w", encoding="utf-8") as f:
+              f.write("window.AMFI_LIVE_STATS = " + json.dumps(stats, indent=4, ensure_ascii=False) + ";\n")
+          print("Updated amfi_stats_live.js:", stats.get("aumAsOn"), stats.get("endingAumDisplay"), stats.get("sipContributionDisplay"))
+          EOF
+
+      - name: Commit updated AMFI stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add amfi_stats_live.js
+          git diff --staged --quiet || git commit -m "chore: update official AMFI industry stats"
+          git push
