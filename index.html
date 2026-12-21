@@ -2798,6 +2798,529 @@
       box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
     }
 
+    /* WebGL2 Liquid Glass Stages (Option C: Hero + Trust Strip + Product Offerings) */
+    .lg-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    #trustGlassStage {
+      padding: 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+    #servicesGlassStage {
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="light"] #heroGlassStage {
+      background: linear-gradient(145deg, #eef2f7, #f8fafc);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 0 22px 52px rgba(15, 23, 42, 0.09);
+    }
+    [data-theme="light"] #trustGlassStage,
+    [data-theme="light"] #servicesGlassStage {
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 0 16px 40px rgba(15, 23, 42, 0.07);
+    }
+    .lg-stage[data-lg-ready="true"] [data-glass] {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+    [data-theme="dark"] .lg-stage[data-lg-ready="true"] [data-glass] {
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+    [data-theme="dark"] .lg-stage[data-lg-ready="true"] [data-glass]:hover {
+      border-color: rgba(255, 255, 255, 0.28) !important;
+    }
+    [data-theme="light"] .lg-stage[data-lg-ready="true"] [data-glass] {
+      border: 1px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+    }
+    [data-theme="light"] .lg-stage[data-lg-ready="true"] [data-glass]:hover {
+      border-color: rgba(255, 255, 255, 0.98) !important;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.09) !important;
+    }
+    /* Keep hover radial sheen subtle on live refracting glass cards */
+    .lg-stage[data-lg-ready="true"] .wb-3d-card:hover::before {
+      opacity: 0.42;
+    }
+    /* Non-WebGL2 frosted fallback */
+    [data-theme="dark"] .lg-stage[data-lg-fallback="true"] [data-glass] {
+      background: rgba(22, 22, 28, 0.56) !important;
+      backdrop-filter: blur(20px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+    }
+    [data-theme="light"] .lg-stage[data-lg-fallback="true"] [data-glass] {
+      background: rgba(255, 255, 255, 0.62) !important;
+      backdrop-filter: blur(20px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+    }
+
+    /* Hero inner colors synced cleanly for Dark Obsidian & Light Soft Pearl */
+    .lg-hero-kicker { color: #a1a1aa; }
+    .lg-hero-card-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .lg-hero-card-muted { font-size: 12px; color: #a1a1aa; }
+    .lg-hero-link {
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .lg-hero-link-k { font-size: 11px; color: #a1a1aa; }
+    .lg-hero-link-v { font-size: 14px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .lg-hero-cb-title { font-size: 12px; font-weight: 700; color: #fff; }
+    .lg-hero-cb-badge { font-size: 11px; color: #4ade80; }
+    .lg-hero-meta {
+      font-size: 12px;
+      color: #d4d4d8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    [data-theme="light"] .lg-hero-kicker { color: #475569; }
+    [data-theme="light"] #heroGlassStage h1 { color: #0f172a; }
+    [data-theme="light"] #heroGlassStage h1 .serif-accent { color: #0f172a; }
+    [data-theme="light"] #heroGlassStage h1 .wb-word {
+      background: linear-gradient(120deg, #0f172a 8%, #15803d 56%, #1e40af 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="light"] #heroGlassStage p { color: #334155; }
+    [data-theme="light"] #heroGlassStage .hero-promises { color: #1e293b; }
+    [data-theme="light"] #heroGlassStage .hero-promises .p-dot { color: #15803d; }
+    [data-theme="light"] #heroGlassStage .btn-white {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    [data-theme="light"] #heroGlassStage .btn-ghost {
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+    [data-theme="light"] #heroGlassStage .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.45);
+      border-color: rgba(15, 23, 42, 0.42);
+    }
+    [data-theme="light"] .lg-hero-card-title { color: #0f172a; }
+    [data-theme="light"] .lg-hero-card-muted { color: #475569; }
+    [data-theme="light"] .lg-hero-link {
+      background: rgba(255, 255, 255, 0.46);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="light"] .hero-img-card:hover .lg-hero-link {
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+      border-color: rgba(21, 128, 61, 0.35) !important;
+    }
+    [data-theme="light"] .lg-hero-link-k { color: #475569; }
+    [data-theme="light"] .lg-hero-link-v { color: #0f172a; }
+    [data-theme="light"] #heroGlassStage .quick-call-box {
+      border-top-color: rgba(15, 23, 42, 0.10);
+    }
+    [data-theme="light"] .lg-hero-cb-title { color: #0f172a; }
+    [data-theme="light"] .lg-hero-cb-badge { color: #15803d; }
+    [data-theme="light"] #heroGlassStage .quick-call-select {
+      background: rgba(255, 255, 255, 0.64);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+    [data-theme="light"] #heroGlassStage .quick-call-select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    [data-theme="light"] .lg-hero-meta {
+      color: #334155;
+      border-top-color: rgba(15, 23, 42, 0.10);
+    }
+    [data-theme="light"] #servicesGlassStage .service-card {
+      color: #0f172a;
+    }
+    [data-theme="light"] #servicesGlassStage .service-card h3 { color: #0f172a; }
+    [data-theme="light"] #servicesGlassStage .service-card p { color: #334155; }
+    [data-theme="light"] #servicesGlassStage .wb-prod-stage {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(21, 128, 61, 0.10), transparent 55%),
+        radial-gradient(circle at 18% 85%, rgba(37, 99, 235, 0.08), transparent 55%),
+        rgba(255, 255, 255, 0.62);
+    }
+    [data-theme="light"] #trustGlassStage .trust-val { color: #0f172a; }
+    [data-theme="light"] #trustGlassStage .trust-lbl { color: #1e293b; }
+    [data-theme="light"] #trustGlassStage .trust-sub { color: #475569; }
+    .lg-stage .hero-img-card { border-radius: 16px; }
+    @media (max-width: 640px) {
+      #trustGlassStage { padding: 10px; }
+      #servicesGlassStage { padding: 10px; }
+    }
+
+    /* Redesigned Editorial Hero over Liquid Glass */
+    #heroGlassStage {
+      padding: 48px 52px 34px;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 38px;
+      margin-bottom: 22px;
+    }
+    .hero-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(350px, 412px);
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hero-identity {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      color: rgba(226, 232, 240, 0.78);
+    }
+    #heroGlassStage .hero-title {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 3.85vw, 48px);
+      line-height: 1.09;
+      letter-spacing: -0.032em;
+      max-width: 17.5ch;
+      margin: 0 0 18px;
+      color: #f8fafc;
+    }
+    #heroGlassStage .hero-promises {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      color: rgba(241, 245, 249, 0.88);
+    }
+    #heroGlassStage .hero-promises .p-dot { color: #4ade80; font-weight: 800; }
+    .hero-desk-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #4ade80;
+      white-space: nowrap;
+    }
+    [data-theme="light"] #heroGlassStage .hero-promises { color: #1e293b; }
+    [data-theme="light"] #heroGlassStage .hero-promises .p-dot { color: #15803d; }
+    [data-theme="light"] .hero-desk-badge { color: #15803d; }
+    [data-theme="light"] #heroGlassStage .hero-title .wb-word {
+      background: linear-gradient(120deg, #0f172a 8%, #8a3f5c 56%, #475569 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-rail-k {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.62);
+    }
+    [data-theme="light"] .hero-rail-k { color: #475569; }
+    #heroGlassStage .hero-sub {
+      margin: 0 0 30px;
+      max-width: 48ch;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: rgba(226, 232, 240, 0.80);
+      font-weight: 400;
+    }
+    #heroGlassStage .hero-sub strong {
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    #heroGlassStage .hero-cta-primary {
+      background: #f8fafc;
+      color: #09090b;
+      border: 1px solid #f8fafc;
+      padding: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: transform 0.18s var(--ease), opacity 0.18s ease;
+    }
+    #heroGlassStage .hero-cta-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+    #heroGlassStage .hero-cta-glass {
+      padding: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.18s var(--ease), border-color 0.18s ease;
+    }
+    #heroGlassStage .hero-cta-glass:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.45); }
+    .hero-phone-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.78);
+      text-decoration: none;
+      padding: 8px 6px;
+      transition: color 0.15s ease;
+    }
+    .hero-phone-link:hover { color: #ffffff; }
+
+    /* Dedicated Liquid Glass Callback Card */
+    .hero-desk-card {
+      border-radius: 24px;
+      padding: 28px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-desk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-desk-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #f8fafc;
+    }
+    .hero-desk-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.72);
+      white-space: nowrap;
+    }
+    .hero-desk-dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.65);
+      flex-shrink: 0;
+    }
+    .hero-desk-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hero-desk-field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(226, 232, 240, 0.72);
+    }
+    #heroGlassStage .quick-call-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    #heroGlassStage .hero-desk-submit {
+      width: 100%;
+      margin-top: 4px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #09090b;
+      border: 1px solid #f8fafc;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease), opacity 0.16s ease;
+    }
+    #heroGlassStage .hero-desk-submit:hover { transform: translateY(-1px); opacity: 0.93; }
+    .hero-desk-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.74);
+    }
+
+    /* Clean Horizontal Category Rail at Bottom of Hero */
+    .hero-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-rail-item {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: opacity 0.18s ease, transform 0.18s var(--ease);
+    }
+    .hero-rail-item:hover { opacity: 1; transform: translateY(-2px); }
+    .hero-rail-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    .hero-rail-desc {
+      font-size: 12.5px;
+      color: rgba(226, 232, 240, 0.68);
+    }
+
+    /* Soft Pearl Light Mode for Redesigned Hero */
+    [data-theme="light"] .hero-identity { color: #475569; }
+    [data-theme="light"] #heroGlassStage .hero-title { color: #0f172a; }
+    [data-theme="light"] #heroGlassStage .hero-sub { color: #334155; }
+    [data-theme="light"] #heroGlassStage .hero-sub strong { color: #0f172a; }
+    [data-theme="light"] #heroGlassStage .hero-cta-primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    [data-theme="light"] #heroGlassStage .hero-cta-glass {
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+    [data-theme="light"] #heroGlassStage .hero-cta-glass:hover {
+      border-color: rgba(15, 23, 42, 0.36);
+    }
+    [data-theme="light"] .hero-phone-link { color: #334155; }
+    [data-theme="light"] .hero-phone-link:hover { color: #0f172a; }
+    [data-theme="light"] .hero-desk-title { color: #0f172a; }
+    [data-theme="light"] .hero-desk-sub { color: #475569; }
+    [data-theme="light"] .hero-desk-dot { background: #15803d; box-shadow: 0 0 8px rgba(21, 128, 61, 0.45); }
+    [data-theme="light"] .hero-desk-field label { color: #334155; }
+    [data-theme="light"] #heroGlassStage .quick-call-select {
+      background: rgba(255, 255, 255, 0.68);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+    [data-theme="light"] #heroGlassStage .hero-desk-submit {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    [data-theme="light"] .hero-desk-foot {
+      border-top-color: rgba(15, 23, 42, 0.10);
+      color: #475569;
+    }
+    [data-theme="light"] .hero-rail { border-top-color: rgba(15, 23, 42, 0.10); }
+    [data-theme="light"] .hero-rail-title { color: #0f172a; }
+    [data-theme="light"] .hero-rail-desc { color: #475569; }
+    @media (max-width: 960px) {
+      #heroGlassStage { padding: 34px 28px 26px; gap: 28px; }
+      .hero-main-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-rail { grid-template-columns: 1fr; gap: 14px; }
+    }
+    @media (max-width: 640px) {
+      #heroGlassStage { padding: 26px 20px 22px; border-radius: 20px; }
+      .hero-desk-card { padding: 22px 18px 18px; border-radius: 18px; }
+    }
+
+    /* Option 7: Circular Iris Hero Reveal (plays once on load) */
+    #heroGlassStage { --iris-duration: 1.15s; }
+    #heroGlassStage.hero-iris-active {
+      animation: lgIrisReveal var(--iris-duration, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: clip-path;
+    }
+    @keyframes lgIrisReveal {
+      0%   { clip-path: circle(0% at 50% 48%); }
+      14%  { clip-path: circle(12% at 50% 48%); }
+      100% { clip-path: circle(135% at 50% 48%); }
+    }
+    .hero-iris-ring {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 140vmax;
+      height: 140vmax;
+      margin-left: -70vmax;
+      margin-top: -70vmax;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.58);
+      box-shadow:
+        0 0 38px rgba(134, 239, 172, 0.32),
+        inset 0 0 32px rgba(255, 255, 255, 0.16);
+    }
+    [data-theme="light"] .hero-iris-ring {
+      border-color: rgba(15, 23, 42, 0.24);
+      box-shadow:
+        0 0 34px rgba(255, 255, 255, 0.75),
+        inset 0 0 28px rgba(21, 128, 61, 0.12);
+    }
+    #heroGlassStage.hero-iris-active .hero-iris-ring {
+      animation: lgIrisRing var(--iris-duration, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes lgIrisRing {
+      0%   { transform: scale(0.01); opacity: 0.95; }
+      65%  { opacity: 0.65; }
+      100% { transform: scale(1.0); opacity: 0; }
+    }
+    #heroGlassStage.hero-iris-active .hero-copy {
+      animation: lgHeroSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    }
+    #heroGlassStage.hero-iris-active .hero-desk-card {
+      animation: lgHeroSettle 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+    }
+    #heroGlassStage.hero-iris-active .hero-rail {
+      animation: lgHeroSettle 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+    }
+    @keyframes lgHeroSettle {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #heroGlassStage.hero-iris-active,
+      #heroGlassStage.hero-iris-active .hero-iris-ring,
+      #heroGlassStage.hero-iris-active .hero-copy,
+      #heroGlassStage.hero-iris-active .hero-desk-card,
+      #heroGlassStage.hero-iris-active .hero-rail {
+        animation: none !important;
+        clip-path: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .hero-iris-ring { display: none !important; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .wb-word { transition: none !important; filter: none !important; transform: none !important; }
       .wb-3d-card, .wb-prod-stage, .wb-prod-object { transition: none !important; transform: none !important; }
@@ -2878,89 +3401,92 @@
   <main class="container">
     <!-- PAGE 1: HOME (PRODUCT OFFERINGS & LEAD CONVERSION) -->
     <section id="page-overview" class="page">
-      <div class="hero">
-        <div>
-          <p data-i18n="hero_kicker" style="margin:0 0 12px;font-size:13px;font-weight:600;color:#a1a1aa;">Bhavya Jayesh Ghunchala &middot; AMFI-Registered Mutual Fund Distributor (ARN-334325)</p>
-          <h1 data-i18n-html="hero_h1" style="max-width:17ch;">Long-term investing, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">disciplined</span><span class="serif-accent wb-word">systematic</span><span class="serif-accent wb-word">transparent</span><span class="serif-accent wb-word">goal-aligned</span></span> for every stage of family life.</h1>
-          <p data-i18n-html="hero_lead" style="max-width:54ch;"><strong>AMFI-Registered Mutual Fund Distributor (ARN-334325)</strong> in Jamnagar serving clients pan-India with execution support for <strong>Regular Plan Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, and <strong>Fixed Deposits</strong>.</p>
-          <ul class="hero-promises">
-            <li><span class="p-dot">&#10003;</span> Regular Plans &bull; Transparent trail disclosure</li>
-            <li><span class="p-dot">&#10003;</span> Paperless KYC &amp; mandate assistance</li>
-            <li><span class="p-dot">&#10003;</span> Ongoing servicing &amp; documentation support</li>
-          </ul>
-          <div class="hero-btns">
-            <button class="btn btn-white" data-i18n="hero_cta1" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
-            <a href="#mutual-funds" class="btn btn-ghost" data-i18n="hero_cta2">Explore MF &amp; SIP Calculator</a>
+      <div id="heroGlassStage" class="hero lg-stage hero-iris-active">
+        <span class="hero-iris-ring" aria-hidden="true"></span>
+        <div class="hero-main-grid">
+          <div class="hero-copy">
+            <p class="hero-identity" data-i18n="hero_kicker">Bhavya Jayesh Ghunchala &middot; AMFI-Registered Mutual Fund Distributor (ARN-334325)</p>
+            <h1 class="hero-title" data-i18n-html="hero_h1">Long-term investing, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">disciplined</span><span class="serif-accent wb-word">systematic</span><span class="serif-accent wb-word">transparent</span><span class="serif-accent wb-word">goal-aligned</span></span> for every stage of family life.</h1>
+            <p class="hero-sub" data-i18n-html="hero_lead"><strong>AMFI-Registered Mutual Fund Distributor (ARN-334325)</strong> in Jamnagar serving clients pan-India with execution support for <strong>Regular Plan Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, and <strong>Fixed Deposits</strong>.</p>
+            <ul class="hero-promises">
+              <li><span class="p-dot">&#10003;</span> Regular Plans &bull; Transparent trail disclosure</li>
+              <li><span class="p-dot">&#10003;</span> Paperless KYC &amp; mandate assistance</li>
+              <li><span class="p-dot">&#10003;</span> Ongoing servicing &amp; documentation support</li>
+            </ul>
+            <div class="hero-actions">
+              <button type="button" class="hero-cta-primary" data-i18n="hero_cta1" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
+              <a href="#mutual-funds" class="hero-cta-glass" data-glass data-i18n="hero_cta2">Explore MF &amp; SIP Calculator</a>
+            </div>
           </div>
-        </div>
 
-        <div class="hero-visual wb-3d-stage" style="grid-template-columns:1fr;gap:14px;">
-          <div class="hero-img-card wb-3d-card" style="padding:22px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <span data-i18n="fw_title" style="font-size:13px;font-weight:700;color:#fff;">3-Pillar Distribution Framework</span>
-              <span style="font-size:12px;color:#a1a1aa;">ARN-334325</span>
-            </div>
-            <div class="framework-grid">
-              <a href="#mutual-funds" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div data-i18n="fw_1_k" style="font-size:11px;color:#a1a1aa;">1. Invest</div>
-                <div data-i18n="fw_1_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">MF, SIP &amp; SWP</div>
-              </a>
-              <a href="#insurance" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div data-i18n="fw_2_k" style="font-size:11px;color:#a1a1aa;">2. Protect</div>
-                <div data-i18n="fw_2_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">Life, Health &amp; Motor</div>
-              </a>
-              <a href="#fixed-deposits" style="text-decoration:none;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
-                <div data-i18n="fw_3_k" style="font-size:11px;color:#a1a1aa;">3. Deposits</div>
-                <div data-i18n="fw_3_v" style="font-size:14px;font-weight:700;color:#fff;margin-top:2px;">FDs &amp; Debt</div>
-              </a>
-            </div>
-            <div class="quick-call-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:12px;font-weight:700;color:#fff;">Request a Callback</span>
-                <span style="font-size:11px;color:#4ade80;">Distribution Support &bull; Zero Spam</span>
+          <aside class="hero-desk-card wb-3d-card" data-glass aria-label="Request a Callback">
+            <div class="hero-desk-head">
+              <div>
+                <h2 class="hero-desk-title">Request a Callback</h2>
+                <p class="hero-desk-sub" data-i18n="fw_title">3-Pillar Distribution Framework</p>
               </div>
-              <div class="quick-call-row">
-                <select id="heroCallTopic" class="quick-call-select" aria-label="Enquiry Topic">
-                  <option value="Mutual Funds & SIP (Regular Plans)">Mutual Funds &amp; SIP</option>
-                  <option value="SWP Execution Support">SWP Information</option>
-                  <option value="Term Life & Family Health Insurance">Health &amp; Term Insurance</option>
-                  <option value="Motor / Car & Two-Wheeler Insurance">Motor Insurance</option>
-                  <option value="Fixed Deposits (Bank / Corporate)">Fixed Deposits</option>
-                </select>
-                <select id="heroCallSlot" class="quick-call-select" aria-label="Preferred Time Slot">
-                  <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
-                  <option value="Afternoon (2 PM - 5 PM)">Afternoon (2 PM - 5 PM)</option>
-                  <option value="Evening (5 PM - 8 PM)">Evening (5 PM - 8 PM)</option>
-                </select>
-              </div>
-              <button type="button" class="btn btn-white" style="width:100%;padding:9px 14px;font-size:13px;" onclick="bookHeroCall()">Request Callback &rarr;</button>
+              <span class="hero-desk-badge">Distribution Support &bull; Zero Spam</span>
             </div>
-            <div style="font-size:12px;color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;margin-top:12px;">
+            <div class="hero-desk-field">
+              <label for="heroCallTopic">Enquiry Topic</label>
+              <select id="heroCallTopic" class="quick-call-select" aria-label="Enquiry Topic">
+                <option value="Mutual Funds & SIP (Regular Plans)">Mutual Funds &amp; SIP</option>
+                <option value="SWP Execution Support">SWP Information</option>
+                <option value="Term Life & Family Health Insurance">Health &amp; Term Insurance</option>
+                <option value="Motor / Car & Two-Wheeler Insurance">Motor Insurance</option>
+                <option value="Fixed Deposits (Bank / Corporate)">Fixed Deposits</option>
+              </select>
+            </div>
+            <div class="hero-desk-field">
+              <label for="heroCallSlot">Preferred Time Slot</label>
+              <select id="heroCallSlot" class="quick-call-select" aria-label="Preferred Time Slot">
+                <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
+                <option value="Afternoon (2 PM - 5 PM)">Afternoon (2 PM - 5 PM)</option>
+                <option value="Evening (5 PM - 8 PM)">Evening (5 PM - 8 PM)</option>
+              </select>
+            </div>
+            <button type="button" class="hero-desk-submit" onclick="bookHeroCall()">Request Callback &rarr;</button>
+            <div class="hero-desk-foot">
               <span>+91 9227 10 30 10</span>
               <span data-i18n="office_short">117, Siddharth Shopping Centre, Jamnagar</span>
             </div>
-          </div>
+          </aside>
         </div>
+
+        <nav class="hero-rail" aria-label="3-Pillar Distribution Framework">
+          <a href="#mutual-funds" class="hero-rail-item">
+            <span class="hero-rail-k" data-i18n="fw_1_k">1. Invest</span>
+            <span class="hero-rail-title" data-i18n="fw_1_v">MF, SIP &amp; SWP</span>
+          </a>
+          <a href="#insurance" class="hero-rail-item">
+            <span class="hero-rail-k" data-i18n="fw_2_k">2. Protect</span>
+            <span class="hero-rail-title" data-i18n="fw_2_v">Life, Health &amp; Motor</span>
+          </a>
+          <a href="#fixed-deposits" class="hero-rail-item">
+            <span class="hero-rail-k" data-i18n="fw_3_k">3. Deposits</span>
+            <span class="hero-rail-title" data-i18n="fw_3_v">FDs &amp; Debt</span>
+          </a>
+        </nav>
       </div>
 
       <!-- COMPLIANCE & SERVICE HIGHLIGHTS STRIP -->
-      <div class="trust-strip reveal wb-3d-stage" aria-label="Registration and Service Highlights">
-        <div class="trust-stat wb-3d-card">
+      <div id="trustGlassStage" class="trust-strip reveal wb-3d-stage lg-stage" aria-label="Registration and Service Highlights">
+        <div class="trust-stat wb-3d-card" data-glass>
           <div class="trust-val wb-z2">ARN-334325</div>
           <div class="trust-lbl wb-z1" data-i18n="tr_1_l">AMFI-Registered Distributor</div>
           <div class="trust-sub" data-i18n="tr_1_s">KYD compliant &amp; NISM certified</div>
         </div>
-        <div class="trust-stat wb-3d-card">
+        <div class="trust-stat wb-3d-card" data-glass>
           <div class="trust-val wb-z2">Regular Plans</div>
           <div class="trust-lbl wb-z1" data-i18n="tr_2_l">Full Trail Commission Model</div>
           <div class="trust-sub" data-i18n="tr_2_s">Disclosed in line with AMFI norms</div>
         </div>
-        <div class="trust-stat wb-3d-card">
+        <div class="trust-stat wb-3d-card" data-glass>
           <div class="trust-val wb-z2">Pan-India</div>
           <div class="trust-lbl wb-z1" data-i18n="tr_3_l">Paperless Digital Onboarding</div>
           <div class="trust-sub" data-i18n="tr_3_s">Jamnagar desk serving clients nationwide</div>
         </div>
-        <div class="trust-stat wb-3d-card">
+        <div class="trust-stat wb-3d-card" data-glass>
           <div class="trust-val wb-z2"><span class="wb-count" data-target="3" data-suffix=" Pillars">3 Pillars</span></div>
           <div class="trust-lbl wb-z1" data-i18n="tr_4_l">Core Product Categories</div>
           <div class="trust-sub" data-i18n="tr_4_s">Mutual Funds, Insurance &amp; FDs</div>
@@ -2977,8 +3503,8 @@
         <button class="btn btn-outline" data-i18n="prod_cb" onclick="scrollToLead('Mutual Funds')">Request a callback</button>
       </div>
 
-      <div class="services-grid reveal wb-3d-stage">
-        <article class="service-card wb-3d-card">
+      <div id="servicesGlassStage" class="services-grid reveal wb-3d-stage lg-stage">
+        <article class="service-card wb-3d-card" data-glass>
           <div class="wb-prod-stage">
             <div class="wb-prod-object wb-obj-mf">
               <div class="wb-prod-bars"><span></span><span></span><span></span></div>
@@ -2993,7 +3519,7 @@
             <button class="service-cta" data-i18n="btn_inquire" style="flex:1;" onclick="scrollToLead('Mutual Funds')">Inquire</button>
           </div>
         </article>
-        <article class="service-card wb-3d-card">
+        <article class="service-card wb-3d-card" data-glass>
           <div class="wb-prod-stage">
             <div class="wb-prod-object wb-obj-sip">
               <span style="font-size:18px;font-weight:800;letter-spacing:-0.02em;">&#8377;500+</span>
@@ -3008,7 +3534,7 @@
             <button class="service-cta" data-i18n="btn_start_sip" style="flex:1;" onclick="scrollToLead('SIP')">Start SIP</button>
           </div>
         </article>
-        <article class="service-card wb-3d-card">
+        <article class="service-card wb-3d-card" data-glass>
           <div class="wb-prod-stage">
             <div class="wb-prod-object wb-obj-in">
               <span style="font-size:17px;font-weight:800;letter-spacing:-0.01em;">SHIELD</span>
@@ -3023,7 +3549,7 @@
             <button class="service-cta" data-i18n="btn_quote" style="flex:1;" onclick="scrollToLead('Insurance')">Get Quote</button>
           </div>
         </article>
-        <article class="service-card wb-3d-card">
+        <article class="service-card wb-3d-card" data-glass>
           <div class="wb-prod-stage">
             <div class="wb-prod-object wb-obj-fd">
               <span style="font-size:17px;font-weight:800;letter-spacing:-0.01em;">FD %</span>
@@ -3975,6 +4501,7 @@
       } else {
         document.getElementById("page-overview").classList.add("active");
         document.querySelectorAll('[data-page="overview"]').forEach(a => a.classList.add("active"));
+        if (typeof refreshLiquidGlass === "function") setTimeout(refreshLiquidGlass, 60);
       }
       document.getElementById("mobileDrawer").classList.remove("open");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4393,6 +4920,7 @@
       const btn2 = document.getElementById("themeToggleMobile");
       if (btn1) btn1.textContent = label;
       if (btn2) btn2.textContent = label;
+      if (typeof syncLiquidGlassTheme === "function") syncLiquidGlassTheme(theme);
     }
 
     const savedTheme = localStorage.getItem("bjg_theme") || "dark";
@@ -4552,6 +5080,75 @@
         if (p && typeof p.catch === "function") p.catch(() => {});
       });
     }
+  </script>
+  <script src="liquid-glass.js"></script>
+  <script>
+    // Theme-aware WebGL2 Liquid Glass (Option C: Hero + Trust Strip + Product Offerings)
+    // Scheme Trail Commission Disclosure table stays pure flat CSS for compliance clarity.
+    (function initLiquidGlassStages() {
+      if (!window.LiquidGlass) return;
+      const getStageMode = (t, isHero) => {
+        if (isHero) return t === "light" ? "orchid-pearl" : "orchid-dark";
+        return t === "light" ? "pearl" : "obsidian";
+      };
+      const getOpts = (t, isHero) => ({
+        background: getStageMode(t, isHero),
+        selector: "[data-glass]",
+        bend: 3.5,
+        rim: 80,
+        rainbow: 0.45,
+        zoom: 1.09,
+        shine: 1.2,
+        shadow: 1.0,
+        maxDpr: 1.5,
+        flowSpeed: 0.2,
+        flowIntensity: 1.0,
+        colorA: t === "light" ? "#b87c93" : "#9d4b6a",
+        colorB: t === "light" ? "#7b8798" : "#475569",
+        colorC: t === "light" ? "#d4b493" : "#e2c5a6",
+      });
+
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+      const instances = [];
+      const mount = (sel, isHero) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        try {
+          instances.push({ api: LiquidGlass.create(el, getOpts(currentTheme, isHero)), isHero });
+        } catch (err) {
+          el.setAttribute("data-lg-fallback", "true");
+          console.warn("LiquidGlass fallback for", sel, err);
+        }
+      };
+
+      mount("#heroGlassStage", true);
+      mount("#trustGlassStage", false);
+      mount("#servicesGlassStage", false);
+      const heroRec = instances.find(x => x.isHero);
+      if (heroRec) window.__heroGlass = heroRec.api;
+
+      window.syncLiquidGlassTheme = (theme) => {
+        instances.forEach(({ api, isHero }) => api.set(getOpts(theme, isHero)));
+      };
+      window.refreshLiquidGlass = () => instances.forEach(({ api }) => api.refresh());
+
+      // Remove clip-path class after iris completes so hovers/transforms stay crisp
+      const heroEl = document.getElementById("heroGlassStage");
+      let irisTimer = null;
+      window.replayHeroIris = (durationSec) => {
+        if (!heroEl) return;
+        const dur = typeof durationSec === "number" ? durationSec : 1.25;
+        heroEl.style.setProperty("--iris-duration", dur.toFixed(2) + "s");
+        heroEl.classList.remove("hero-iris-active");
+        void heroEl.offsetWidth;
+        heroEl.classList.add("hero-iris-active");
+        if (irisTimer) clearTimeout(irisTimer);
+        irisTimer = setTimeout(() => heroEl.classList.remove("hero-iris-active"), Math.round((dur + 0.35) * 1000));
+      };
+      if (heroEl) {
+        irisTimer = setTimeout(() => heroEl.classList.remove("hero-iris-active"), 1550);
+      }
+    })();
   </script>
 </body>
 </html>
