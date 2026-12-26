@@ -5,7 +5,7 @@ const TRANSLATIONS = {
     mnav_mf: "Mutual Funds, SIP & SWP", mnav_ins: "Insurance (Life, Health, Motor)", mnav_fd: "Fixed Deposits", mnav_comp: "Disclosures & Contact",
     theme_to_light: "☀ Light", theme_to_dark: "☾ Liquid Dark",
     hero_kicker: "Bhavya Jayesh Ghunchala · AMFI-Registered Mutual Fund Distributor (ARN-334325)",
-    hero_h1: 'Long-term investing, <span class="wb-word-wrap" aria-live="polite"><span class="serif-accent wb-word is-active">disciplined</span><span class="serif-accent wb-word">systematic</span><span class="serif-accent wb-word">transparent</span><span class="serif-accent wb-word">goal-aligned</span></span> for every stage of family life.',
+    hero_h1: 'Long-term investing, <span class="wb-word-wrap"><span class="serif-accent wb-word is-active">disciplined</span><span class="serif-accent wb-word">systematic</span><span class="serif-accent wb-word">transparent</span><span class="serif-accent wb-word">goal-aligned</span></span> for every stage of family life.',
     hero_lead: "<strong>AMFI-Registered Mutual Fund Distributor (ARN-334325)</strong> in Jamnagar serving clients pan-India with execution support for <strong>Regular Plan Mutual Funds (SIP &amp; SWP)</strong>, <strong>Life, Health &amp; Motor Insurance</strong>, and <strong>Fixed Deposits</strong>.",
     hero_cta1: "Request a callback", hero_cta2: "Explore MF & SIP Calculator",
     fw_title: "3-Pillar Distribution Framework", fw_1_k: "1. Invest", fw_1_v: "MF, SIP & SWP", fw_2_k: "2. Protect", fw_2_v: "Life, Health & Motor", fw_3_k: "3. Deposits", fw_3_v: "FDs & Debt",
