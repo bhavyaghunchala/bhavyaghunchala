@@ -2580,12 +2580,12 @@ footer {
   grid-area: 1 / 1;
   display: inline-block;
   opacity: 0;
-  filter: blur(10px);
-  transform: translateY(10px) scale(0.96);
+  filter: blur(3.5px);
+  transform: translateY(8px) scale(0.97);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
   background: linear-gradient(120deg, #ffffff 10%, #86efac 55%, #60a5fa 95%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -2599,8 +2599,8 @@ footer {
 }
 .wb-word.is-exit {
   opacity: 0;
-  filter: blur(8px);
-  transform: translateY(-10px) scale(1.03);
+  filter: blur(3px);
+  transform: translateY(-8px) scale(1.02);
 }
 
 .wb-3d-stage {
