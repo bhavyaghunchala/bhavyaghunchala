@@ -3730,7 +3730,7 @@
       <!-- ABOUT THE DISTRIBUTOR -->
       <div class="advisor-card reveal" aria-label="About the Mutual Fund Distributor">
         <div class="advisor-photo-wrap">
-          <video id="advisorVideo" class="advisor-video" src="assets/bhavya-advisor.mp4" poster="assets/bhavya-advisor.jpg" muted playsinline preload="auto" aria-label="Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor (ARN-334325)"></video>
+          <video id="advisorVideo" class="advisor-video" src="assets/bhavya-advisor.mp4" poster="assets/bhavya-advisor.webp" muted playsinline preload="none" aria-label="Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor (ARN-334325)"></video>
           <div class="advisor-photo-badge">ARN-334325 &bull; Jamnagar &amp; Pan-India</div>
         </div>
         <div>
@@ -3892,7 +3892,7 @@
       </div>
 
       <div class="offering-banner">
-        <img src="assets/mf_wealth.jpg?v=3" alt="Mutual Funds &amp; SIP Wealth Compounding" />
+        <img src="assets/mf_wealth.webp?v=4" alt="Mutual Funds &amp; SIP Wealth Compounding" loading="lazy" decoding="async" />
       </div>
 
       <div class="kpi-grid" style="margin-bottom:10px;">
@@ -4049,7 +4049,7 @@
             <button class="frg-cta" data-i18n="ins_1_cta" onclick="scrollToLead('Insurance')">Inquire Life Cover</button>
           </div>
           <div class="frg-banner-media">
-            <video autoplay muted loop playsinline preload="auto" aria-label="Life Insurance Family Protection">
+            <video muted loop playsinline preload="none" poster="assets/ins_life.webp" data-lazy-video aria-label="Life Insurance Family Protection">
               <source src="assets/ins_life.mp4" type="video/mp4" />
             </video>
             <span class="frg-media-badge">10&ndash;15&times; Annual Income Benchmark</span>
@@ -4070,7 +4070,7 @@
             <button class="frg-cta" data-i18n="ins_2_cta" onclick="scrollToLead('Insurance')">Inquire Health Cover</button>
           </div>
           <div class="frg-banner-media">
-            <video autoplay muted loop playsinline preload="auto" aria-label="Health Insurance Wellness Shield">
+            <video muted loop playsinline preload="none" poster="assets/ins_health.webp" data-lazy-video aria-label="Health Insurance Wellness Shield">
               <source src="assets/ins_health.mp4" type="video/mp4" />
             </video>
             <span class="frg-media-badge">Subject to Plan Terms &amp; Underwriting</span>
@@ -4091,7 +4091,7 @@
             <button class="frg-cta" data-i18n="ins_3_cta" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
           </div>
           <div class="frg-banner-media">
-            <video autoplay muted loop playsinline preload="auto" aria-label="Motor &amp; Vehicle Insurance">
+            <video muted loop playsinline preload="none" poster="assets/ins_motor.webp" data-lazy-video aria-label="Motor &amp; Vehicle Insurance">
               <source src="assets/ins_motor.mp4" type="video/mp4" />
             </video>
             <span class="frg-media-badge">Cars &amp; Two-Wheelers &bull; Insurer Terms Apply</span>
@@ -4167,7 +4167,7 @@
       </div>
 
       <div class="offering-banner">
-        <img src="assets/fd_stability.jpg?v=3" alt="Fixed Deposits Capital Preservation &amp; Liquidity" />
+        <img src="assets/fd_stability.webp?v=4" alt="Fixed Deposits Capital Preservation &amp; Liquidity" loading="lazy" decoding="async" />
       </div>
 
       <div class="pillar-grid">
@@ -4791,8 +4791,23 @@
       banners.forEach(b => {
         b.classList.remove("frg-visible");
         const v = b.querySelector("video");
-        if (v) v.play().catch(() => {});
+        if (v && !v.paused) v.pause();
       });
+
+      if (window._frgVidObs) window._frgVidObs.disconnect();
+      if (!prefersReduced && "IntersectionObserver" in window) {
+        window._frgVidObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const v = entry.target;
+            if (entry.isIntersecting) {
+              v.play().catch(() => {});
+            } else if (!v.paused) {
+              v.pause();
+            }
+          });
+        }, { threshold: 0.15, rootMargin: "150px 0px" });
+        document.querySelectorAll("video[data-lazy-video]").forEach(v => window._frgVidObs.observe(v));
+      }
 
       if (frgObs) frgObs.disconnect();
       if (!prefersReduced && "IntersectionObserver" in window) {
