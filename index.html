@@ -6,10 +6,55 @@
   <title>Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor (ARN-334325)</title>
   <meta name="description" content="Bhavya Jayesh Ghunchala, AMFI-Registered Mutual Fund Distributor (ARN-334325). Regular Plan Mutual Funds (SIP &amp; SWP), Life, Health &amp; Motor Insurance, and Fixed Deposits — pan-India digital execution support." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bhavya Jayesh Ghunchala — ARN-334325" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://bhavyaghunchala.in/" />
   <meta property="og:title" content="Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor (ARN-334325)" />
   <meta property="og:description" content="AMFI-Registered Mutual Fund Distributor (ARN-334325). Regular Plans for Mutual Funds (SIP &amp; SWP), Insurance &amp; Fixed Deposits. Mutual Fund investments are subject to market risks." />
   <meta property="og:image" content="https://bhavyaghunchala.in/assets/mf_wealth.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="canonical" href="https://bhavyaghunchala.in/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "Bhavya Jayesh Ghunchala — AMFI-Registered Mutual Fund Distributor",
+    "alternateName": "BJG Financial Distribution (ARN-334325)",
+    "url": "https://bhavyaghunchala.in/",
+    "image": "https://bhavyaghunchala.in/assets/mf_wealth.jpg",
+    "logo": "https://bhavyaghunchala.in/assets/apple-touch-icon.png",
+    "description": "AMFI-Registered Mutual Fund Distributor (ARN-334325) in Jamnagar serving clients pan-India with execution support for Regular Plan Mutual Funds (SIP & SWP), Life, Health & Motor Insurance, and Fixed Deposits.",
+    "telephone": "+91-9227103010",
+    "email": "bhavya_ghunchala@yahoo.in",
+    "currenciesAccepted": "INR",
+    "availableLanguage": ["English", "Hindi", "Gujarati"],
+    "areaServed": {
+      "@type": "Country",
+      "name": "India"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "117, Siddharth Shopping Centre",
+      "addressLocality": "Jamnagar",
+      "addressRegion": "Gujarat",
+      "postalCode": "361005",
+      "addressCountry": "IN"
+    },
+    "identifier": {
+      "@type": "PropertyValue",
+      "name": "AMFI Registration Number (ARN)",
+      "value": "ARN-334325"
+    },
+    "sameAs": [
+      "https://www.instagram.com/bhavya_ghunchala/"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -5032,6 +5077,8 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem("bjg_theme", theme);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#050507" : "#eef0f4");
       const label = theme === "dark" ? t("theme_to_light") : t("theme_to_dark");
       const btn1 = document.getElementById("themeToggle");
       const btn2 = document.getElementById("themeToggleMobile");
