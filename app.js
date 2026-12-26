@@ -643,6 +643,9 @@ async function submitQuickAudit() {
     city: city || "Not specified",
     goal
   });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "lead_submit", { form: "callback_modal", channel: "modal", products: goal });
+  }
 
   const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   okEl.innerHTML = `<strong>Request Received!</strong> Thank you, ${name}. Opening WhatsApp to confirm your callback—or <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">click here if it didn't open</a>.`;
@@ -703,6 +706,9 @@ async function submitLead(channel) {
     budget: budget || "Not specified",
     note: note || "None"
   });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "lead_submit", { form: "lead_form", channel, products: prodText });
+  }
 
   if (waBtn) waBtn.disabled = false;
   if (emBtn) emBtn.disabled = false;
@@ -740,7 +746,11 @@ applyTheme(savedTheme);
 
 function toggleTheme() {
   const current = document.documentElement.getAttribute("data-theme") || "dark";
-  applyTheme(current === "dark" ? "light" : "dark");
+  const next = current === "dark" ? "light" : "dark";
+  applyTheme(next);
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "theme_switch", { theme: next });
+  }
 }
 
 document.getElementById("themeToggle").addEventListener("click", toggleTheme);
@@ -748,7 +758,24 @@ document.getElementById("themeToggleMobile").addEventListener("click", toggleThe
 
 // Language Switcher Listeners
 document.querySelectorAll(".lang-pill").forEach(btn => {
-  btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  btn.addEventListener("click", () => {
+    applyLanguage(btn.dataset.lang);
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "language_switch", { language: btn.dataset.lang });
+    }
+  });
+});
+
+// Privacy-safe GA4 event tracking for contact/social link clicks (no PII)
+document.addEventListener("click", (e) => {
+  if (typeof window.gtag !== "function") return;
+  const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+  if (!link) return;
+  const href = link.getAttribute("href") || "";
+  if (href.includes("wa.me/")) window.gtag("event", "contact_click", { method: "whatsapp" });
+  else if (href.startsWith("tel:")) window.gtag("event", "contact_click", { method: "phone" });
+  else if (href.startsWith("mailto:")) window.gtag("event", "contact_click", { method: "email" });
+  else if (href.includes("instagram.com/")) window.gtag("event", "contact_click", { method: "instagram" });
 });
 const langCycleBtn = document.getElementById("langCycleBtn");
 if (langCycleBtn) {
