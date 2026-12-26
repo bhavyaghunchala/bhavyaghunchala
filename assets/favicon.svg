@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="BJG">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b1509"/>
+      <stop offset="55%" stop-color="#281f0d"/>
+      <stop offset="100%" stop-color="#332711"/>
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6dc88" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#d4af37" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#8c6314" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff0b9"/>
+      <stop offset="55%" stop-color="#f6dc88"/>
+      <stop offset="100%" stop-color="#cfa336"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff6c8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fff6c8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" ry="28" fill="url(#bg)" stroke="url(#goldBorder)" stroke-width="5"/>
+  <path d="M28 8 H100 Q120 8 120 28 V48 Q64 62 8 48 V28 Q8 8 28 8 Z" fill="url(#sheen)"/>
+  <text x="64" y="79" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.5" fill="url(#goldText)">BJG</text>
+</svg>
