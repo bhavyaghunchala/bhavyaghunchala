@@ -355,9 +355,12 @@ function applySipToForm() {
   const amt = parseFloat(document.getElementById("sipAmt").value).toLocaleString("en-IN");
   const yrs = document.getElementById("sipYears").value;
   const ann = document.getElementById("sipRate").value;
+  const total = document.getElementById("sipTotal")?.textContent?.trim() || "";
   selectProductPill("SIP");
   document.getElementById("leadBudget").value = `₹${amt}/month for ${yrs} yrs`;
-  document.getElementById("leadNote").value = `Enquiring about a ₹${amt}/month SIP for ${yrs} years (illustrative calculation at ${ann}% p.a. = ${total}; not assured or guaranteed).`;
+  document.getElementById("leadNote").value = total
+    ? `Enquiring about a ₹${amt}/month SIP for ${yrs} years (illustrative calculation at ${ann}% p.a. = ${total}; not assured or guaranteed).`
+    : `Enquiring about a ₹${amt}/month SIP for ${yrs} years (illustrative calculation at ${ann}% p.a.; not assured or guaranteed).`;
   const optDetails = document.querySelector(".optional-fields");
   if (optDetails) optDetails.open = true;
   scrollToLead("SIP");
@@ -552,9 +555,22 @@ function bookHeroCall() {
   openAuditModal(topic, slot);
 }
 
+let currentPreferredSlot = "";
+
 function openAuditModal(defaultGoal, preferredSlot) {
   const backdrop = document.getElementById("auditModalBackdrop");
   if (!backdrop) return;
+  currentPreferredSlot = typeof preferredSlot === "string" ? preferredSlot.trim() : "";
+  const slotInfoEl = document.getElementById("auditSlotInfo");
+  if (slotInfoEl) {
+    if (currentPreferredSlot) {
+      slotInfoEl.textContent = `Preferred time slot: ${currentPreferredSlot}`;
+      slotInfoEl.style.display = "block";
+    } else {
+      slotInfoEl.textContent = "";
+      slotInfoEl.style.display = "none";
+    }
+  }
   if (defaultGoal) {
     const sel = document.getElementById("auditGoal");
     const match = Array.from(sel.options).find(o => o.value.toLowerCase().includes(defaultGoal.toLowerCase()));
@@ -632,7 +648,8 @@ async function submitQuickAudit() {
     `• Name: ${name}`,
     `• Mobile: ${phone}`,
     city ? `• City: ${city}` : null,
-    `• Category: ${goal}`
+    `• Category: ${goal}`,
+    currentPreferredSlot ? `• Preferred Slot: ${currentPreferredSlot}` : null
   ].filter(Boolean).join("\n");
 
   await sendToWeb3Forms({
@@ -641,7 +658,8 @@ async function submitQuickAudit() {
     name,
     phone,
     city: city || "Not specified",
-    goal
+    goal,
+    preferred_slot: currentPreferredSlot || "Not specified"
   });
   if (typeof window.gtag === "function") {
     window.gtag("event", "lead_submit", { form: "callback_modal", channel: "modal", products: goal });
