@@ -61,7 +61,27 @@ const TRANSLATIONS = {
     tr_4_l: "Core Product Categories", tr_4_s: "Mutual Funds, Insurance & FDs",
     sticky_audit: "Request Callback",
     mod_h3: "Request a Distributor Callback",
-    mod_sub: "Share your details for execution or servicing assistance across Regular Plan Mutual Funds, Insurance, or Fixed Deposits."
+    mod_sub: "Share your details for execution or servicing assistance across Regular Plan Mutual Funds, Insurance, or Fixed Deposits.",
+    f_err_consent: "Please tick the consent checkbox to proceed.",
+    consent_lead: 'I consent to be contacted by Bhavya Jayesh Ghunchala (AMFI-Registered Mutual Fund Distributor, ARN-334325) regarding my enquiry. Regular Plans carry AMC-paid trail commission; Direct Plans have lower expense ratios with no distributor commission. I have read the <button type="button" class="privacy-link-btn" onclick="openPrivacyModal()">Privacy Policy</button>.',
+    consent_audit: 'I consent to be contacted by Bhavya Jayesh Ghunchala (ARN-334325) regarding my enquiry. Mutual Fund investments are subject to market risks; Regular Plans carry AMC-paid trail commission. I have read the <button type="button" class="privacy-link-btn" onclick="openPrivacyModal()">Privacy Policy</button>.',
+    ins_chk_h2: "4 Things We Check Before You Buy Any Policy",
+    ins_chk_sub: "Don't buy insurance on headline price alone—avoid the fine-print traps that hurt at claim time.",
+    ins_chk_btn: "Compare Policies With Us →",
+    ins_chk_1_t: "<span>01.</span> Zero Co-Payment Traps",
+    ins_chk_1_d: "Some policies force a 10%–30% co-pay on every hospital bill. We help you spot and avoid unnecessary bill-splitting clauses.",
+    ins_chk_2_t: "<span>02.</span> Room Rent & Proportionate Caps",
+    ins_chk_2_d: "A strict room-rent limit can trigger proportionate deductions across doctor & surgery charges. We prioritize clean single-room / no-cap options.",
+    ins_chk_3_t: "<span>03.</span> Waiting Periods & Pre-Existing Cover",
+    ins_chk_3_d: "Know exact initial, specific-illness, and pre-existing disease (PED) waiting windows upfront so there are zero surprises during emergencies.",
+    ins_chk_4_t: "<span>04.</span> Right Term Cover & Claim Track Record",
+    ins_chk_4_d: "Size your Term Life sum assured to 10–15x annual income plus liabilities, backed by insurers with strong claim settlement records.",
+    ins_faq_1_q: "Is my employer group health insurance enough for my family?",
+    ins_faq_1_a: "Employer covers are tied to your job and often carry room-rent caps or lower limits. Keeping a personal family floater alongside your corporate cover ensures uninterrupted protection even during job transitions or retirement.",
+    ins_faq_2_q: "How much Term Life cover should a primary earner hold?",
+    ins_faq_2_a: "A practical benchmark is 10–15× your annual income plus outstanding home or business loans, so your family's lifestyle and children's education goals remain funded.",
+    ins_faq_3_q: "Do you assist with policy renewals and claim documentation?",
+    ins_faq_3_a: "Yes. Beyond policy comparison and paperless issuance, our desk supports renewal tracking, nominee/KYC updates, and documentation guidance during claims."
   },
   hi: {
     nav_home: "होम", nav_mf: "MF व SIP", nav_ins: "बीमा", nav_fd: "फिक्स्ड डिपॉजिट", nav_comp: "डिस्क्लोजर",
@@ -101,7 +121,7 @@ const TRANSLATIONS = {
     ins_1_t: "जीवन बीमा (Life Insurance)", ins_1_d: "पॉलिसी शर्तों और अंडरराइटिंग के अधीन परिवार की वित्तीय सुरक्षा के विकल्प।", ins_1_a_t: "प्योर टर्म प्रोटेक्शन", ins_1_a_d: "बीमा कंपनी की पात्रता के अनुसार सुरक्षा कवर।", ins_1_b_t: "आय और ऋण सुरक्षा", ins_1_b_d: "पॉलिसी शर्तों के अनुसार देनदारियों को कवर करने में सहायक।", ins_1_cta: "लाइफ कवर पूछताछ",
     ins_2_t: "स्वास्थ्य बीमा (Health Insurance)", ins_2_d: "पॉलिसी सीमा और प्रतीक्षा अवधि के अधीन अस्पताल खर्च के प्रबंधन हेतु कवर।", ins_2_a_t: "इंडिविजुअल और फैमिली फ्लोटर", ins_2_a_d: "शर्तों के अधीन नेटवर्क अस्पतालों में कैशलेस इलाज।", ins_2_b_t: "सुपर टॉप-अप और क्रिटिकल इलनेस", ins_2_b_d: "अतिरिक्त सुरक्षा विकल्प (अपवाद व प्रतीक्षा अवधि लागू)।", ins_2_cta: "हेल्थ कवर पूछताछ",
     ins_3_t: "मोटर / वाहन बीमा", ins_3_d: "पॉलिसी शर्तों के अधीन दुर्घटना और थर्ड-पार्टी दायित्व के लिए वाहन सुरक्षा।", ins_3_a_t: "कॉम्प्रिहेंसिव और थर्ड-पार्टी", ins_3_a_d: "वाहन क्षति, चोरी और कानूनी दायित्व कवर।", ins_3_b_t: "वैकल्पिक ऐड-ऑन", ins_3_b_d: "जीरो-डेप, इंजन कवर और रोडसाइड सहायता (जहाँ उपलब्ध हो)।", ins_3_cta: "मोटर कवर पूछताछ",
-    ins_disc: '<strong>बीमा डिस्क्लोजर:</strong> बीमा आग्रह का विषय है और संबंधित बीमा कंपनी की पॉलिसी शर्तों, अपवादों, अंडरराइटिंग और प्रतीक्षा अवधि के अधीन है। किसी क्लेम या रिटर्न की गारंटी नहीं है। शिकायत हेतु <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI बीमा भरोसा</a> पर जाएं।',
+    ins_disc: '<strong>बीमा डिस्क्लोजर:</strong> बीमा आग्रह का विषय है और संबंधित बीमा कंपनी की पॉलिसी शर्तों, अपवादों, अंडरराइटिंग और प्रतीक्षा अवधि के अधीन है। वितरण वैध IRDAI लाइसेंस/नियुक्ति के अधीन है (बीमा अधिनियम, 1938 की धारा 41 के तहत रिबेट देना प्रतिबंधित है)। किसी क्लेम निपटान या रिटर्न की गारंटी नहीं है। बीमा शिकायत हेतु <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI बीमा भरोसा</a> पर जाएं।',
     fd_h2: "फिक्स्ड डिपॉजिट (बैंक और कॉर्पोरेट FD)", fd_sub: "संचयी या नियमित ब्याज भुगतान वाले बैंक और कॉर्पोरेट FD विकल्प देखें।", fd_cta: "FD विकल्प देखें →",
     fd_1_t: "संचयी और नियमित भुगतान FD", fd_1_d: "जारीकर्ता द्वारा प्रदत्त मैच्योरिटी कंपाउंडिंग या मासिक/तिमाही/वार्षिक ब्याज भुगतान विकल्प।",
     fd_2_t: "FD लैडरिंग और तरलता", fd_2_d: "जमा को 1, 2 और 3–5 वर्ष की अवधि में विभाजित करें (समय-पूर्व निकासी नियम लागू)।",
@@ -111,10 +131,10 @@ const TRANSLATIONS = {
     comp_badge: "AMFI-पंजीकृत म्यूचुअल फंड वितरक", comp_arn: 'AMFI पंजीकरण संख्या: <strong style="color:var(--ink);">ARN-334325</strong> &bull; वैधता: <strong style="color:var(--ink);">09 जुलाई 2028</strong> &bull; KYD अनुपालित',
     comp_mob_l: "मोबाइल नंबर", comp_mob_s: "कॉल / निवेशक सहायता", comp_em_l: "ईमेल पता", comp_em_s: "आधिकारिक पत्राचार", comp_addr_l: "पंजीकृत कार्यालय पता", comp_addr_v: "117, सिद्धार्थ शॉपिंग सेंटर, जामनगर, गुजरात - 361005", comp_btn_em: "ईमेल भेजें",
     comp_stat_tag: "वैधानिक SEBI और AMFI डिस्क्लोजर", comp_stat_h3: "अनिवार्य निवेशक जानकारी", comp_quote: "“म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, योजना से संबंधित सभी दस्तावेजों को ध्यान से पढ़ें।”",
-    disc_1: "<strong>पंजीकरण स्थिति:</strong> भव्य जयेश घुंचाला एक <strong>AMFI-पंजीकृत म्यूचुअल फंड वितरक</strong> हैं (<strong>ARN-334325</strong>, वैधता: <strong>09 जुलाई 2028</strong>), वे SEBI-पंजीकृत निवेश सलाहकार या रिसर्च एनालिस्ट नहीं हैं।",
-    disc_2: "<strong>कमीशन डिस्क्लोजर (रेगुलर बनाम डायरेक्ट प्लान):</strong> हम रेगुलर प्लान वितरित करते हैं और AMC से ट्रेल कमीशन प्राप्त करते हैं (TER से)। डायरेक्ट प्लान में कम खर्च अनुपात होता है। नवंबर 2026 की AMC-वार और स्कीम-वार सांकेतिक ट्रेल कमीशन सूची नीचे प्रकाशित है।",
-    disc_4: "<strong>कोई निश्चित रिटर्न नहीं:</strong> पिछला प्रदर्शन भविष्य के परिणामों की गारंटी नहीं है। कोई भी वितरक या AMC रिटर्न का आश्वासन नहीं देता।",
-    disc_5: '<strong>आचार संहिता व शिकायत निवारण:</strong> शिकायत के लिए <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> पर लिखें या <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> / <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI बीमा भरोसा</a> पर जाएं।',
+    disc_1: "<strong>पंजीकरण स्थिति:</strong> भव्य जयेश घुंचाला एक <strong>AMFI-पंजीकृत म्यूचुअल फंड वितरक</strong> हैं (<strong>ARN-334325</strong>, वैधता: <strong>09 जुलाई 2028</strong>, KYD अनुपालित)। हम <strong>SEBI-पंजीकृत निवेश सलाहकार (RIA) या रिसर्च एनालिस्ट (RA) नहीं</strong> हैं और सलाह शुल्क नहीं लेते या व्यापक वित्तीय नियोजन नहीं देते।",
+    disc_2: "<strong>कमीशन डिस्क्लोजर (रेगुलर बनाम डायरेक्ट प्लान):</strong> हम <strong>रेगुलर प्लान</strong> वितरित करते हैं और SEBI के फुल-ट्रेल मॉडल के तहत AMC से योजना के कुल खर्च अनुपात (TER) से ट्रेल कमीशन प्राप्त करते हैं (कोई अपफ्रंट कमीशन, उपहार या रिबेट नहीं)। <strong>डायरेक्ट प्लान</strong> में कम खर्च अनुपात होता है व कोई वितरक कमीशन नहीं होता; इन्हें सीधे AMC या MF Central से खरीदा जा सकता है। नवंबर 2026 की AMC-वार और स्कीम-वार सांकेतिक ट्रेल कमीशन सूची नीचे प्रकाशित है।",
+    disc_4: "<strong>कोई निश्चित रिटर्न नहीं:</strong> पिछला प्रदर्शन भविष्य के परिणामों का सूचक नहीं है। न तो वितरक और न ही कोई AMC किसी रिटर्न की गारंटी या आश्वासन देता है। कैलकुलेटर उदाहरण अधिकतम 12% वार्षिक तक सीमित हैं और केवल वैचारिक समझ हेतु हैं।",
+    disc_5: '<strong>आचार संहिता व शिकायत निवारण:</strong> कार्यप्रणाली AMFI आचार संहिता (उपयुक्तता व जोखिम मूल्यांकन) के अनुरूप है। म्यूचुअल फंड शिकायत के लिए <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> पर लिखें या <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> पर जाएं। बीमा शिकायत के लिए <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI बीमा भरोसा</a> का उपयोग करें।',
     foot_sub: "AMFI-पंजीकृत म्यूचुअल फंड वितरक • ARN-334325",
     foot_disc: '<strong>वैधानिक अस्वीकरण:</strong> म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं, सभी योजना दस्तावेज ध्यान से पढ़ें। भव्य जयेश घुंचाला एक AMFI-पंजीकृत म्यूचुअल फंड वितरक (ARN-334325) हैं, SEBI-पंजीकृत निवेश सलाहकार नहीं। <a href="#compliance" style="color:var(--ink);font-weight:600;">पूर्ण डिस्क्लोजर देखें</a>',
     yr_1: "वर्ष", yr_n: "वर्ष", pa_suf: "% वार्षिक", cr_unit: "Cr", l_unit: "L",
@@ -124,7 +144,27 @@ const TRANSLATIONS = {
     tr_4_l: "मुख्य उत्पाद श्रेणियां", tr_4_s: "म्यूचुअल फंड, बीमा और FD",
     sticky_audit: "कॉलबैक अनुरोध",
     mod_h3: "वितरक कॉलबैक अनुरोध करें",
-    mod_sub: "रेगुलर प्लान म्यूचुअल फंड, बीमा या फिक्स्ड डिपॉजिट निष्पादन सहायता के लिए अपनी जानकारी साझा करें।"
+    mod_sub: "रेगुलर प्लान म्यूचुअल फंड, बीमा या फिक्स्ड डिपॉजिट निष्पादन सहायता के लिए अपनी जानकारी साझा करें।",
+    f_err_consent: "कृपया आगे बढ़ने के लिए सहमति चेकबॉक्स पर टिक करें।",
+    consent_lead: 'मैं अपनी पूछताछ के संबंध में भव्य जयेश घुंचाला (AMFI-पंजीकृत म्यूचुअल फंड वितरक, ARN-334325) द्वारा संपर्क किए जाने की सहमति देता/देती हूँ। रेगुलर प्लान पर AMC द्वारा ट्रेल कमीशन दिया जाता है; डायरेक्ट प्लान में कम खर्च अनुपात और शून्य वितरक कमीशन होता है। मैंने <button type="button" class="privacy-link-btn" onclick="openPrivacyModal()">गोपनीयता नीति</button> पढ़ ली है।',
+    consent_audit: 'मैं अपनी पूछताछ के संबंध में भव्य जयेश घुंचाला (ARN-334325) द्वारा संपर्क किए जाने की सहमति देता/देती हूँ। म्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं; रेगुलर प्लान पर AMC द्वारा ट्रेल कमीशन दिया जाता है। मैंने <button type="button" class="privacy-link-btn" onclick="openPrivacyModal()">गोपनीयता नीति</button> पढ़ ली है।',
+    ins_chk_h2: "कोई भी पॉलिसी खरीदने से पहले हम 4 बातें जांचते हैं",
+    ins_chk_sub: "केवल कीमत देखकर बीमा न खरीदें — क्लेम के समय नुकसान पहुंचाने वाली शर्तों से बचें।",
+    ins_chk_btn: "पॉलिसियों की तुलना करें →",
+    ins_chk_1_t: "<span>01.</span> को-पेमेंट शर्तों की जांच",
+    ins_chk_1_d: "कुछ पॉलिसियों में हर अस्पताल बिल पर 10%–30% को-पे लागू होता है। हम ऐसी अनावश्यक शर्तों की पहचान में मदद करते हैं।",
+    ins_chk_2_t: "<span>02.</span> रूम रेंट व आनुपातिक कटौती सीमा",
+    ins_chk_2_d: "सख्त रूम-रेंट सीमा डॉक्टर और सर्जरी शुल्क पर आनुपातिक कटौती ला सकती है। हम साफ सिंगल-रूम / नो-कैप विकल्पों पर ध्यान देते हैं।",
+    ins_chk_3_t: "<span>03.</span> प्रतीक्षा अवधि और पूर्व-मौजूदा बीमारी कवर",
+    ins_chk_3_d: "आपात स्थिति में किसी आश्चर्य से बचने के लिए प्रारंभिक, विशिष्ट बीमारी और PED प्रतीक्षा अवधि पहले से जानें।",
+    ins_chk_4_t: "<span>04.</span> उपयुक्त टर्म कवर और क्लेम रिकॉर्ड",
+    ins_chk_4_d: "टर्म लाइफ बीमा राशि वार्षिक आय का 10–15 गुना और देनदारियां जोड़कर तथा मजबूत क्लेम निपटान रिकॉर्ड वाली कंपनियों के साथ देखें।",
+    ins_faq_1_q: "क्या कंपनी का ग्रुप हेल्थ बीमा मेरे परिवार के लिए पर्याप्त है?",
+    ins_faq_1_a: "कंपनी का कवर आपकी नौकरी से जुड़ा होता है और इसमें अक्सर रूम-रेंट सीमा होती है। व्यक्तिगत फैमिली फ्लोटर साथ रखने से नौकरी बदलने या रिटायरमेंट पर भी सुरक्षा बनी रहती है।",
+    ins_faq_2_q: "मुख्य कमाने वाले को कितना टर्म लाइफ कवर रखना चाहिए?",
+    ins_faq_2_a: "एक व्यावहारिक मानदंड वार्षिक आय का 10–15 गुना तथा बकाया होम या बिजनेस लोन है, ताकि परिवार का जीवन स्तर और बच्चों की शिक्षा सुरक्षित रहे।",
+    ins_faq_3_q: "क्या आप पॉलिसी नवीनीकरण और क्लेम दस्तावेजों में सहायता करते हैं?",
+    ins_faq_3_a: "हाँ। पॉलिसी तुलना और पेपरलेस जारी करने के अलावा, हमारी डेस्क नवीनीकरण, नॉमिनी/KYC अपडेट और क्लेम दस्तावेजों में मार्गदर्शन प्रदान करती है।"
   },
   gu: {
     nav_home: "હોમ", nav_mf: "MF અને SIP", nav_ins: "વીમો", nav_fd: "ફિક્સ્ડ ડિપોઝિટ", nav_comp: "ડિસ્ક્લોઝર",
@@ -164,7 +204,7 @@ const TRANSLATIONS = {
     ins_1_t: "જીવન વીમો (Life Insurance)", ins_1_d: "પોલિસી શરતો અને અંડરરાઇટિંગને આધીન પરિવારની નાણાકીય સુરક્ષાના વિકલ્પો.", ins_1_a_t: "પ્યોર ટર્મ પ્રોટેક્શન", ins_1_a_d: "વીમા કંપનીની પાત્રતા મુજબ સુરક્ષા કવચ.", ins_1_b_t: "આવક અને લોન સુરક્ષા", ins_1_b_d: "પોલિસી શરતો મુજબ જવાબદારીઓ કવર કરવામાં સહાયક.", ins_1_cta: "લાઇફ કવર પૂછપરછ",
     ins_2_t: "આરોગ્ય વીમો (Health Insurance)", ins_2_d: "પોલિસી મર્યાદા અને વેઇટિંગ પીરિયડને આધીન હોસ્પિટલ ખર્ચ માટે કવર.", ins_2_a_t: "ઇન્ડિવિઝ્યુઅલ અને ફેમિલી ફ્લોટર", ins_2_a_d: "શરતોને આધીન નેટવર્ક હોસ્પિટલોમાં કેશલેસ સારવાર.", ins_2_b_t: "સુપર ટોપ-અપ અને ક્રિટિકલ ઇલનેસ", ins_2_b_d: "વધારાના સુરક્ષા વિકલ્પો (બાકાત અને વેઇટિંગ પીરિયડ લાગુ).", ins_2_cta: "હેલ્થ કવર પૂછપરછ",
     ins_3_t: "મોટર / વાહન વીમો", ins_3_d: "પોલિસી શરતોને આધીન અકસ્માત અને થર્ડ-પાર્ટી જવાબદારી સામે વાહન સુરક્ષા.", ins_3_a_t: "કોમ્પ્રિહેન્સિવ અને થર્ડ-પાર્ટી", ins_3_a_d: "વાહન નુકસાન, ચોરી અને કાયદેસર જવાબદારી કવર.", ins_3_b_t: "વૈકલ્પિક એડ-ઓન", ins_3_b_d: "ઝીરો-ડેપ, એન્જિન કવર અને રોડસાઇડ સહાય (જ્યાં ઉપલબ્ધ હોય).", ins_3_cta: "મોટર કવર પૂછપરછ",
-    ins_disc: '<strong>વીમા ડિસ્ક્લોઝર:</strong> વીમો વિનંતીનો વિષય છે અને સંબંધિત વીમા કંપનીની પોલિસી શરતો, અંડરરાઇટિંગ અને વેઇટિંગ પીરિયડને આધીન છે. કોઈ ક્લેમ કે વળતરની ગેરંટી નથી. ફરિયાદ માટે <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI વીમા ભરોસા</a> પર જાઓ.',
+    ins_disc: '<strong>વીમા ડિસ્ક્લોઝર:</strong> વીમો વિનંતીનો વિષય છે અને સંબંધિત વીમા કંપનીની પોલિસી શરતો, અપવાદો, અંડરરાઇટિંગ અને વેઇટિંગ પીરિયડને આધીન છે। વિતરણ માન્ય IRDAI લાઇસન્સ/નિમણૂકને આધીન છે (વીમા અધિનિયમ, 1938 ની કલમ 41 હેઠળ રિબેટ આપવાની મનાઈ છે). કોઈ ક્લેમ પતાવટ કે વળતરની ગેરંટી નથી. વીમા ફરિયાદ માટે <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI વીમા ભરોસા</a> પર જાઓ.',
     fd_h2: "ફિક્સ્ડ ડિપોઝિટ (બેંક અને કોર્પોરેટ FD)", fd_sub: "ક્યુમ્યુલેટિવ અથવા નિયમિત વ્યાજ ચૂકવણીવાળા બેંક અને કોર્પોરેટ FD વિકલ્પો જુઓ.", fd_cta: "FD વિકલ્પો જુઓ →",
     fd_1_t: "ક્યુમ્યુલેટિવ અને નિયમિત વ્યાજ FD", fd_1_d: "મેચ્યોરિટી પર કમ્પાઉન્ડિંગ અથવા માસિક/ત્રિમાસિક/વાર્ષિક વ્યાજ ચૂકવણી વિકલ્પો.",
     fd_2_t: "FD લેડરિંગ અને તરલતા", fd_2_d: "જમા રકમને ૧, ૨ અને ૩–૫ વર્ષમાં વહેંચો (સમય પહેલા ઉપાડના નિયમો લાગુ).",
@@ -174,10 +214,10 @@ const TRANSLATIONS = {
     comp_badge: "AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક", comp_arn: 'AMFI રજિસ્ટ્રેશન નંબર: <strong style="color:var(--ink);">ARN-334325</strong> &bull; માન્યતા: <strong style="color:var(--ink);">09 જુલાઈ 2028</strong> &bull; KYD અનુપાલિત',
     comp_mob_l: "મોબાઇલ નંબર", comp_mob_s: "કોલ / રોકાણકાર સહાય", comp_em_l: "ઇમેઇલ સરનામું", comp_em_s: "સત્તાવાર પત્રવ્યવહાર", comp_addr_l: "રજિસ્ટર્ડ ઓફિસ સરનામું", comp_addr_v: "૧૧૭, સિદ્ધાર્થ શોપિંગ સેન્ટર, જામનગર, ગુજરાત - ૩૬૧૦૦૫", comp_btn_em: "ઇમેઇલ મોકલો",
     comp_stat_tag: "વૈધાનિક SEBI અને AMFI ડિસ્ક્લોઝર", comp_stat_h3: "ફરજિયાત રોકાણકાર માહિતી", comp_quote: "“મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, યોજના સંબંધિત તમામ દસ્તાવેજો ધ્યાનથી વાંચો.”",
-    disc_1: "<strong>રજિસ્ટ્રેશન સ્થિતિ:</strong> ભવ્ય જયેશ ઘુંચાલા <strong>AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક</strong> છે (<strong>ARN-334325</strong>, માન્યતા: <strong>09 જુલાઈ 2028</strong>), તેઓ SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર કે રિસર્ચ એનાલિસ્ટ નથી.",
-    disc_2: "<strong>કમિશન ડિસ્ક્લોઝર (રેગ્યુલર વિરુદ્ધ ડાયરેક્ટ પ્લાન):</strong> અમે રેગ્યુલર પ્લાનનું વિતરણ કરીએ છીએ અને AMC પાસેથી ટ્રેઇલ કમિશન મેળવીએ છીએ (TER માંથી). ડાયરેક્ટ પ્લાનમાં ઓછો ખર્ચ રેશિયો હોય છે. નવેમ્બર 2026 ની AMC-વાર અને સ્કીમ-વાર સાંકેતિક ટ્રેઇલ કમિશન યાદી નીચે પ્રકાશિત છે.",
-    disc_4: "<strong>કોઈ નિશ્ચિત વળતર નહીં:</strong> ભૂતકાળનું પ્રદર્શન ભવિષ્યના પરિણામોની ખાતરી નથી. કોઈપણ વિતરક કે AMC વળતરની બાંયધરી આપતું નથી.",
-    disc_5: '<strong>આચારસંહિતા અને ફરિયાદ નિવારણ:</strong> ફરિયાદ માટે <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> પર લખો અથવા <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> / <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI વીમા ભરોસા</a> પર જાઓ.',
+    disc_1: "<strong>રજિસ્ટ્રેશન સ્થિતિ:</strong> ભવ્ય જયેશ ઘુંચાલા <strong>AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક</strong> છે (<strong>ARN-334325</strong>, માન્યતા: <strong>09 જુલાઈ 2028</strong>, KYD અનુપાલિત). અમે <strong>SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર (RIA) કે રિસર્ચ એનાલિસ્ટ (RA) નથી</strong> અને સલાહ ફી લેતા નથી કે વ્યાપક નાણાકીય આયોજન આપતા નથી.",
+    disc_2: "<strong>કમિશન ડિસ્ક્લોઝર (રેગ્યુલર વિરુદ્ધ ડાયરેક્ટ પ્લાન):</strong> અમે <strong>રેગ્યુલર પ્લાન</strong>નું વિતરણ કરીએ છીએ અને SEBI ના ફુલ-ટ્રેઇલ મોડેલ હેઠળ AMC પાસેથી સ્કીમના કુલ ખર્ચ રેશિયો (TER) માંથી ટ્રેઇલ કમિશન મેળવીએ છીએ (કોઈ અપફ્રન્ટ કમિશન, ભેટ કે રિબેટ નહીં). <strong>ડાયરેક્ટ પ્લાન</strong>માં ઓછો ખર્ચ રેશિયો હોય છે અને કોઈ વિતરક કમિશન નથી; તે સીધા AMC અથવા MF Central દ્વારા ખરીદી શકાય છે. નવેમ્બર 2026 ની AMC-વાર અને સ્કીમ-વાર સાંકેતિક ટ્રેઇલ કમિશન યાદી નીચે પ્રકાશિત છે.",
+    disc_4: "<strong>કોઈ નિશ્ચિત વળતર નહીં:</strong> ભૂતકાળનું પ્રદર્શન ભવિષ્યના પરિણામોનું સૂચક નથી. વિતરક કે કોઈપણ AMC વળતરની બાંયધરી કે ખાતરી આપતું નથી. કેલ્ક્યુલેટર ઉદાહરણો મહત્તમ 12% વાર્ષિક સુધી મર્યાદિત છે અને માત્ર સમજૂતી માટે છે.",
+    disc_5: '<strong>આચારસંહિતા અને ફરિયાદ નિવારણ:</strong> કામગીરી AMFI આચારસંહિતા (યોગ્યતા અને જોખમ મૂલ્યાંકન) મુજબ ચાલે છે. મ્યુચ્યુઅલ ફંડ ફરિયાદ માટે <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> પર લખો અથવા <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a> પર જાઓ. વીમા ફરિયાદ માટે <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI વીમા ભરોસા</a> નો ઉપયોગ કરો.',
     foot_sub: "AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક • ARN-334325",
     foot_disc: '<strong>વૈધાનિક અસ્વીકરણ:</strong> મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે, તમામ દસ્તાવેજો ધ્યાનથી વાંચો. ભવ્ય જયેશ ઘુંચાલા AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક (ARN-334325) છે, SEBI-રજિસ્ટર્ડ ઇન્વેસ્ટમેન્ટ એડવાઇઝર નથી. <a href="#compliance" style="color:var(--ink);font-weight:600;">સંપૂર્ણ ડિસ્ક્લોઝર જુઓ</a>',
     yr_1: "વર્ષ", yr_n: "વર્ષ", pa_suf: "% વાર્ષિક", cr_unit: "Cr", l_unit: "L",
@@ -187,7 +227,27 @@ const TRANSLATIONS = {
     tr_4_l: "મુખ્ય ઉત્પાદન શ્રેણીઓ", tr_4_s: "મ્યુચ્યુઅલ ફંડ, વીમો અને FD",
     sticky_audit: "કોલબેક વિનંતી",
     mod_h3: "વિતરક કોલબેક વિનંતી કરો",
-    mod_sub: "રેગ્યુલર પ્લાન મ્યુચ્યુઅલ ફંડ, વીમો અથવા ફિક્સ્ડ ડિપોઝિટ સહાય માટે તમારી વિગતો શેર કરો."
+    mod_sub: "રેગ્યુલર પ્લાન મ્યુચ્યુઅલ ફંડ, વીમો અથવા ફિક્સ્ડ ડિપોઝિટ સહાય માટે તમારી વિગતો શેર કરો.",
+    f_err_consent: "કૃપા કરીને આગળ વધવા માટે સંમતિ ચેકબોક્સ પર ટિક કરો.",
+    consent_lead: 'હું મારી પૂછપરછ અંગે ભવ્ય જયેશ ઘુંચાલા (AMFI-રજિસ્ટર્ડ મ્યુચ્યુઅલ ફંડ વિતરક, ARN-334325) દ્વારા સંપર્ક કરવાની સંમતિ આપું છું. રેગ્યુલર પ્લાનમાં AMC દ્વારા ટ્રેઇલ કમિશન ચૂકવાય છે; ડાયરેક્ટ પ્લાનમાં ઓછો ખર્ચ રેશિયો અને શૂન્ય વિતરક કમિશન હોય છે. મેં <button type="button" class="privacy-link-btn" onclick="openPrivacyModal()">ગોપનીયતા નીતિ</button> વાંચી છે.',
+    consent_audit: 'હું મારી પૂછપરછ અંગે ભવ્ય જયેશ ઘુંચાલા (ARN-334325) દ્વારા સંપર્ક કરવાની સંમતિ આપું છું. મ્યુચ્યુઅલ ફંડ રોકાણ બજારના જોખમોને આધીન છે; રેગ્યુલર પ્લાનમાં AMC દ્વારા ટ્રેઇલ કમિશન ચૂકવાય છે. મેં <button type="button" class="privacy-link-btn" onclick="openPrivacyModal()">ગોપનીયતા નીતિ</button> વાંચી છે.',
+    ins_chk_h2: "કોઈપણ પોલિસી ખરીદતા પહેલા અમે 4 બાબતો તપાસીએ છીએ",
+    ins_chk_sub: "માત્ર કિંમત જોઈને વીમો ન લો — ક્લેમ સમયે મુશ્કેલી ઊભી કરતી શરતોથી બચો.",
+    ins_chk_btn: "પોલિસીઓની સરખામણી કરો →",
+    ins_chk_1_t: "<span>01.</span> કો-પેમેન્ટ શરતોની તપાસ",
+    ins_chk_1_d: "કેટલીક પોલિસીઓમાં દરેક હોસ્પિટલ બિલ પર 10%–30% કો-પે લાગુ પડે છે. અમે આવી શરતો ઓળખવામાં મદદ કરીએ છીએ.",
+    ins_chk_2_t: "<span>02.</span> રૂમ રેન્ટ અને પ્રમાણસર કપાત મર્યાદા",
+    ins_chk_2_d: "કડક રૂમ-રેન્ટ મર્યાદા ડૉક્ટર અને સર્જરી ચાર્જમાં પ્રમાણસર કપાત લાવી શકે છે. અમે સ્વચ્છ સિંગલ-રૂમ / નો-કેપ વિકલ્પોને પ્રાથમિકતા આપીએ છીએ.",
+    ins_chk_3_t: "<span>03.</span> વેઇટિંગ પીરિયડ અને પૂર્વ-હાજર રોગ કવર",
+    ins_chk_3_d: "કટોકટીમાં કોઈ આશ્ચર્ય ન રહે તે માટે પ્રારંભિક, વિશિષ્ટ બીમારી અને PED વેઇટિંગ પીરિયડ અગાઉથી જાણો.",
+    ins_chk_4_t: "<span>04.</span> યોગ્ય ટર્મ કવર અને ક્લેમ રેકોર્ડ",
+    ins_chk_4_d: "વાર્ષિક આવકના 10–15 ગણા અને જવાબદારીઓ મુજબ ટર્મ લાઇફ કવર તથા મજબૂત ક્લેમ પતાવટ રેકોર્ડ ધરાવતી કંપનીઓ જુઓ.",
+    ins_faq_1_q: "શું કંપનીનો ગ્રુપ હેલ્થ વીમો મારા પરિવાર માટે પૂરતો છે?",
+    ins_faq_1_a: "કંપનીનો કવર નોકરી સાથે જોડાયેલો હોય છે અને ઘણીવાર રૂમ-રેન્ટ મર્યાદા ધરાવે છે. વ્યક્તિગત ફેમિલી ફ્લોટર સાથે રાખવાથી નોકરી બદલવા કે નિવૃત્તિ સમયે પણ સુરક્ષા જળવાય છે.",
+    ins_faq_2_q: "મુખ્ય કમાનાર વ્યક્તિએ કેટલું ટર્મ લાઇફ કવર રાખવું જોઈએ?",
+    ins_faq_2_a: "એક વ્યવહારુ માપદંડ વાર્ષિક આવકના 10–15 ગણા ઉપરાંત બાકી હોમ અથવા બિઝનેસ લોન છે, જેથી પરિવારની જીવનશૈલી અને બાળકોનું શિક્ષણ સુરક્ષિત રહે.",
+    ins_faq_3_q: "શું તમે પોલિસી રિન્યૂઅલ અને ક્લેમ દસ્તાવેજોમાં સહાય કરો છો?",
+    ins_faq_3_a: "હા. પોલિસી સરખામણી અને પેપરલેસ ઇશ્યૂ ઉપરાંત અમારી ડેસ્ક રિન્યૂઅલ ટ્રેકિંગ, નોમિની/KYC અપડેટ અને ક્લેમ દસ્તાવેજોમાં માર્ગદર્શન આપે છે."
   }
 };
 
@@ -310,7 +370,13 @@ function updateSipCalc() {
     const nDelayed = (yrs - delayYrs) * 12;
     const fvDelayed = r > 0 ? P * ((Math.pow(1 + r, nDelayed) - 1) / r) * (1 + r) : P * nDelayed;
     const loss = Math.max(0, fv - fvDelayed);
-    delayWrap.innerHTML = `<strong>Illustrative Delay Comparison (${delayYrs} Year${delayYrs > 1 ? "s" : ""} Later):</strong> At an assumed ${ann}% p.a. (for illustration only, not assured), starting ${delayYrs} year${delayYrs > 1 ? "s" : ""} later illustrates a difference of <strong>${fmtINRCompact(loss)}</strong>. Actual returns vary and may be lower or negative.`;
+    if (currentLang === "hi") {
+      delayWrap.innerHTML = `<strong>उदाहरणार्थ देरी तुलना (${delayYrs} वर्ष बाद):</strong> अनुमानित ${ann}% वार्षिक दर पर (केवल उदाहरण हेतु, निश्चित नहीं), ${delayYrs} वर्ष बाद शुरू करने पर <strong>${fmtINRCompact(loss)}</strong> का अंतर दिखता है। वास्तविक रिटर्न भिन्न और कम या नकारात्मक हो सकता है।`;
+    } else if (currentLang === "gu") {
+      delayWrap.innerHTML = `<strong>ઉદાહરણરૂપ વિલંબ સરખામણી (${delayYrs} વર્ષ પછી):</strong> ધારેલા ${ann}% વાર્ષિક દરે (માત્ર ઉદાહરણ માટે, નિશ્ચિત નહીં), ${delayYrs} વર્ષ પછી શરૂ કરવાથી <strong>${fmtINRCompact(loss)}</strong> નો તફાવત દેખાય છે. વાસ્તવિક વળતર અલગ અને ઓછું અથવા નકારાત્મક હોઈ શકે છે.`;
+    } else {
+      delayWrap.innerHTML = `<strong>Illustrative Delay Comparison (${delayYrs} Year${delayYrs > 1 ? "s" : ""} Later):</strong> At an assumed ${ann}% p.a. (for illustration only, not assured), starting ${delayYrs} year${delayYrs > 1 ? "s" : ""} later illustrates a difference of <strong>${fmtINRCompact(loss)}</strong>. Actual returns vary and may be lower or negative.`;
+    }
     delayWrap.style.display = "block";
   } else if (delayWrap) {
     delayWrap.style.display = "none";
@@ -634,6 +700,14 @@ async function submitQuickAudit() {
   const btn = document.getElementById("auditSubmitBtn");
 
   if (!name || !phone) {
+    errEl.textContent = t("f_err");
+    errEl.style.display = "block";
+    okEl.style.display = "none";
+    return;
+  }
+  const consentEl = document.getElementById("auditConsent");
+  if (consentEl && !consentEl.checked) {
+    errEl.textContent = t("f_err_consent");
     errEl.style.display = "block";
     okEl.style.display = "none";
     return;
@@ -659,7 +733,8 @@ async function submitQuickAudit() {
     phone,
     city: city || "Not specified",
     goal,
-    preferred_slot: currentPreferredSlot || "Not specified"
+    preferred_slot: currentPreferredSlot || "Not specified",
+    consent_accepted: "Yes (DPDP explicit checkbox)"
   });
   if (typeof window.gtag === "function") {
     window.gtag("event", "lead_submit", { form: "callback_modal", channel: "modal", products: goal });
@@ -687,6 +762,14 @@ async function submitLead(channel) {
   const okEl = document.getElementById("leadSuccess");
 
   if (!name || !phone) {
+    errEl.textContent = t("f_err");
+    errEl.style.display = "block";
+    if (okEl) okEl.style.display = "none";
+    return;
+  }
+  const consentEl = document.getElementById("leadConsent");
+  if (consentEl && !consentEl.checked) {
+    errEl.textContent = t("f_err_consent");
     errEl.style.display = "block";
     if (okEl) okEl.style.display = "none";
     return;
@@ -722,7 +805,8 @@ async function submitLead(channel) {
     family_need: familyNeed,
     products: prodText,
     budget: budget || "Not specified",
-    note: note || "None"
+    note: note || "None",
+    consent_accepted: "Yes (DPDP explicit checkbox)"
   });
   if (typeof window.gtag === "function") {
     window.gtag("event", "lead_submit", { form: "lead_form", channel, products: prodText });
