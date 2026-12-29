@@ -2204,6 +2204,19 @@ footer {
   background: var(--cnp-green-bright);
   transform: translateY(-1px);
 }
+.cnp-notice {
+  margin: 4px 0 18px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--cnp-green-border);
+  background: var(--cnp-green-soft);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.58;
+}
+.cnp-notice strong {
+  color: var(--ink);
+}
 
 /* Right Canopy Confidence Panel */
 .cnp-summary-card {

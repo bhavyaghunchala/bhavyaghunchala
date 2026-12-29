@@ -38,7 +38,7 @@
     "logo": "https://bhavyaghunchala.in/assets/apple-touch-icon.png",
     "description": "AMFI-Registered Mutual Fund Distributor (ARN-334325) in Jamnagar serving clients pan-India with execution support for Regular Plan Mutual Funds (SIP & SWP), Life, Health & Motor Insurance, and Fixed Deposits.",
     "telephone": "+91-9227103010",
-    "email": "bhavya_ghunchala@yahoo.in",
+    "email": "info@bhavyaghunchala.in",
     "currenciesAccepted": "INR",
     "availableLanguage": ["English", "Hindi", "Gujarati"],
     "areaServed": {
@@ -66,7 +66,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -262,11 +262,11 @@
             <span class="wb-prod-chip">Life &bull; Health &bull; Motor</span>
           </div>
           <h3 class="wb-z2" data-i18n="sc_in_t">Insurance</h3>
-          <p class="wb-z1" data-i18n="sc_in_d">Term Life, Health &amp; Motor policies, subject to respective insurer underwriting and terms.</p>
+          <p class="wb-z1" data-i18n="sc_in_d">IRDAI PoSP-eligible Life, Health &amp; Motor categories (informational enquiry only; insurer terms apply).</p>
           <div class="best-for wb-z1"><strong>Common use:</strong> Protection cover &amp; renewal support</div>
           <div class="wb-z2" style="display:flex;gap:6px;flex-wrap:wrap;">
             <a href="#insurance" class="service-cta" data-i18n="btn_details" style="text-decoration:none;flex:1;">Details</a>
-            <button type="button" class="service-cta" data-i18n="btn_quote" style="flex:1;" onclick="scrollToLead('Insurance')">Get Quote</button>
+            <button type="button" class="service-cta" data-i18n="btn_quote" style="flex:1;" onclick="scrollToLead('Insurance')">Inquire</button>
           </div>
         </article>
         <article class="service-card wb-3d-card" data-glass>
@@ -554,44 +554,48 @@
 
     <!-- DEDICATED TAB: INSURANCE -->
     <section id="page-insurance" class="page">
+      <div class="cnp-notice" data-i18n-html="ins_posp_notice">
+        <strong>Informational &amp; Callback Only (Non-ISNP):</strong> This website does not generate quotes, compare specific plans, collect premiums/KYC, or issue policies. It is strictly an informational overview. All insurance solicitation, quoting, and policy issuance occur exclusively through the sponsoring IRDAI-registered insurance broker&rsquo;s authorized platform and are limited to IRDAI-approved PoSP-eligible products.
+      </div>
+
       <div class="cnp-hero">
         <div>
-          <div class="cnp-pill">Life, Health &amp; Motor &bull; Pan-India Desk</div>
-          <h2 class="cnp-hero-title" data-i18n="ins_h2">Insurance Protection — Life, Health &amp; Motor</h2>
-          <p class="cnp-hero-sub" data-i18n="ins_sub">Explore protection policy categories subject to respective insurer underwriting, terms, and waiting periods.</p>
+          <div class="cnp-pill" data-i18n="ins_pill">General Information &bull; Life, Health &amp; Motor</div>
+          <h2 class="cnp-hero-title" data-i18n="ins_h2">Insurance Awareness — Life, Health &amp; Motor</h2>
+          <p class="cnp-hero-sub" data-i18n="ins_sub">General overview of IRDAI-approved PoSP-eligible protection categories, subject to respective insurer underwriting, product limits, and policy terms.</p>
           <div class="cnp-actions">
             <button type="button" class="cnp-btn-primary" data-i18n="ins_cta" onclick="scrollToLead('Insurance')">Request Insurance Callback &rarr;</button>
-            <button type="button" class="btn btn-outline" onclick="openAuditModal('Term Life & Family Health Insurance')">Enquire About Coverage</button>
+            <a href="#compliance" class="btn btn-outline" data-i18n="ins_btn_disc" style="text-decoration:none;">View Disclosures</a>
           </div>
         </div>
 
         <div class="cnp-summary-card">
           <div class="cnp-summary-top">
-            <span>Coverage Overview</span>
-            <span class="cnp-rating">Subject to Policy Terms</span>
+            <span data-i18n="ins_sum_h">PoSP Scope Overview</span>
+            <span class="cnp-rating" data-i18n="ins_sum_badge">Non-ISNP &bull; Enquiry Only</span>
           </div>
           <div class="cnp-stat-row">
-            <span>Term Life Cover</span>
-            <strong>Based on Underwriting</strong>
+            <span data-i18n="ins_sum_1_l">Website Role</span>
+            <strong data-i18n="ins_sum_1_v">Info &amp; Callback Only</strong>
           </div>
           <div class="cnp-stat-row">
-            <span>Health Hospitalization</span>
-            <strong>Check Co-Pay &amp; Caps</strong>
+            <span data-i18n="ins_sum_2_l">Eligible Products</span>
+            <strong data-i18n="ins_sum_2_v">IRDAI PoSP Categories</strong>
           </div>
           <div class="cnp-stat-row">
-            <span>Motor &amp; Vehicle Cover</span>
-            <strong>Plan-Dependent Add-ons</strong>
+            <span data-i18n="ins_sum_3_l">Policy Issuance</span>
+            <strong data-i18n="ins_sum_3_v">Authorized Broker Platform</strong>
           </div>
         </div>
       </div>
 
       <div class="cnp-bar">
-        <h3>Explore Coverage Options</h3>
+        <h3>Explore Coverage Categories</h3>
         <div class="cnp-tabs" role="group" aria-label="Filter insurance coverage">
-          <button type="button" class="cnp-tab active" onclick="filterCanopyPlans(this, 'all')">All Plans</button>
-          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'life')">Life &amp; Term</button>
-          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'health')">Health &amp; Family</button>
-          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'motor')">Motor &amp; Vehicle</button>
+          <button type="button" class="cnp-tab active" onclick="filterCanopyPlans(this, 'all')">All Categories</button>
+          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'life')">Life</button>
+          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'health')">Health</button>
+          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'motor')">Motor</button>
         </div>
       </div>
 
@@ -599,57 +603,57 @@
         <article class="frg-banner" data-cnp-cat="life">
           <div class="frg-banner-copy">
             <div>
-              <div class="frg-index"><b>01</b> / 03 &bull; Income &amp; Liability Shield</div>
+              <div class="frg-index"><b>01</b> / 03 &bull; PoSP-Eligible Life Category</div>
               <h3 class="frg-title" data-i18n="ins_1_t">Life Insurance</h3>
-              <p class="frg-desc" data-i18n="ins_1_d">Protects your family's financial future if the primary earner is no longer around.</p>
+              <p class="frg-desc" data-i18n="ins_1_d">General overview of IRDAI-approved PoSP-eligible individual life protection categories, subject to insurer non-medical underwriting and policy terms.</p>
             </div>
             <div class="frg-points">
-              <div class="frg-point"><strong data-i18n="ins_1_a_t">Pure Term Protection</strong><span data-i18n="ins_1_a_d">High sum assured at affordable premiums.</span></div>
-              <div class="frg-point"><strong data-i18n="ins_1_b_t">Income &amp; Loan Shield</strong><span data-i18n="ins_1_b_d">Covers home/business loans &amp; children's education.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_1_a_t">Term Life Category</strong><span data-i18n="ins_1_a_d">Eligible non-linked pure term options, subject to insurer eligibility and underwriting.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_1_b_t">Endowment &amp; Micro-Insurance</strong><span data-i18n="ins_1_b_d">Subject to IRDAI PoSP sum-assured limits and applicable policy conditions.</span></div>
             </div>
-            <button type="button" class="frg-cta" data-i18n="ins_1_cta" onclick="scrollToLead('Insurance')">Inquire Life Cover</button>
+            <button type="button" class="frg-cta" data-i18n="ins_1_cta" onclick="scrollToLead('Insurance')">Request Callback</button>
           </div>
           <div class="frg-banner-media">
             <video muted loop playsinline preload="none" poster="assets/ins_life.webp" data-lazy-video aria-label="Life Insurance Family Protection">
               <source src="assets/ins_life.mp4" type="video/mp4" />
             </video>
-            <span class="frg-media-badge">10&ndash;15&times; Annual Income Benchmark</span>
+            <span class="frg-media-badge">PoSP-Eligible Life &bull; Insurer Terms Apply</span>
           </div>
         </article>
 
         <article class="frg-banner frg-banner--rev" data-cnp-cat="health">
           <div class="frg-banner-copy">
             <div>
-              <div class="frg-index"><b>02</b> / 03 &bull; Cashless Medical Care</div>
+              <div class="frg-index"><b>02</b> / 03 &bull; PoSP-Eligible Health Category</div>
               <h3 class="frg-title" data-i18n="ins_2_t">Health Insurance</h3>
-              <p class="frg-desc" data-i18n="ins_2_d">Shields your savings from rising medical inflation and unexpected hospitalization.</p>
+              <p class="frg-desc" data-i18n="ins_2_d">General overview of PoSP-eligible individual and family floater health cover categories, subject to IRDAI product limits, exclusions, and waiting periods.</p>
             </div>
             <div class="frg-points">
-              <div class="frg-point"><strong data-i18n="ins_2_a_t">Individual &amp; Family Floater</strong><span data-i18n="ins_2_a_d">Cashless hospitalization across network hospitals.</span></div>
-              <div class="frg-point"><strong data-i18n="ins_2_b_t">Super Top-Up &amp; Critical Illness</strong><span data-i18n="ins_2_b_d">High-cover upgrades at low incremental cost.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_2_a_t">Individual &amp; Family Floater</strong><span data-i18n="ins_2_a_d">Indemnity cover within IRDAI PoSP limits; cashless facility subject to insurer network &amp; pre-authorization.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_2_b_t">Fixed Benefit &amp; Micro Covers</strong><span data-i18n="ins_2_b_d">PoSP-eligible critical illness / hospital cash categories (subject to regulatory caps &amp; waiting periods).</span></div>
             </div>
-            <button type="button" class="frg-cta" data-i18n="ins_2_cta" onclick="scrollToLead('Insurance')">Inquire Health Cover</button>
+            <button type="button" class="frg-cta" data-i18n="ins_2_cta" onclick="scrollToLead('Insurance')">Request Callback</button>
           </div>
           <div class="frg-banner-media">
             <video muted loop playsinline preload="none" poster="assets/ins_health.webp" data-lazy-video aria-label="Health Insurance Wellness Shield">
               <source src="assets/ins_health.mp4" type="video/mp4" />
             </video>
-            <span class="frg-media-badge">Subject to Plan Terms &amp; Underwriting</span>
+            <span class="frg-media-badge">PoSP-Eligible Health &bull; Caps &amp; Waiting Periods</span>
           </div>
         </article>
 
         <article class="frg-banner" data-cnp-cat="motor">
           <div class="frg-banner-copy">
             <div>
-              <div class="frg-index"><b>03</b> / 03 &bull; Zero-Dep &amp; Roadside Help</div>
+              <div class="frg-index"><b>03</b> / 03 &bull; PoSP-Eligible Motor Category</div>
               <h3 class="frg-title" data-i18n="ins_3_t">Motor / Vehicle Insurance</h3>
-              <p class="frg-desc" data-i18n="ins_3_d">Protection options for private cars and two-wheelers against accidental damage and third-party liability, subject to policy terms.</p>
+              <p class="frg-desc" data-i18n="ins_3_d">General overview of PoSP-eligible private car, two-wheeler, and commercial motor categories, subject to policy terms and IRDAI limits.</p>
             </div>
             <div class="frg-points">
-              <div class="frg-point"><strong data-i18n="ins_3_a_t">Comprehensive &amp; Third-Party</strong><span data-i18n="ins_3_a_d">Own-damage, theft, and statutory third-party liability options.</span></div>
-              <div class="frg-point"><strong data-i18n="ins_3_b_t">Optional Add-ons</strong><span data-i18n="ins_3_b_d">Zero-depreciation, engine cover &amp; roadside assistance (where offered by insurer).</span></div>
+              <div class="frg-point"><strong data-i18n="ins_3_a_t">Package &amp; Third-Party (Act-Only)</strong><span data-i18n="ins_3_a_d">Own-damage, theft, and statutory third-party liability options as filed by insurers.</span></div>
+              <div class="frg-point"><strong data-i18n="ins_3_b_t">Optional Insurer Add-ons</strong><span data-i18n="ins_3_b_d">Add-on covers such as zero-depreciation or roadside assistance where offered in policy wordings.</span></div>
             </div>
-            <button type="button" class="frg-cta" data-i18n="ins_3_cta" onclick="scrollToLead('Motor Insurance')">Inquire Motor Cover</button>
+            <button type="button" class="frg-cta" data-i18n="ins_3_cta" onclick="scrollToLead('Motor Insurance')">Request Callback</button>
           </div>
           <div class="frg-banner-media">
             <video muted loop playsinline preload="none" poster="assets/ins_motor.webp" data-lazy-video aria-label="Motor &amp; Vehicle Insurance">
@@ -660,30 +664,30 @@
         </article>
       </div>
 
-      <!-- 4-POINT POLICY CHECKLIST -->
+      <!-- 4-POINT POLICY READING GUIDE -->
       <div class="cnp-audit-split">
         <div class="cnp-audit-intro">
-          <h2 data-i18n="ins_chk_h2">4 Things We Check Before You Buy Any Policy</h2>
-          <p data-i18n="ins_chk_sub">Don't buy insurance on headline price alone—avoid the fine-print traps that hurt at claim time.</p>
-          <button type="button" class="cnp-btn-primary" data-i18n="ins_chk_btn" onclick="scrollToLead('Insurance')">Compare Policies With Us &rarr;</button>
+          <h2 data-i18n="ins_chk_h2">4 Policy Terms to Review in Official Brochures</h2>
+          <p data-i18n="ins_chk_sub">Always read the insurer&rsquo;s official policy wording, Customer Information Sheet (CIS), and exclusions before applying.</p>
+          <button type="button" class="cnp-btn-primary" data-i18n="ins_chk_btn" onclick="scrollToLead('Insurance')">Request a Callback &rarr;</button>
         </div>
 
         <div class="checklist-grid">
           <div class="checklist-item">
-            <h4 data-i18n-html="ins_chk_1_t"><span>01.</span> Zero Co-Payment Traps</h4>
-            <p data-i18n="ins_chk_1_d">Some policies force a 10%&ndash;30% co-pay on every hospital bill. We help you spot and avoid unnecessary bill-splitting clauses.</p>
+            <h4 data-i18n-html="ins_chk_1_t"><span>01.</span> Co-Payment Clauses</h4>
+            <p data-i18n="ins_chk_1_d">Check whether a policy includes mandatory or optional co-payment percentages specifying the policyholder&rsquo;s share of eligible claim bills.</p>
           </div>
           <div class="checklist-item">
-            <h4 data-i18n-html="ins_chk_2_t"><span>02.</span> Room Rent &amp; Proportionate Caps</h4>
-            <p data-i18n="ins_chk_2_d">A strict room-rent limit can trigger proportionate deductions across doctor &amp; surgery charges. We prioritize clean single-room / no-cap options.</p>
+            <h4 data-i18n-html="ins_chk_2_t"><span>02.</span> Room Rent &amp; Sub-Limits</h4>
+            <p data-i18n="ins_chk_2_d">Review room category eligibility, sub-limits, and any proportionate deduction terms stated in the insurer&rsquo;s policy schedule.</p>
           </div>
           <div class="checklist-item">
-            <h4 data-i18n-html="ins_chk_3_t"><span>03.</span> Waiting Periods &amp; Pre-Existing Cover</h4>
-            <p data-i18n="ins_chk_3_d">Know exact initial, specific-illness, and pre-existing disease (PED) waiting windows upfront so there are zero surprises during emergencies.</p>
+            <h4 data-i18n-html="ins_chk_3_t"><span>03.</span> Waiting Periods &amp; Exclusions</h4>
+            <p data-i18n="ins_chk_3_d">Verify initial, specific-illness, and pre-existing disease (PED) waiting windows, along with permanent exclusions in the brochure.</p>
           </div>
           <div class="checklist-item">
-            <h4 data-i18n-html="ins_chk_4_t"><span>04.</span> Right Term Cover &amp; Claim Track Record</h4>
-            <p data-i18n="ins_chk_4_d">Size your Term Life sum assured to 10&ndash;15x annual income plus liabilities, backed by insurers with strong claim settlement records.</p>
+            <h4 data-i18n-html="ins_chk_4_t"><span>04.</span> Sum Insured, Limits &amp; Underwriting</h4>
+            <p data-i18n="ins_chk_4_d">Review sum insured limits, eligibility criteria, nomination details, and official insurer disclosures before deciding.</p>
           </div>
         </div>
       </div>
@@ -691,29 +695,29 @@
       <!-- INSURANCE FAQ -->
       <div class="faq-list">
         <details class="faq-item">
-          <summary data-i18n="ins_faq_1_q">Is my employer group health insurance enough for my family?</summary>
-          <p data-i18n="ins_faq_1_a">Employer covers are tied to your job and often carry room-rent caps or lower limits. Keeping a personal family floater alongside your corporate cover ensures uninterrupted protection even during job transitions or retirement.</p>
+          <summary data-i18n="ins_faq_1_q">How is a personal health policy different from an employer group policy?</summary>
+          <p data-i18n="ins_faq_1_a">Employer group policies apply only during active employment and carry employer-defined limits. Individual or family floater policies are separate contracts governed by their own insurer terms, waiting periods, and renewal conditions.</p>
         </details>
         <details class="faq-item">
-          <summary data-i18n="ins_faq_2_q">How much Term Life cover should a primary earner hold?</summary>
-          <p data-i18n="ins_faq_2_a">A practical benchmark is 10&ndash;15&times; your annual income plus outstanding home or business loans, so your family's lifestyle and children's education goals remain funded.</p>
+          <summary data-i18n="ins_faq_2_q">What factors should be reviewed when considering life cover?</summary>
+          <p data-i18n="ins_faq_2_a">Refer to official product brochures and evaluate factors such as dependents&rsquo; needs, existing liabilities, policy term, exclusions, and eligibility under the insurer&rsquo;s non-medical underwriting rules for PoSP-eligible products.</p>
         </details>
         <details class="faq-item">
-          <summary data-i18n="ins_faq_3_q">Do you assist with policy renewals and claim documentation?</summary>
-          <p data-i18n="ins_faq_3_a">Yes. Beyond policy comparison and paperless issuance, our desk supports renewal tracking, nominee/KYC updates, and documentation guidance during claims.</p>
+          <summary data-i18n="ins_faq_3_q">How are policy requests, renewals, and grievances handled?</summary>
+          <p data-i18n="ins_faq_3_a">This website only accepts callback enquiries. All policy applications, premium payments, issuances, and renewals are processed directly on the sponsoring IRDAI-registered broker&rsquo;s or insurer&rsquo;s official platform. Service requests and grievances follow official escalation channels, including IRDAI Bima Bharosa.</p>
         </details>
       </div>
 
       <div class="cnp-cta-band">
         <div>
-          <h3>Have questions about policy terms, renewals, or waiting periods?</h3>
-          <p>Request a callback to review official insurer brochures and product disclosures.</p>
+          <h3 data-i18n="ins_band_h3">Have questions about general policy terms or callback requests?</h3>
+          <p data-i18n="ins_band_p">Share your contact details for a callback; official brochures and disclosures are provided through authorized channels.</p>
         </div>
-        <button type="button" class="cnp-btn-primary" onclick="scrollToLead('Insurance')">Request Callback &rarr;</button>
+        <button type="button" class="cnp-btn-primary" data-i18n="ins_cta" onclick="scrollToLead('Insurance')">Request Insurance Callback &rarr;</button>
       </div>
 
       <div class="panel" data-i18n-html="ins_disc" style="font-size:12.5px;color:var(--muted);">
-        <strong>Insurance Disclosure:</strong> Insurance is the subject matter of solicitation and is governed strictly by the respective insurer's policy terms, conditions, exclusions, underwriting, and waiting periods. Distribution is subject to valid IRDAI licensing/appointment (no rebating permitted under Section 41 of the Insurance Act, 1938). No claim settlement or return guarantees are implied. For insurance grievances, escalate via <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.
+        <strong>Insurance Disclosure:</strong> Insurance is the subject matter of solicitation and is governed strictly by the respective insurer&rsquo;s policy terms, conditions, exclusions, underwriting, product limits, and waiting periods. This page is strictly informational and callback-only (not an Insurance Self-Network Platform / ISNP). Distribution is restricted to IRDAI-approved PoSP-eligible products through the sponsoring IRDAI-registered insurance broker&rsquo;s authorized platform (no rebating permitted under Section 41 of the Insurance Act, 1938). No claim settlement or return guarantees are implied. Sponsoring broker registration details, PoSP code, and grievance contact will be displayed upon written compliance confirmation. For insurance grievances, escalate via <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.
       </div>
     </section>
 
@@ -777,7 +781,7 @@
             </div>
             <div class="metric-box">
               <div class="kpi-label" data-i18n="comp_em_l">Email Address</div>
-              <div class="kpi-val" style="font-size:15px;word-break:break-all;"><a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);text-decoration:none;">bhavya_ghunchala@yahoo.in</a></div>
+              <div class="kpi-val" style="font-size:15px;word-break:break-all;"><a href="mailto:info@bhavyaghunchala.in" style="color:var(--ink);text-decoration:none;">info@bhavyaghunchala.in</a></div>
               <div class="kpi-sub" data-i18n="comp_em_s">Official Correspondence</div>
             </div>
           </div>
@@ -789,7 +793,7 @@
 
           <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
             <a class="btn" data-i18n="btn_call" href="tel:+919227103010">Call +91 9227 10 30 10</a>
-            <a class="btn btn-outline" data-i18n="comp_btn_em" href="mailto:bhavya_ghunchala@yahoo.in">Email Distributor</a>
+            <a class="btn btn-outline" data-i18n="comp_btn_em" href="mailto:info@bhavyaghunchala.in">Email Distributor</a>
             <a class="btn btn-outline" href="https://www.instagram.com/bhavya_ghunchala/" target="_blank" rel="noopener">Instagram @bhavya_ghunchala</a>
           </div>
         </div>
@@ -806,7 +810,7 @@
             <li data-i18n-html="disc_1"><strong>Registration Status:</strong> Bhavya Jayesh Ghunchala is an <strong>AMFI-Registered Mutual Fund Distributor</strong> holding <strong>ARN-334325</strong> (valid till <strong>09 July 2028</strong>, KYD compliant). We are <strong>not</strong> a SEBI-Registered Investment Adviser (RIA) or Research Analyst (RA) and do not charge advisory fees or provide comprehensive financial planning.</li>
             <li data-i18n-html="disc_2"><strong>Commission Disclosure (Regular Plans vs. Direct Plans):</strong> We distribute <strong>Regular Plans</strong> of Mutual Fund schemes and earn monetary trail commissions from Asset Management Companies (AMCs) out of the scheme's Total Expense Ratio (TER), under SEBI's full-trail model (no upfront commissions, gifts, or rebates). <strong>Direct Plans</strong> have a lower expense ratio with no distributor commission and can be purchased directly through AMCs or MF Central. AMC-wise and scheme-wise indicative trail commission disclosures (November 2026) are published below.</li>
             <li data-i18n-html="disc_4"><strong>No Assured Returns:</strong> Past performance is not indicative of future results. Neither the distributor nor any AMC guarantees or assures any returns. Calculator illustrations are capped at 12% p.a. and are for conceptual illustration only.</li>
-            <li data-i18n-html="disc_5"><strong>Code of Conduct &amp; Grievance Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For Mutual Fund grievances, write to <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>. For insurance grievances, use <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.</li>
+            <li data-i18n-html="disc_5"><strong>Code of Conduct &amp; Grievance Redressal:</strong> Operations adhere to the AMFI Code of Conduct (suitability &amp; risk profiling). For Mutual Fund grievances, write to <a href="mailto:info@bhavyaghunchala.in" style="color:var(--ink);font-weight:600;">info@bhavyaghunchala.in</a> or escalate via <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SEBI SCORES</a> / <a href="https://smartodr.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">SMART ODR</a>. For insurance grievances, use <a href="https://bimabharosa.irdai.gov.in/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;">IRDAI Bima Bharosa</a>.</li>
             <li><strong>Non-MF Product Segregation &amp; Privacy:</strong> Insurance products are governed by respective insurer terms and IRDAI regulations (no rebating under Sec. 41 of the Insurance Act, 1938). Corporate Fixed Deposits carry credit risk and are not DICGC-insured. Contact details submitted via forms are used solely to respond to your enquiry and are not sold to third parties.</li>
           </ul>
         </div>
@@ -926,11 +930,11 @@
         <span>+91 9227 10 30 10</span>
       </a>
 
-      <a class="contact-pill" href="mailto:bhavya_ghunchala@yahoo.in">
+      <a class="contact-pill" href="mailto:info@bhavyaghunchala.in">
         <span class="contact-icon" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </span>
-        <span>bhavya_ghunchala@yahoo.in</span>
+        <span>info@bhavyaghunchala.in</span>
       </a>
 
       <a class="contact-pill" href="https://www.instagram.com/bhavya_ghunchala/" target="_blank" rel="noopener">
@@ -973,7 +977,7 @@
         <li><strong>How it is used:</strong> Exclusively to respond to your enquiry, assist with requested execution or KYC/servicing support, and maintain applicable regulatory records.</li>
         <li><strong>No sale or third-party sharing:</strong> Your personal details are <strong>never sold, rented, or shared</strong> with unrelated marketers or lead brokers.</li>
         <li><strong>Browser storage &amp; analytics:</strong> This site uses <strong>Google Analytics 4</strong> (<code>G-45LZF0DSME</code>) with IP anonymization to measure aggregate visits, language preferences, and button clicks (never names, phone numbers, or emails). No advertising pixels are used. Your browser&rsquo;s <code>localStorage</code> stores only your selected Light/Dark theme and EN/HI/GU language preference.</li>
-        <li><strong>Your rights (DPDP Act, 2023):</strong> You may request access to, correction of, or deletion of your enquiry details at any time by writing to <a href="mailto:bhavya_ghunchala@yahoo.in" style="color:var(--ink);font-weight:600;">bhavya_ghunchala@yahoo.in</a> or calling <a href="tel:+919227103010" style="color:var(--ink);font-weight:600;">+91 9227 10 30 10</a>.</li>
+        <li><strong>Your rights (DPDP Act, 2023):</strong> You may request access to, correction of, or deletion of your enquiry details at any time by writing to <a href="mailto:info@bhavyaghunchala.in" style="color:var(--ink);font-weight:600;">info@bhavyaghunchala.in</a> or calling <a href="tel:+919227103010" style="color:var(--ink);font-weight:600;">+91 9227 10 30 10</a>.</li>
       </ul>
       <div style="font-size:11px;color:var(--muted);margin-bottom:14px;">Last updated: 26 December 2026 &bull; 117, Siddharth Shopping Centre, Jamnagar, Gujarat - 361005</div>
       <button type="button" class="btn" onclick="closePrivacyModal()" style="width:100%;">Close</button>
@@ -983,6 +987,6 @@
   <script src="amfi_stats_live.js"></script>
   <script src="commission_disclosure_data.js?v=3"></script>
   <script src="liquid-glass.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
