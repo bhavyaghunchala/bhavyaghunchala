@@ -353,7 +353,9 @@ function navigate() {
     document.querySelectorAll('[data-page="overview"]').forEach(a => a.classList.add("active"));
     if (typeof refreshLiquidGlass === "function") setTimeout(refreshLiquidGlass, 60);
   }
-  document.getElementById("mobileDrawer").classList.remove("open");
+  const drawer = document.getElementById("mobileDrawer");
+  drawer.classList.remove("open");
+  document.body.classList.remove("menu-open");
   if (skipNextScrollTop) {
     skipNextScrollTop = false;
   } else {
@@ -363,13 +365,16 @@ function navigate() {
 
 document.getElementById("menuToggle").addEventListener("click", (e) => {
   e.stopPropagation();
-  document.getElementById("mobileDrawer").classList.toggle("open");
+  const drawer = document.getElementById("mobileDrawer");
+  const isOpen = drawer.classList.toggle("open");
+  document.body.classList.toggle("menu-open", isOpen);
 });
 document.addEventListener("click", (e) => {
   const drawer = document.getElementById("mobileDrawer");
   const nav = document.querySelector(".navbar");
   if (drawer && drawer.classList.contains("open") && nav && !nav.contains(e.target)) {
     drawer.classList.remove("open");
+    document.body.classList.remove("menu-open");
   }
 });
 window.addEventListener("hashchange", navigate);
@@ -475,6 +480,20 @@ function applySipToForm() {
   setTimeout(() => { document.getElementById("leadName").focus(); }, 300);
 }
 
+function ensureForgeVideoSrc(v) {
+  if (!v || v.dataset.srcLoaded === "true") return false;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && conn.saveData) return false;
+  const isMobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+  const src = (isMobile && v.dataset.srcMobile) ? v.dataset.srcMobile : v.dataset.srcDesktop;
+  if (!src) return false;
+  v.src = src;
+  v.preload = "auto";
+  v.dataset.srcLoaded = "true";
+  v.load();
+  return true;
+}
+
 function filterCanopyPlans(btn, cat) {
   document.querySelectorAll(".cnp-tab").forEach(t => {
     const isActive = t === btn;
@@ -490,7 +509,10 @@ function filterCanopyPlans(btn, cat) {
       card.classList.add("frg-visible");
       const v = card.querySelector("video");
       const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (v && !prefersReduced) v.play().catch(() => {});
+      if (v && !prefersReduced) {
+        ensureForgeVideoSrc(v);
+        v.play().catch(() => {});
+      }
     }
   });
   if (targetCard) {
@@ -528,18 +550,30 @@ function initForgeBanners() {
   });
 
   if (window._frgVidObs) window._frgVidObs.disconnect();
+  const lazyVideos = Array.from(document.querySelectorAll("video[data-lazy-video]"));
+  if (!prefersReduced) {
+    // Pre-warm the 3 lightweight WebP posters and only load the first video eagerly
+    lazyVideos.forEach((v, i) => {
+      if (v.poster) {
+        const img = new Image();
+        img.src = v.poster;
+      }
+      if (i === 0) ensureForgeVideoSrc(v);
+    });
+  }
   if (!prefersReduced && "IntersectionObserver" in window) {
     window._frgVidObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const v = entry.target;
         if (entry.isIntersecting) {
+          ensureForgeVideoSrc(v);
           v.play().catch(() => {});
         } else if (!v.paused) {
           v.pause();
         }
       });
-    }, { threshold: 0.15, rootMargin: "150px 0px" });
-    document.querySelectorAll("video[data-lazy-video]").forEach(v => window._frgVidObs.observe(v));
+    }, { threshold: 0.15, rootMargin: "220px 0px" });
+    lazyVideos.forEach(v => window._frgVidObs.observe(v));
   }
 
   if (frgObs) frgObs.disconnect();
@@ -799,6 +833,7 @@ document.addEventListener("keydown", (e) => {
     closePrivacyModal();
     const drawer = document.getElementById("mobileDrawer");
     if (drawer) drawer.classList.remove("open");
+    document.body.classList.remove("menu-open");
   }
 });
 

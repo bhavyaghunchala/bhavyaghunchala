@@ -66,7 +66,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -107,7 +107,7 @@
       <a href="#insurance" class="nav-link" data-page="insurance" data-i18n="mnav_ins">Insurance (Life, Health, Motor)</a>
       <a href="#fixed-deposits" class="nav-link" data-page="fixed-deposits" data-i18n="mnav_fd">Fixed Deposits</a>
       <a href="#compliance" class="nav-link" data-page="compliance" data-i18n="mnav_comp">Disclosures &amp; Contact</a>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px;">
+      <div class="mobile-drawer-controls">
         <div class="lang-switch" id="langSwitchMobile" role="group" aria-label="Language">
           <button type="button" class="lang-pill active" data-lang="en">English</button>
           <button type="button" class="lang-pill" data-lang="hi">हिन्दी</button>
@@ -614,9 +614,7 @@
             <button type="button" class="frg-cta" data-i18n="ins_1_cta" onclick="scrollToLead('Insurance')">Request Callback</button>
           </div>
           <div class="frg-banner-media">
-            <video muted loop playsinline preload="none" poster="assets/ins_life.webp" data-lazy-video aria-label="Life Insurance Family Protection">
-              <source src="assets/ins_life.mp4" type="video/mp4" />
-            </video>
+            <video muted loop playsinline preload="none" poster="assets/ins_life.webp?v=2" data-lazy-video data-src-desktop="assets/ins_life.mp4" data-src-mobile="assets/ins_life_mobile.mp4" aria-label="Life Insurance Family Protection"></video>
             <span class="frg-media-badge">PoSP-Eligible Life &bull; Insurer Terms Apply</span>
           </div>
         </article>
@@ -635,9 +633,7 @@
             <button type="button" class="frg-cta" data-i18n="ins_2_cta" onclick="scrollToLead('Insurance')">Request Callback</button>
           </div>
           <div class="frg-banner-media">
-            <video muted loop playsinline preload="none" poster="assets/ins_health.webp" data-lazy-video aria-label="Health Insurance Wellness Shield">
-              <source src="assets/ins_health.mp4" type="video/mp4" />
-            </video>
+            <video muted loop playsinline preload="none" poster="assets/ins_health.webp" data-lazy-video data-src-desktop="assets/ins_health.mp4" data-src-mobile="assets/ins_health_mobile.mp4" aria-label="Health Insurance Wellness Shield"></video>
             <span class="frg-media-badge">PoSP-Eligible Health &bull; Caps &amp; Waiting Periods</span>
           </div>
         </article>
@@ -656,9 +652,7 @@
             <button type="button" class="frg-cta" data-i18n="ins_3_cta" onclick="scrollToLead('Motor Insurance')">Request Callback</button>
           </div>
           <div class="frg-banner-media">
-            <video muted loop playsinline preload="none" poster="assets/ins_motor.webp" data-lazy-video aria-label="Motor &amp; Vehicle Insurance">
-              <source src="assets/ins_motor.mp4" type="video/mp4" />
-            </video>
+            <video muted loop playsinline preload="none" poster="assets/ins_motor.webp" data-lazy-video data-src-desktop="assets/ins_motor.mp4" data-src-mobile="assets/ins_motor_mobile.mp4" aria-label="Motor &amp; Vehicle Insurance"></video>
             <span class="frg-media-badge">Cars &amp; Two-Wheelers &bull; Insurer Terms Apply</span>
           </div>
         </article>
@@ -987,6 +981,6 @@
   <script src="amfi_stats_live.js"></script>
   <script src="commission_disclosure_data.js?v=3"></script>
   <script src="liquid-glass.js"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
