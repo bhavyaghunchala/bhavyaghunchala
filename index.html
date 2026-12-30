@@ -66,7 +66,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -75,9 +75,9 @@
     <div class="nav-inner">
       <a href="#overview" class="brand">
         <span class="brand-mark">BJG</span>
-        <span style="display:flex;flex-direction:column;line-height:1.15;">
+        <span class="brand-text">
           <span class="brand-name-gold">BHAVYA J. GHUNCHALA</span>
-          <span class="brand-sub-gold">AMFI-Registered Mutual Fund Distributor &bull; ARN-334325</span>
+          <span class="brand-sub-gold"><span class="brand-sub-full">AMFI-Registered Mutual Fund Distributor</span><span class="brand-sub-short">AMFI MFD</span> &bull; ARN-334325</span>
         </span>
       </a>
 
@@ -96,7 +96,7 @@
           <button type="button" class="lang-pill" data-lang="gu">ગુજ</button>
         </div>
         <button type="button" class="lang-cycle-btn" id="langCycleBtn" title="Switch Language">EN</button>
-        <button type="button" class="theme-btn" id="themeToggle" title="Switch Light / Liquid Dark theme">&#9728; Light</button>
+        <button type="button" class="theme-btn" id="themeToggle" title="Switch Light / Liquid Dark theme" aria-label="Switch theme"><span class="theme-btn-icon" aria-hidden="true">&#9728;</span><span class="theme-btn-label">Light</span></button>
         <button type="button" class="hamburger" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
       </div>
     </div>
@@ -385,7 +385,7 @@
             </div>
             <div class="field">
               <label for="leadPhone" data-i18n="f_phone">Mobile / WhatsApp *</label>
-              <input type="tel" id="leadPhone" data-i18n-ph="f_phone_ph" placeholder="e.g. +91 98XXXXXX10" required />
+              <input type="tel" id="leadPhone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" data-i18n-ph="f_phone_ph" placeholder="e.g. 9876543210" required />
             </div>
           </div>
 
@@ -433,7 +433,7 @@
           <div id="leadError" data-i18n="f_err" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number first.</div>
           <div id="leadSuccess" class="lead-success-box"></div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;" class="lead-action-row">
             <button type="button" class="btn" id="leadSubmitWaBtn" data-i18n="btn_wa" onclick="submitLead('whatsapp')">Send via WhatsApp &rarr;</button>
             <button type="button" class="btn btn-outline" id="leadSubmitEmBtn" data-i18n="btn_em" onclick="submitLead('email')">Save &amp; Send via Email</button>
             <a class="btn btn-outline" data-i18n="btn_call" href="tel:+919227103010">Call +91 9227 10 30 10</a>
@@ -592,15 +592,15 @@
       <div class="cnp-bar">
         <h3>Explore Coverage Categories</h3>
         <div class="cnp-tabs" role="group" aria-label="Filter insurance coverage">
-          <button type="button" class="cnp-tab active" onclick="filterCanopyPlans(this, 'all')">All Categories</button>
-          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'life')">Life</button>
-          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'health')">Health</button>
-          <button type="button" class="cnp-tab" onclick="filterCanopyPlans(this, 'motor')">Motor</button>
+          <button type="button" class="cnp-tab active" data-cnp-btn="all" aria-pressed="true" onclick="filterCanopyPlans(this, 'all')">All Categories</button>
+          <button type="button" class="cnp-tab" data-cnp-btn="life" aria-pressed="false" onclick="filterCanopyPlans(this, 'life')">Life</button>
+          <button type="button" class="cnp-tab" data-cnp-btn="health" aria-pressed="false" onclick="filterCanopyPlans(this, 'health')">Health</button>
+          <button type="button" class="cnp-tab" data-cnp-btn="motor" aria-pressed="false" onclick="filterCanopyPlans(this, 'motor')">Motor</button>
         </div>
       </div>
 
       <div class="frg-banners">
-        <article class="frg-banner" data-cnp-cat="life">
+        <article class="frg-banner" id="ins-life" data-cnp-cat="life">
           <div class="frg-banner-copy">
             <div>
               <div class="frg-index"><b>01</b> / 03 &bull; PoSP-Eligible Life Category</div>
@@ -621,7 +621,7 @@
           </div>
         </article>
 
-        <article class="frg-banner frg-banner--rev" data-cnp-cat="health">
+        <article class="frg-banner frg-banner--rev" id="ins-health" data-cnp-cat="health">
           <div class="frg-banner-copy">
             <div>
               <div class="frg-index"><b>02</b> / 03 &bull; PoSP-Eligible Health Category</div>
@@ -642,7 +642,7 @@
           </div>
         </article>
 
-        <article class="frg-banner" data-cnp-cat="motor">
+        <article class="frg-banner" id="ins-motor" data-cnp-cat="motor">
           <div class="frg-banner-copy">
             <div>
               <div class="frg-index"><b>03</b> / 03 &bull; PoSP-Eligible Motor Category</div>
@@ -875,12 +875,12 @@
         <input type="checkbox" name="botcheck" id="auditBotcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="field">
           <label for="auditName" data-i18n="f_name">Full Name *</label>
-          <input type="text" id="auditName" placeholder="e.g. Rajesh Patel" required />
+          <input type="text" id="auditName" data-i18n-ph="f_name_ph" placeholder="e.g. Rajesh Patel" required />
         </div>
         <div class="form-grid-2">
           <div class="field">
             <label for="auditPhone" data-i18n="f_phone">Mobile / WhatsApp *</label>
-            <input type="tel" id="auditPhone" placeholder="e.g. +91 98XXXXXX10" required />
+            <input type="tel" id="auditPhone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national" data-i18n-ph="f_phone_ph" placeholder="e.g. 9876543210" required />
           </div>
           <div class="field">
             <label for="auditCity">City (Pan-India)</label>
@@ -904,7 +904,7 @@
           <input type="checkbox" id="auditConsent" required />
           <span data-i18n-html="consent_audit">I consent to be contacted by Bhavya Jayesh Ghunchala (ARN-334325) regarding my enquiry. Mutual Fund investments are subject to market risks; Regular Plans carry AMC-paid trail commission. I have read the <button type="button" class="privacy-link-btn" onclick="openPrivacyModal()">Privacy Policy</button>.</span>
         </label>
-        <div id="auditError" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number.</div>
+        <div id="auditError" data-i18n="f_err" style="display:none;color:var(--neg);font-size:12px;font-weight:600;margin-bottom:10px;">Please enter your Name and Mobile Number.</div>
         <div id="auditSuccess" class="lead-success-box"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
           <button type="button" class="btn" id="auditSubmitBtn" style="flex:1;" onclick="submitQuickAudit()">Request Callback &rarr;</button>
@@ -964,7 +964,7 @@
 
   <!-- Privacy Policy Modal (DPDP Act 2023 Transparency) -->
   <div class="audit-modal-backdrop" id="privacyModalBackdrop" aria-hidden="true">
-    <div class="audit-modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" style="max-width:560px;max-height:86vh;overflow-y:auto;">
+    <div class="audit-modal privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" style="max-width:560px;overflow-y:auto;">
       <button type="button" class="audit-close" onclick="closePrivacyModal()" aria-label="Close Privacy Policy">&times;</button>
       <div class="product-tag" style="margin-bottom:8px;">Data Privacy &bull; DPDP Act, 2023</div>
       <h3 id="privacyModalTitle" style="margin:0 0 10px;font-size:21px;letter-spacing:-0.02em;">Privacy Policy</h3>
@@ -987,6 +987,6 @@
   <script src="amfi_stats_live.js"></script>
   <script src="commission_disclosure_data.js?v=3"></script>
   <script src="liquid-glass.js"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

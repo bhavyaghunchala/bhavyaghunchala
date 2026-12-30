@@ -17,9 +17,9 @@ const TRANSLATIONS = {
     sc_fd_t: "Fixed Deposits", sc_fd_d: "Bank & Corporate FDs with cumulative or periodic payouts; subject to issuer terms and credit risk.",
     btn_details: "Details", btn_inquire: "Inquire", btn_calc: "Calculator", btn_start_sip: "Start SIP", btn_quote: "Inquire", btn_rates: "Check Rates",
     lead_tag: "Direct Enquiry • ARN-334325", lead_h2: "Request a Distributor Callback", lead_sub: "Share your product interest below to connect directly via WhatsApp or Email for execution support.", lead_calc_btn: "Open SIP Calculator →",
-    f_name: "Full Name *", f_name_ph: "e.g. Rajesh Patel", f_phone: "Mobile / WhatsApp *", f_phone_ph: "e.g. +91 98XXXXXX10", f_email: "Email (Optional)", f_budget: "Approx. Amount / SIP", f_budget_ph: "e.g. ₹10,000/month or ₹2 Lakh",
+    f_name: "Full Name *", f_name_ph: "e.g. Rajesh Patel", f_phone: "Mobile / WhatsApp *", f_phone_ph: "e.g. 9876543210", f_email: "Email (Optional)", f_budget: "Approx. Amount / SIP", f_budget_ph: "e.g. ₹10,000/month or ₹2 Lakh",
     f_prods: "Product Interest", pp_mf: "Mutual Funds", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "Life & Health Insurance", pp_motor: "Motor Insurance", pp_fd: "Fixed Deposits",
-    f_note: "Enquiry / Message (Optional)", f_note_ph: "e.g. Enquiring about ELSS, term insurance, or starting an SIP", f_err: "Please enter your Name and Mobile Number first.",
+    f_note: "Enquiry / Message (Optional)", f_note_ph: "e.g. Enquiring about ELSS, term insurance, or starting an SIP", f_err: "Please enter your Name and Mobile Number first.", f_err_phone: "Please enter a valid 10-digit mobile number (digits only).",
     btn_wa: "Send via WhatsApp →", btn_em: "Send via Email", btn_call: "Call +91 9227 10 30 10",
     mf_h2: "Mutual Funds, SIP & SWP", mf_sub: "Industry insights, scheme categories, Regular Plan disclosures, and an illustrative SIP calculator.", mf_cta: "Start Enquiry →",
     kpi_1_l: "Industry Ending AUM", kpi_1_v: "₹88.89 Lakh Cr", kpi_1_s: "As of November 30, 2026 (AMFI)",
@@ -107,9 +107,9 @@ const TRANSLATIONS = {
     sc_fd_t: "फिक्स्ड डिपॉजिट", sc_fd_d: "बैंक व कॉर्पोरेट FD; कॉर्पोरेट FD में क्रेडिट/डिफ़ॉल्ट जोखिम लागू होता है।",
     btn_details: "विवरण", btn_inquire: "पूछताछ", btn_calc: "कैलकुलेटर", btn_start_sip: "SIP शुरू करें", btn_quote: "पूछताछ", btn_rates: "ब्याज दर देखें",
     lead_tag: "सीधी पूछताछ • ARN-334325", lead_h2: "वितरक कॉलबैक अनुरोध करें", lead_sub: "निष्पादन सहायता हेतु WhatsApp या ईमेल के माध्यम से जुड़ने के लिए अपनी जानकारी साझा करें।", lead_calc_btn: "SIP कैलकुलेटर खोलें →",
-    f_name: "पूरा नाम *", f_name_ph: "उदा. राजेश पटेल", f_phone: "मोबाइल / WhatsApp *", f_phone_ph: "उदा. +91 98XXXXXX10", f_email: "ईमेल (वैकल्पिक)", f_budget: "अनुमानित राशि / SIP", f_budget_ph: "उदा. ₹10,000/माह या ₹2 लाख",
+    f_name: "पूरा नाम *", f_name_ph: "उदा. राजेश पटेल", f_phone: "मोबाइल / WhatsApp *", f_phone_ph: "उदा. 9876543210", f_email: "ईमेल (वैकल्पिक)", f_budget: "अनुमानित राशि / SIP", f_budget_ph: "उदा. ₹10,000/माह या ₹2 लाख",
     f_prods: "इच्छुक उत्पाद चुनें", pp_mf: "म्यूचुअल फंड", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "जीवन व स्वास्थ्य बीमा", pp_motor: "मोटर बीमा", pp_fd: "फिक्स्ड डिपॉजिट",
-    f_note: "संदेश (वैकल्पिक)", f_note_ph: "उदा. ELSS, टर्म बीमा या SIP की जानकारी", f_err: "कृपया पहले अपना नाम और मोबाइल नंबर दर्ज करें।",
+    f_note: "संदेश (वैकल्पिक)", f_note_ph: "उदा. ELSS, टर्म बीमा या SIP की जानकारी", f_err: "कृपया पहले अपना नाम और मोबाइल नंबर दर्ज करें।", f_err_phone: "कृपया केवल अंकों में 10-अंकीय मोबाइल नंबर दर्ज करें।",
     btn_wa: "WhatsApp पर भेजें →", btn_em: "ईमेल द्वारा भेजें", btn_call: "कॉल +91 9227 10 30 10",
     mf_h2: "म्यूचुअल फंड, SIP और SWP", mf_sub: "उद्योग की जानकारी, स्कीम श्रेणियां, रेगुलर प्लान डिस्क्लोजर और उदाहरणार्थ SIP कैलकुलेटर।", mf_cta: "पूछताछ शुरू करें →",
     kpi_1_l: "उद्योग की कुल AUM", kpi_1_v: "₹88.89 लाख करोड़", kpi_1_s: "30 नवंबर 2026 तक (AMFI)",
@@ -197,9 +197,9 @@ const TRANSLATIONS = {
     sc_fd_t: "ફિક્સ્ડ ડિપોઝિટ", sc_fd_d: "બેંક અને કોર્પોરેટ FD; કોર્પોરેટ FD માં ક્રેડિટ/ડિફોલ્ટ જોખમ રહેલું છે.",
     btn_details: "વિગતો", btn_inquire: "પૂછપરછ", btn_calc: "કેલ્ક્યુલેટર", btn_start_sip: "SIP શરૂ કરો", btn_quote: "પૂછપરછ", btn_rates: "વ્યાજ દર જુઓ",
     lead_tag: "સીધી પૂછપરછ • ARN-334325", lead_h2: "વિતરક કોલબેક વિનંતી કરો", lead_sub: "સહાય માટે WhatsApp અથવા ઇમેઇલ દ્વારા જોડાવા તમારી વિગતો શેર કરો.", lead_calc_btn: "SIP કેલ્ક્યુલેટર ખોલો →",
-    f_name: "પૂરું નામ *", f_name_ph: "દા.ત. રાજેશ પટેલ", f_phone: "મોબાઇલ / WhatsApp *", f_phone_ph: "દા.ત. +91 98XXXXXX10", f_email: "ઇમેઇલ (વૈકલ્પિક)", f_budget: "અંદાજિત રકમ / SIP", f_budget_ph: "દા.ત. ₹૧૦,૦૦૦/માસ અથવા ₹૨ લાખ",
+    f_name: "પૂરું નામ *", f_name_ph: "દા.ત. રાજેશ પટેલ", f_phone: "મોબાઇલ / WhatsApp *", f_phone_ph: "દા.ત. 9876543210", f_email: "ઇમેઇલ (વૈકલ્પિક)", f_budget: "અંદાજિત રકમ / SIP", f_budget_ph: "દા.ત. ₹૧૦,૦૦૦/માસ અથવા ₹૨ લાખ",
     f_prods: "રસ ધરાવતા ઉત્પાદનો", pp_mf: "મ્યુચ્યુઅલ ફંડ", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "જીવન અને આરોગ્ય વીમો", pp_motor: "મોટર વીમો", pp_fd: "ફિક્સ્ડ ડિપોઝિટ",
-    f_note: "સંદેશ (વૈકલ્પિક)", f_note_ph: "દા.ત. ELSS, ટર્મ વીમો અથવા SIP વિશે પૂછપરછ", f_err: "કૃપા કરીને પહેલા તમારું નામ અને મોબાઇલ નંબર દાખલ કરો.",
+    f_note: "સંદેશ (વૈકલ્પિક)", f_note_ph: "દા.ત. ELSS, ટર્મ વીમો અથવા SIP વિશે પૂછપરછ", f_err: "કૃપા કરીને પહેલા તમારું નામ અને મોબાઇલ નંબર દાખલ કરો.", f_err_phone: "કૃપા કરીને ફક્ત અંકોમાં 10-અંકનો મોબાઇલ નંબર દાખલ કરો.",
     btn_wa: "WhatsApp દ્વારા મોકલો →", btn_em: "ઇમેઇલ દ્વારા મોકલો", btn_call: "કોલ +91 9227 10 30 10",
     mf_h2: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mf_sub: "ઉદ્યોગની માહિતી, સ્કીમ પ્રકારો, રેગ્યુલર પ્લાન ડિસ્ક્લોઝર અને ઉદાહરણરૂપ SIP કેલ્ક્યુલેટર.", mf_cta: "પૂછપરછ શરૂ કરો →",
     kpi_1_l: "ઉદ્યોગની કુલ AUM", kpi_1_v: "₹88.89 લાખ કરોડ", kpi_1_s: "૩૦ નવેમ્બર ૨૦૨૬ સુધી (AMFI)",
@@ -327,6 +327,8 @@ function renderAmfiStats() {
   }
 }
 
+let skipNextScrollTop = false;
+
 function navigate() {
   const hash = location.hash || "#overview";
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
@@ -352,11 +354,23 @@ function navigate() {
     if (typeof refreshLiquidGlass === "function") setTimeout(refreshLiquidGlass, 60);
   }
   document.getElementById("mobileDrawer").classList.remove("open");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (skipNextScrollTop) {
+    skipNextScrollTop = false;
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
-document.getElementById("menuToggle").addEventListener("click", () => {
+document.getElementById("menuToggle").addEventListener("click", (e) => {
+  e.stopPropagation();
   document.getElementById("mobileDrawer").classList.toggle("open");
+});
+document.addEventListener("click", (e) => {
+  const drawer = document.getElementById("mobileDrawer");
+  const nav = document.querySelector(".navbar");
+  if (drawer && drawer.classList.contains("open") && nav && !nav.contains(e.target)) {
+    drawer.classList.remove("open");
+  }
 });
 window.addEventListener("hashchange", navigate);
 
@@ -429,13 +443,20 @@ function selectProductPill(prodName) {
 
 function scrollToLead(prodName) {
   if (prodName) selectProductPill(prodName);
-  if (location.hash && location.hash !== "#overview") {
+  const needsSwitch = Boolean(location.hash && location.hash !== "#overview");
+  if (needsSwitch) {
+    skipNextScrollTop = true;
     location.hash = "#overview";
   }
-  setTimeout(() => {
+  const doScroll = () => {
     const el = document.getElementById("leadCaptureSection");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 60);
+  };
+  if (needsSwitch) {
+    requestAnimationFrame(() => setTimeout(doScroll, 120));
+  } else {
+    doScroll();
+  }
 }
 
 function applySipToForm() {
@@ -455,12 +476,29 @@ function applySipToForm() {
 }
 
 function filterCanopyPlans(btn, cat) {
-  document.querySelectorAll(".cnp-tab").forEach(t => t.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  document.querySelectorAll(".cnp-tab").forEach(t => {
+    const isActive = t === btn;
+    t.classList.toggle("active", isActive);
+    t.setAttribute("aria-pressed", isActive ? "true" : "false");
+  });
+  let targetCard = null;
   document.querySelectorAll(".frg-banner[data-cnp-cat]").forEach(card => {
     const match = cat === "all" || card.dataset.cnpCat === cat;
     card.classList.toggle("cnp-dim", !match);
+    if (match && cat !== "all") {
+      targetCard = card;
+      card.classList.add("frg-visible");
+      const v = card.querySelector("video");
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (v && !prefersReduced) v.play().catch(() => {});
+    }
   });
+  if (targetCard) {
+    targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (cat === "all") {
+    const wrap = document.querySelector(".frg-banners");
+    if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 let frgObs = null;
@@ -559,8 +597,9 @@ if ((location.hash || "") === "#insurance") {
     }, 2400);
   }
 
-  // 2. 3D cursor tilt + specular spotlight on .wb-3d-card
-  if (!reduced) {
+  // 2. 3D cursor tilt + specular spotlight on .wb-3d-card (hover/fine pointers only)
+  const hasHoverPointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!reduced && hasHoverPointer) {
     document.querySelectorAll(".wb-3d-card").forEach(card => {
       card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
@@ -644,6 +683,54 @@ function bookHeroCall() {
 
 let currentPreferredSlot = "";
 
+// Strictly digits-only phone input sanitizer (Mobile / WhatsApp)
+function sanitizePhoneDigits(raw) {
+  let digits = String(raw || "").replace(/\D+/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return digits.slice(0, 10);
+}
+
+function bindStrictPhoneInput(el) {
+  if (!el) return;
+  el.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const allowedKeys = ["Backspace", "Delete", "Tab", "Enter", "Escape", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
+    if (allowedKeys.includes(e.key)) return;
+    if (!/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+    }
+  });
+  el.addEventListener("beforeinput", (e) => {
+    if (e.inputType && e.inputType.startsWith("insert") && e.data != null) {
+      if (e.inputType === "insertFromPaste") return; // handled in paste listener
+      if (!/^[0-9]+$/.test(e.data)) e.preventDefault();
+    }
+  });
+  el.addEventListener("paste", (e) => {
+    const pasted = (e.clipboardData || window.clipboardData)?.getData("text");
+    if (typeof pasted !== "string") return;
+    e.preventDefault();
+    const cleaned = sanitizePhoneDigits(pasted);
+    const start = el.selectionStart ?? el.value.length;
+    const end = el.selectionEnd ?? el.value.length;
+    const next = el.value.slice(0, start) + cleaned + el.value.slice(end);
+    el.value = sanitizePhoneDigits(next);
+  });
+  el.addEventListener("input", () => {
+    const cleaned = sanitizePhoneDigits(el.value);
+    if (el.value !== cleaned) el.value = cleaned;
+  });
+}
+
+bindStrictPhoneInput(document.getElementById("leadPhone"));
+bindStrictPhoneInput(document.getElementById("auditPhone"));
+
+function syncBodyModalLock() {
+  const anyOpen = Boolean(document.querySelector(".audit-modal-backdrop.open"));
+  document.body.classList.toggle("modal-open", anyOpen);
+}
+
 function openAuditModal(defaultGoal, preferredSlot) {
   const backdrop = document.getElementById("auditModalBackdrop");
   if (!backdrop) return;
@@ -667,6 +754,7 @@ function openAuditModal(defaultGoal, preferredSlot) {
   document.getElementById("auditSuccess").style.display = "none";
   backdrop.classList.add("open");
   backdrop.setAttribute("aria-hidden", "false");
+  syncBodyModalLock();
   setTimeout(() => { const n = document.getElementById("auditName"); if (n) n.focus(); }, 80);
 }
 
@@ -675,6 +763,7 @@ function closeAuditModal() {
   if (!backdrop) return;
   backdrop.classList.remove("open");
   backdrop.setAttribute("aria-hidden", "true");
+  syncBodyModalLock();
 }
 
 function openPrivacyModal() {
@@ -682,12 +771,14 @@ function openPrivacyModal() {
   if (!backdrop) return;
   backdrop.classList.add("open");
   backdrop.setAttribute("aria-hidden", "false");
+  syncBodyModalLock();
 }
 function closePrivacyModal() {
   const backdrop = document.getElementById("privacyModalBackdrop");
   if (!backdrop) return;
   backdrop.classList.remove("open");
   backdrop.setAttribute("aria-hidden", "true");
+  syncBodyModalLock();
 }
 const privacyBackdropEl = document.getElementById("privacyModalBackdrop");
 if (privacyBackdropEl) {
@@ -706,6 +797,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeAuditModal();
     closePrivacyModal();
+    const drawer = document.getElementById("mobileDrawer");
+    if (drawer) drawer.classList.remove("open");
   }
 });
 
@@ -713,7 +806,9 @@ async function submitQuickAudit() {
   const hp = document.getElementById("auditBotcheck");
   if (hp && hp.checked) return;
   const name = document.getElementById("auditName").value.trim();
-  const phone = document.getElementById("auditPhone").value.trim();
+  const phoneEl = document.getElementById("auditPhone");
+  const phone = sanitizePhoneDigits(phoneEl.value);
+  phoneEl.value = phone;
   const city = document.getElementById("auditCity").value.trim();
   const goal = document.getElementById("auditGoal").value;
   const errEl = document.getElementById("auditError");
@@ -724,6 +819,13 @@ async function submitQuickAudit() {
     errEl.textContent = t("f_err");
     errEl.style.display = "block";
     okEl.style.display = "none";
+    return;
+  }
+  if (!/^\d{10}$/.test(phone)) {
+    errEl.textContent = t("f_err_phone");
+    errEl.style.display = "block";
+    okEl.style.display = "none";
+    phoneEl.focus();
     return;
   }
   const consentEl = document.getElementById("auditConsent");
@@ -762,7 +864,7 @@ async function submitQuickAudit() {
   }
 
   const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-  okEl.innerHTML = `<strong>Request Received!</strong> Thank you, ${name}. Opening WhatsApp to confirm your callback—or <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">click here if it didn't open</a>.`;
+  okEl.innerHTML = `<strong>Request Received!</strong> Thank you, ${escHtml(name)}. Opening WhatsApp to confirm your callback—or <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">click here if it didn't open</a>.`;
   okEl.style.display = "block";
   btn.disabled = false;
   btn.textContent = "Request Callback →";
@@ -773,7 +875,9 @@ async function submitLead(channel) {
   const hp = document.getElementById("leadBotcheck");
   if (hp && hp.checked) return;
   const name = document.getElementById("leadName").value.trim();
-  const phone = document.getElementById("leadPhone").value.trim();
+  const phoneEl = document.getElementById("leadPhone");
+  const phone = sanitizePhoneDigits(phoneEl.value);
+  phoneEl.value = phone;
   const email = document.getElementById("leadEmail").value.trim();
   const budget = document.getElementById("leadBudget").value.trim();
   const familyNeedEl = document.getElementById("leadFamilyNeed");
@@ -786,6 +890,13 @@ async function submitLead(channel) {
     errEl.textContent = t("f_err");
     errEl.style.display = "block";
     if (okEl) okEl.style.display = "none";
+    return;
+  }
+  if (!/^\d{10}$/.test(phone)) {
+    errEl.textContent = t("f_err_phone");
+    errEl.style.display = "block";
+    if (okEl) okEl.style.display = "none";
+    phoneEl.focus();
     return;
   }
   const consentEl = document.getElementById("leadConsent");
@@ -838,7 +949,7 @@ async function submitLead(channel) {
 
   const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   if (okEl) {
-    okEl.innerHTML = `<strong>Thank you, ${name}!</strong> Your enquiry details are ready. <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">Continue on WhatsApp</a> or call +91 9227 10 30 10.`;
+    okEl.innerHTML = `<strong>Thank you, ${escHtml(name)}!</strong> Your enquiry details are ready. <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">Continue on WhatsApp</a> or call +91 9227 10 30 10.`;
     okEl.style.display = "block";
   }
 
@@ -859,7 +970,20 @@ function applyTheme(theme) {
   const label = theme === "dark" ? t("theme_to_light") : t("theme_to_dark");
   const btn1 = document.getElementById("themeToggle");
   const btn2 = document.getElementById("themeToggleMobile");
-  if (btn1) btn1.textContent = label;
+  if (btn1) {
+    const icon = theme === "dark" ? "☀" : "☾";
+    const text = label.replace(/^[☀☾]\s*/, "");
+    const iconEl = btn1.querySelector(".theme-btn-icon");
+    const labelEl = btn1.querySelector(".theme-btn-label");
+    if (iconEl && labelEl) {
+      iconEl.textContent = icon;
+      labelEl.textContent = text;
+    } else {
+      btn1.textContent = label;
+    }
+    btn1.setAttribute("aria-label", label);
+    btn1.setAttribute("title", label);
+  }
   if (btn2) btn2.textContent = label;
   if (typeof syncLiquidGlassTheme === "function") syncLiquidGlassTheme(theme);
 }
@@ -906,6 +1030,9 @@ if (langCycleBtn) {
     const order = ["en", "hi", "gu"];
     const next = order[(order.indexOf(currentLang) + 1) % order.length];
     applyLanguage(next);
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "language_switch", { language: next });
+    }
   });
 }
 
