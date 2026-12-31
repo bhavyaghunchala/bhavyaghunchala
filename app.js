@@ -20,7 +20,19 @@ const TRANSLATIONS = {
     f_name: "Full Name *", f_name_ph: "e.g. Rajesh Patel", f_phone: "Mobile / WhatsApp *", f_phone_ph: "e.g. 9876543210", f_email: "Email (Optional)", f_budget: "Approx. Amount / SIP", f_budget_ph: "e.g. ₹10,000/month or ₹2 Lakh",
     f_prods: "Product Interest", pp_mf: "Mutual Funds", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "Life & Health Insurance", pp_motor: "Motor Insurance", pp_fd: "Fixed Deposits",
     f_note: "Enquiry / Message (Optional)", f_note_ph: "e.g. Enquiring about ELSS, term insurance, or starting an SIP", f_err: "Please enter your Name and Mobile Number first.", f_err_phone: "Please enter a valid 10-digit mobile number (digits only).",
-    btn_wa: "Send via WhatsApp →", btn_em: "Send via Email", btn_call: "Call +91 9227 10 30 10",
+    btn_wa: "Submit Enquiry →", btn_em: "Submit via Form (Email)", btn_call: "Call +91 9227 10 30 10",
+    btn_submitting: "Submitting...", btn_audit_submit: "Request Callback →", btn_retry: "Retry Submission →",
+    slot_label: "Preferred time slot:",
+    f_ok_audit_title: "Callback Request Received!",
+    f_ok_audit_body: "Thank you. Your callback request has been submitted and we will reach out shortly. Need to connect sooner?",
+    f_ok_lead_title: "Enquiry Received!",
+    f_ok_lead_body: "Thank you. Your enquiry has been submitted and we will respond shortly. Need to connect directly?",
+    f_ok_wa_link: "Message on WhatsApp",
+    f_ok_email_link: "Email info@bhavyaghunchala.in",
+    f_ok_call_link: "Call +91 9227 10 30 10",
+    f_err_submit: "We could not submit your enquiry right now (service error). Your entered details are preserved — please retry or contact us directly:",
+    f_err_network: "Network error while submitting your enquiry. Your entered details are preserved — please check your connection and retry, or contact us directly:",
+    f_err_api: "The form service could not accept this submission. Your entered details are preserved — please retry in a moment or contact us directly:",
     mf_h2: "Mutual Funds, SIP & SWP", mf_sub: "Industry insights, scheme categories, Regular Plan disclosures, and an illustrative SIP calculator.", mf_cta: "Start Enquiry →",
     kpi_1_l: "Industry Ending AUM", kpi_1_v: "₹88.89 Lakh Cr", kpi_1_s: "As of November 30, 2026 (AMFI)",
     kpi_2_l: "Monthly Average AUM", kpi_2_v: "₹88.83 Lakh Cr", kpi_2_s: "November 2026 average asset base",
@@ -110,7 +122,19 @@ const TRANSLATIONS = {
     f_name: "पूरा नाम *", f_name_ph: "उदा. राजेश पटेल", f_phone: "मोबाइल / WhatsApp *", f_phone_ph: "उदा. 9876543210", f_email: "ईमेल (वैकल्पिक)", f_budget: "अनुमानित राशि / SIP", f_budget_ph: "उदा. ₹10,000/माह या ₹2 लाख",
     f_prods: "इच्छुक उत्पाद चुनें", pp_mf: "म्यूचुअल फंड", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "जीवन व स्वास्थ्य बीमा", pp_motor: "मोटर बीमा", pp_fd: "फिक्स्ड डिपॉजिट",
     f_note: "संदेश (वैकल्पिक)", f_note_ph: "उदा. ELSS, टर्म बीमा या SIP की जानकारी", f_err: "कृपया पहले अपना नाम और मोबाइल नंबर दर्ज करें।", f_err_phone: "कृपया केवल अंकों में 10-अंकीय मोबाइल नंबर दर्ज करें।",
-    btn_wa: "WhatsApp पर भेजें →", btn_em: "ईमेल द्वारा भेजें", btn_call: "कॉल +91 9227 10 30 10",
+    btn_wa: "पूछताछ भेजें →", btn_em: "ईमेल हेतु सबमिट करें", btn_call: "कॉल +91 9227 10 30 10",
+    btn_submitting: "सबमिट हो रहा है...", btn_audit_submit: "कॉलबैक अनुरोध →", btn_retry: "पुनः प्रयास करें →",
+    slot_label: "पसंदीदा समय:",
+    f_ok_audit_title: "कॉलबैक अनुरोध प्राप्त हुआ!",
+    f_ok_audit_body: "धन्यवाद। आपका कॉलबैक अनुरोध जमा हो गया है और हम शीघ्र संपर्क करेंगे। सीधे जुड़ना चाहें?",
+    f_ok_lead_title: "पूछताछ प्राप्त हुई!",
+    f_ok_lead_body: "धन्यवाद। आपकी पूछताछ जमा हो गई है और हम शीघ्र उत्तर देंगे। सीधे संपर्क करना चाहें?",
+    f_ok_wa_link: "WhatsApp पर संदेश भेजें",
+    f_ok_email_link: "ईमेल info@bhavyaghunchala.in",
+    f_ok_call_link: "कॉल +91 9227 10 30 10",
+    f_err_submit: "अभी आपकी पूछताछ जमा नहीं हो सकी (सर्वर त्रुटि)। आपकी जानकारी सुरक्षित है — कृपया पुनः प्रयास करें या सीधे संपर्क करें:",
+    f_err_network: "नेटवर्क त्रुटि के कारण पूछताछ जमा नहीं हो सकी। आपकी जानकारी सुरक्षित है — कृपया इंटरनेट जांचकर पुनः प्रयास करें या सीधे संपर्क करें:",
+    f_err_api: "फॉर्म सेवा ने यह अनुरोध स्वीकार नहीं किया। आपकी जानकारी सुरक्षित है — कृपया कुछ देर में पुनः प्रयास करें या सीधे संपर्क करें:",
     mf_h2: "म्यूचुअल फंड, SIP और SWP", mf_sub: "उद्योग की जानकारी, स्कीम श्रेणियां, रेगुलर प्लान डिस्क्लोजर और उदाहरणार्थ SIP कैलकुलेटर।", mf_cta: "पूछताछ शुरू करें →",
     kpi_1_l: "उद्योग की कुल AUM", kpi_1_v: "₹88.89 लाख करोड़", kpi_1_s: "30 नवंबर 2026 तक (AMFI)",
     kpi_2_l: "मासिक औसत AUM", kpi_2_v: "₹88.83 लाख करोड़", kpi_2_s: "नवंबर 2026 औसत संपत्ति आधार",
@@ -200,7 +224,19 @@ const TRANSLATIONS = {
     f_name: "પૂરું નામ *", f_name_ph: "દા.ત. રાજેશ પટેલ", f_phone: "મોબાઇલ / WhatsApp *", f_phone_ph: "દા.ત. 9876543210", f_email: "ઇમેઇલ (વૈકલ્પિક)", f_budget: "અંદાજિત રકમ / SIP", f_budget_ph: "દા.ત. ₹૧૦,૦૦૦/માસ અથવા ₹૨ લાખ",
     f_prods: "રસ ધરાવતા ઉત્પાદનો", pp_mf: "મ્યુચ્યુઅલ ફંડ", pp_sip: "SIP", pp_swp: "SWP", pp_ins: "જીવન અને આરોગ્ય વીમો", pp_motor: "મોટર વીમો", pp_fd: "ફિક્સ્ડ ડિપોઝિટ",
     f_note: "સંદેશ (વૈકલ્પિક)", f_note_ph: "દા.ત. ELSS, ટર્મ વીમો અથવા SIP વિશે પૂછપરછ", f_err: "કૃપા કરીને પહેલા તમારું નામ અને મોબાઇલ નંબર દાખલ કરો.", f_err_phone: "કૃપા કરીને ફક્ત અંકોમાં 10-અંકનો મોબાઇલ નંબર દાખલ કરો.",
-    btn_wa: "WhatsApp દ્વારા મોકલો →", btn_em: "ઇમેઇલ દ્વારા મોકલો", btn_call: "કોલ +91 9227 10 30 10",
+    btn_wa: "પૂછપરછ મોકલો →", btn_em: "ઇમેઇલ માટે સબમિટ કરો", btn_call: "કોલ +91 9227 10 30 10",
+    btn_submitting: "સબમિટ થઈ રહ્યું છે...", btn_audit_submit: "કોલબેક વિનંતી →", btn_retry: "ફરી પ્રયાસ કરો →",
+    slot_label: "પસંદગીનો સમય:",
+    f_ok_audit_title: "કોલબેક વિનંતી મળી ગઈ!",
+    f_ok_audit_body: "આભાર. તમારી કોલબેક વિનંતી સબમિટ થઈ ગઈ છે અને અમે ટૂંક સમયમાં સંપર્ક કરીશું. સીધો સંપર્ક કરવો છે?",
+    f_ok_lead_title: "પૂછપરછ મળી ગઈ!",
+    f_ok_lead_body: "આભાર. તમારી પૂછપરછ સબમિટ થઈ ગઈ છે અને અમે ટૂંક સમયમાં જવાબ આપીશું. સીધો સંપર્ક કરવો છે?",
+    f_ok_wa_link: "WhatsApp પર સંદેશ મોકલો",
+    f_ok_email_link: "ઇમેઇલ info@bhavyaghunchala.in",
+    f_ok_call_link: "કોલ +91 9227 10 30 10",
+    f_err_submit: "હાલ તમારી પૂછપરછ સબમિટ થઈ શકી નથી (સર્વિસ ભૂલ). તમારી વિગતો સલામત છે — કૃપા કરીને ફરી પ્રયાસ કરો અથવા સીધો સંપર્ક કરો:",
+    f_err_network: "નેટવર્ક ભૂલને કારણે પૂછપરછ સબમિટ થઈ શકી નથી. તમારી વિગતો સલામત છે — કૃપા કરીને કનેક્શન તપાસી ફરી પ્રયાસ કરો અથવા સીધો સંપર્ક કરો:",
+    f_err_api: "ફોર્મ સેવા દ્વારા આ વિનંતી સ્વીકારવામાં આવી નથી. તમારી વિગતો સલામત છે — કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો અથવા સીધો સંપર્ક કરો:",
     mf_h2: "મ્યુચ્યુઅલ ફંડ, SIP અને SWP", mf_sub: "ઉદ્યોગની માહિતી, સ્કીમ પ્રકારો, રેગ્યુલર પ્લાન ડિસ્ક્લોઝર અને ઉદાહરણરૂપ SIP કેલ્ક્યુલેટર.", mf_cta: "પૂછપરછ શરૂ કરો →",
     kpi_1_l: "ઉદ્યોગની કુલ AUM", kpi_1_v: "₹88.89 લાખ કરોડ", kpi_1_s: "૩૦ નવેમ્બર ૨૦૨૬ સુધી (AMFI)",
     kpi_2_l: "માસિક સરેરાશ AUM", kpi_2_v: "₹88.83 લાખ કરોડ", kpi_2_s: "નવેમ્બર ૨૦૨૬ સરેરાશ એસેટ બેઝ",
@@ -307,6 +343,7 @@ function applyLanguage(lang) {
   }
   if (typeof updateSipCalc === "function") updateSipCalc();
   if (typeof renderAmfiStats === "function") renderAmfiStats();
+  if (typeof syncFormStatesForLanguage === "function") syncFormStatesForLanguage();
 }
 
 function renderAmfiStats() {
@@ -331,6 +368,16 @@ let skipNextScrollTop = false;
 
 function navigate() {
   const hash = location.hash || "#overview";
+  // Pause off-screen videos when navigating away from their tab
+  if (hash !== "#insurance") {
+    document.querySelectorAll("#page-insurance video").forEach(v => {
+      if (!v.paused) v.pause();
+    });
+  }
+  if (hash !== "#overview") {
+    const advVid = document.getElementById("advisorVideo");
+    if (advVid && !advVid.paused) advVid.pause();
+  }
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".nav-link").forEach(a => a.classList.remove("active"));
 
@@ -688,8 +735,123 @@ const LEAD_CONFIG = {
   email: "info@bhavyaghunchala.in"
 };
 
+// Generic PII-free direct contact links (prevents leaking visitor data via URLs / GA4 Enhanced Measurement)
+const GENERIC_WA_URL = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hello Bhavya Jayesh Ghunchala (ARN-334325), I would like to connect regarding an enquiry.")}`;
+const GENERIC_EMAIL_URL = `mailto:${LEAD_CONFIG.email}`;
+
+let isAuditSubmitting = false;
+let isLeadSubmitting = false;
+let auditFormState = null; // { kind: 'success' | 'error' | 'validation', errorType?, key? }
+let leadFormState = null;  // { kind: 'success' | 'error' | 'validation', errorType?, key?, activeChannel? }
+
+function renderAuditFormState() {
+  const errEl = document.getElementById("auditError");
+  const okEl = document.getElementById("auditSuccess");
+  const btn = document.getElementById("auditSubmitBtn");
+  const slotInfoEl = document.getElementById("auditSlotInfo");
+  if (slotInfoEl && currentPreferredSlot) {
+    slotInfoEl.textContent = `${t("slot_label")} ${currentPreferredSlot}`;
+  }
+  if (!auditFormState) {
+    if (btn && !isAuditSubmitting) btn.textContent = t("btn_audit_submit");
+    return;
+  }
+  if (isAuditSubmitting) {
+    if (btn) btn.textContent = t("btn_submitting");
+    return;
+  }
+  if (auditFormState.kind === "success") {
+    if (okEl) {
+      okEl.innerHTML = `<strong>${escHtml(t("f_ok_audit_title"))}</strong> ${escHtml(t("f_ok_audit_body"))}<br /><span style="display:inline-block;margin-top:6px;">${buildDirectContactLinksHtml()}</span>`;
+      okEl.style.display = "block";
+    }
+    if (errEl) errEl.style.display = "none";
+    if (btn) btn.textContent = t("btn_audit_submit");
+  } else if (auditFormState.kind === "error") {
+    if (errEl) {
+      errEl.innerHTML = `${escHtml(getSubmitErrorMessage({ errorType: auditFormState.errorType }))}<br /><span style="display:inline-block;margin-top:6px;">${buildDirectContactLinksHtml()}</span>`;
+      errEl.style.display = "block";
+    }
+    if (okEl) okEl.style.display = "none";
+    if (btn) btn.textContent = t("btn_retry");
+  } else if (auditFormState.kind === "validation") {
+    if (errEl) {
+      errEl.textContent = t(auditFormState.key || "f_err");
+      errEl.style.display = "block";
+    }
+    if (okEl) okEl.style.display = "none";
+    if (btn) btn.textContent = t("btn_audit_submit");
+  }
+}
+
+function renderLeadFormState() {
+  const errEl = document.getElementById("leadError");
+  const okEl = document.getElementById("leadSuccess");
+  const waBtn = document.getElementById("leadSubmitWaBtn");
+  const emBtn = document.getElementById("leadSubmitEmBtn");
+  if (!leadFormState) {
+    if (waBtn && !isLeadSubmitting) waBtn.textContent = t("btn_wa");
+    if (emBtn && !isLeadSubmitting) emBtn.textContent = t("btn_em");
+    return;
+  }
+  if (isLeadSubmitting) {
+    const isEmail = leadFormState.activeChannel === "email";
+    if (waBtn) waBtn.textContent = isEmail ? t("btn_wa") : t("btn_submitting");
+    if (emBtn) emBtn.textContent = isEmail ? t("btn_submitting") : t("btn_em");
+    return;
+  }
+  if (leadFormState.kind === "success") {
+    if (okEl) {
+      okEl.innerHTML = `<strong>${escHtml(t("f_ok_lead_title"))}</strong> ${escHtml(t("f_ok_lead_body"))}<br /><span style="display:inline-block;margin-top:6px;">${buildDirectContactLinksHtml()}</span>`;
+      okEl.style.display = "block";
+    }
+    if (errEl) errEl.style.display = "none";
+    if (waBtn) waBtn.textContent = t("btn_wa");
+    if (emBtn) emBtn.textContent = t("btn_em");
+  } else if (leadFormState.kind === "error") {
+    const isEmail = leadFormState.activeChannel === "email";
+    if (errEl) {
+      errEl.innerHTML = `${escHtml(getSubmitErrorMessage({ errorType: leadFormState.errorType }))}<br /><span style="display:inline-block;margin-top:6px;">${buildDirectContactLinksHtml()}</span>`;
+      errEl.style.display = "block";
+    }
+    if (okEl) okEl.style.display = "none";
+    if (waBtn) waBtn.textContent = isEmail ? t("btn_wa") : t("btn_retry");
+    if (emBtn) emBtn.textContent = isEmail ? t("btn_retry") : t("btn_em");
+  } else if (leadFormState.kind === "validation") {
+    if (errEl) {
+      errEl.textContent = t(leadFormState.key || "f_err");
+      errEl.style.display = "block";
+    }
+    if (okEl) okEl.style.display = "none";
+    if (waBtn) waBtn.textContent = t("btn_wa");
+    if (emBtn) emBtn.textContent = t("btn_em");
+  }
+}
+
+function syncFormStatesForLanguage() {
+  renderAuditFormState();
+  renderLeadFormState();
+}
+
+function buildDirectContactLinksHtml() {
+  return `<a href="${GENERIC_WA_URL}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">${escHtml(t("f_ok_wa_link"))}</a> &bull; <a href="${GENERIC_EMAIL_URL}" style="color:inherit;font-weight:700;text-decoration:underline;">${escHtml(t("f_ok_email_link"))}</a> &bull; <a href="tel:+919227103010" style="color:inherit;font-weight:700;text-decoration:underline;">${escHtml(t("f_ok_call_link"))}</a>`;
+}
+
+function getSubmitErrorMessage(result) {
+  if (result && result.errorType === "network") return t("f_err_network");
+  if (result && result.errorType === "api") return t("f_err_api");
+  return t("f_err_submit");
+}
+
+function trackSafeEvent(name, params) {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", name, params);
+}
+
 async function sendToWeb3Forms(payload) {
-  if (!LEAD_CONFIG.web3formsKey) return { skipped: true };
+  if (!LEAD_CONFIG.web3formsKey) {
+    return { ok: false, errorType: "config", error: "Missing Web3Forms access key" };
+  }
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -701,9 +863,21 @@ async function sendToWeb3Forms(payload) {
         ...payload
       })
     });
-    return await res.json();
+    let data = null;
+    try {
+      data = await res.json();
+    } catch (_) {
+      return { ok: false, errorType: "http", status: res.status, error: "Invalid JSON response" };
+    }
+    if (!res.ok) {
+      return { ok: false, errorType: "http", status: res.status, error: (data && data.message) || res.statusText || "HTTP error" };
+    }
+    if (!data || data.success !== true) {
+      return { ok: false, errorType: "api", status: res.status, error: (data && data.message) || "Submission rejected" };
+    }
+    return { ok: true, data };
   } catch (err) {
-    return { success: false, error: err.message };
+    return { ok: false, errorType: "network", error: (err && err.message) || "Network error" };
   }
 }
 
@@ -772,7 +946,7 @@ function openAuditModal(defaultGoal, preferredSlot) {
   const slotInfoEl = document.getElementById("auditSlotInfo");
   if (slotInfoEl) {
     if (currentPreferredSlot) {
-      slotInfoEl.textContent = `Preferred time slot: ${currentPreferredSlot}`;
+      slotInfoEl.textContent = `${t("slot_label")} ${currentPreferredSlot}`;
       slotInfoEl.style.display = "block";
     } else {
       slotInfoEl.textContent = "";
@@ -784,8 +958,16 @@ function openAuditModal(defaultGoal, preferredSlot) {
     const match = Array.from(sel.options).find(o => o.value.toLowerCase().includes(defaultGoal.toLowerCase()));
     if (match) sel.value = match.value;
   }
-  document.getElementById("auditError").style.display = "none";
-  document.getElementById("auditSuccess").style.display = "none";
+  const errEl = document.getElementById("auditError");
+  const okEl = document.getElementById("auditSuccess");
+  const btn = document.getElementById("auditSubmitBtn");
+  auditFormState = null;
+  if (errEl) errEl.style.display = "none";
+  if (okEl) okEl.style.display = "none";
+  if (btn && !isAuditSubmitting) {
+    btn.disabled = false;
+    btn.textContent = t("btn_audit_submit");
+  }
   backdrop.classList.add("open");
   backdrop.setAttribute("aria-hidden", "false");
   syncBodyModalLock();
@@ -838,6 +1020,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 async function submitQuickAudit() {
+  if (isAuditSubmitting) return;
   const hp = document.getElementById("auditBotcheck");
   if (hp && hp.checked) return;
   const name = document.getElementById("auditName").value.trim();
@@ -851,62 +1034,58 @@ async function submitQuickAudit() {
   const btn = document.getElementById("auditSubmitBtn");
 
   if (!name || !phone) {
-    errEl.textContent = t("f_err");
-    errEl.style.display = "block";
-    okEl.style.display = "none";
+    auditFormState = { kind: "validation", key: "f_err" };
+    renderAuditFormState();
     return;
   }
   if (!/^\d{10}$/.test(phone)) {
-    errEl.textContent = t("f_err_phone");
-    errEl.style.display = "block";
-    okEl.style.display = "none";
+    auditFormState = { kind: "validation", key: "f_err_phone" };
+    renderAuditFormState();
     phoneEl.focus();
     return;
   }
   const consentEl = document.getElementById("auditConsent");
   if (consentEl && !consentEl.checked) {
-    errEl.textContent = t("f_err_consent");
-    errEl.style.display = "block";
-    okEl.style.display = "none";
+    auditFormState = { kind: "validation", key: "f_err_consent" };
+    renderAuditFormState();
     return;
   }
+
   errEl.style.display = "none";
-  btn.disabled = true;
-  btn.textContent = "Submitting...";
-
-  const msg = [
-    "Hello Bhavya Jayesh Ghunchala (ARN-334325),",
-    "I would like to request a callback regarding:",
-    `• Name: ${name}`,
-    `• Mobile: ${phone}`,
-    city ? `• City: ${city}` : null,
-    `• Category: ${goal}`,
-    currentPreferredSlot ? `• Preferred Slot: ${currentPreferredSlot}` : null
-  ].filter(Boolean).join("\n");
-
-  await sendToWeb3Forms({
-    botcheck: false,
-    subject: `Callback Request: ${name} (${goal})`,
-    name,
-    phone,
-    city: city || "Not specified",
-    goal,
-    preferred_slot: currentPreferredSlot || "Not specified",
-    consent_accepted: "Yes (DPDP explicit checkbox)"
-  });
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "lead_submit", { form: "callback_modal", channel: "modal", products: goal });
+  okEl.style.display = "none";
+  isAuditSubmitting = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = t("btn_submitting");
   }
 
-  const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-  okEl.innerHTML = `<strong>Request Received!</strong> Thank you, ${escHtml(name)}. Opening WhatsApp to confirm your callback—or <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">click here if it didn't open</a>.`;
-  okEl.style.display = "block";
-  btn.disabled = false;
-  btn.textContent = "Request Callback →";
-  window.open(waUrl, "_blank", "noopener");
+  try {
+    const result = await sendToWeb3Forms({
+      botcheck: false,
+      subject: `Callback Request: ${name} (${goal})`,
+      name,
+      phone,
+      city: city || "Not specified",
+      goal,
+      preferred_slot: currentPreferredSlot || "Not specified",
+      consent_accepted: "Yes (DPDP explicit checkbox)"
+    });
+
+    if (result && result.ok === true) {
+      trackSafeEvent("lead_submit", { form: "callback_modal", channel: "modal" });
+      auditFormState = { kind: "success" };
+    } else {
+      auditFormState = { kind: "error", errorType: result && result.errorType };
+    }
+  } finally {
+    isAuditSubmitting = false;
+    if (btn) btn.disabled = false;
+    renderAuditFormState();
+  }
 }
 
 async function submitLead(channel) {
+  if (isLeadSubmitting) return;
   const hp = document.getElementById("leadBotcheck");
   if (hp && hp.checked) return;
   const name = document.getElementById("leadName").value.trim();
@@ -922,77 +1101,65 @@ async function submitLead(channel) {
   const okEl = document.getElementById("leadSuccess");
 
   if (!name || !phone) {
-    errEl.textContent = t("f_err");
-    errEl.style.display = "block";
-    if (okEl) okEl.style.display = "none";
+    leadFormState = { kind: "validation", key: "f_err" };
+    renderLeadFormState();
     return;
   }
   if (!/^\d{10}$/.test(phone)) {
-    errEl.textContent = t("f_err_phone");
-    errEl.style.display = "block";
-    if (okEl) okEl.style.display = "none";
+    leadFormState = { kind: "validation", key: "f_err_phone" };
+    renderLeadFormState();
     phoneEl.focus();
     return;
   }
   const consentEl = document.getElementById("leadConsent");
   if (consentEl && !consentEl.checked) {
-    errEl.textContent = t("f_err_consent");
-    errEl.style.display = "block";
-    if (okEl) okEl.style.display = "none";
+    leadFormState = { kind: "validation", key: "f_err_consent" };
+    renderLeadFormState();
     return;
   }
+
   errEl.style.display = "none";
+  if (okEl) okEl.style.display = "none";
 
   const prods = Array.from(document.querySelectorAll(".prod-pill.selected")).map(p => p.dataset.prod);
   const prodText = prods.length ? prods.join(", ") : "Mutual Funds (Regular Plans)";
-
-  const msg = [
-    "Hello Bhavya Jayesh Ghunchala (ARN-334325),",
-    "I have an enquiry regarding:",
-    `• Name: ${name}`,
-    `• Mobile: ${phone}`,
-    email ? `• Email: ${email}` : null,
-    `• Enquiry Type: ${familyNeed}`,
-    `• Product Interest: ${prodText}`,
-    budget ? `• Amount / SIP: ${budget}` : null,
-    note ? `• Note: ${note}` : null
-  ].filter(Boolean).join("\n");
+  const reqChannel = channel === "email" ? "email" : "form";
 
   const waBtn = document.getElementById("leadSubmitWaBtn");
   const emBtn = document.getElementById("leadSubmitEmBtn");
+  const activeBtn = reqChannel === "email" ? emBtn : waBtn;
+  isLeadSubmitting = true;
+  leadFormState = { kind: "submitting", activeChannel: reqChannel };
   if (waBtn) waBtn.disabled = true;
   if (emBtn) emBtn.disabled = true;
+  if (activeBtn) activeBtn.textContent = t("btn_submitting");
 
-  await sendToWeb3Forms({
-    botcheck: false,
-    subject: `New Enquiry: ${name} (${prodText})`,
-    name,
-    phone,
-    email: email || "Not provided",
-    family_need: familyNeed,
-    products: prodText,
-    budget: budget || "Not specified",
-    note: note || "None",
-    consent_accepted: "Yes (DPDP explicit checkbox)"
-  });
-  if (typeof window.gtag === "function") {
-    window.gtag("event", "lead_submit", { form: "lead_form", channel, products: prodText });
-  }
+  try {
+    const result = await sendToWeb3Forms({
+      botcheck: false,
+      subject: `New Enquiry: ${name} (${prodText})`,
+      name,
+      phone,
+      email: email || "Not provided",
+      family_need: familyNeed,
+      products: prodText,
+      budget: budget || "Not specified",
+      note: note || "None",
+      preferred_channel: reqChannel,
+      consent_accepted: "Yes (DPDP explicit checkbox)"
+    });
 
-  if (waBtn) waBtn.disabled = false;
-  if (emBtn) emBtn.disabled = false;
-
-  const waUrl = `https://wa.me/${LEAD_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-  if (okEl) {
-    okEl.innerHTML = `<strong>Thank you, ${escHtml(name)}!</strong> Your enquiry details are ready. <a href="${waUrl}" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;">Continue on WhatsApp</a> or call +91 9227 10 30 10.`;
-    okEl.style.display = "block";
-  }
-
-  if (channel === "whatsapp") {
-    window.open(waUrl, "_blank", "noopener");
-  } else {
-    const subject = `New Product Enquiry from ${name} (${prodText})`;
-    window.location.href = `mailto:${LEAD_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+    if (result && result.ok === true) {
+      trackSafeEvent("lead_submit", { form: "lead_form", channel: reqChannel });
+      leadFormState = { kind: "success", activeChannel: reqChannel };
+    } else {
+      leadFormState = { kind: "error", errorType: result && result.errorType, activeChannel: reqChannel };
+    }
+  } finally {
+    isLeadSubmitting = false;
+    if (waBtn) waBtn.disabled = false;
+    if (emBtn) emBtn.disabled = false;
+    renderLeadFormState();
   }
 }
 
@@ -1048,7 +1215,7 @@ document.querySelectorAll(".lang-pill").forEach(btn => {
   });
 });
 
-// Privacy-safe GA4 event tracking for contact/social link clicks (no PII)
+// Privacy-safe GA4 event tracking for contact/social link clicks (separate from lead_submit, zero PII)
 document.addEventListener("click", (e) => {
   if (typeof window.gtag !== "function") return;
   const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;

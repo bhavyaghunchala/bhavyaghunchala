@@ -2597,13 +2597,18 @@ footer {
 
 /* Webild-Inspired 3D Product Depth, Kinetic Word Swap & Specular Sheen */
 .wb-word-wrap {
-  display: inline-grid;
-  vertical-align: baseline;
+  display: inline-block;
   position: relative;
+  vertical-align: baseline;
+  white-space: nowrap;
 }
 .wb-word {
-  grid-area: 1 / 1;
+  position: absolute;
+  left: 0;
+  top: 0;
   display: inline-block;
+  white-space: nowrap;
+  pointer-events: none;
   opacity: 0;
   filter: blur(3.5px);
   transform: translateY(8px) scale(0.97);
@@ -2618,6 +2623,8 @@ footer {
   will-change: opacity, filter, transform;
 }
 .wb-word.is-active {
+  position: relative;
+  pointer-events: auto;
   opacity: 1;
   filter: blur(0);
   transform: translateY(0) scale(1);
